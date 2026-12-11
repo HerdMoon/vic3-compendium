@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>外交条约、意愿分计算与续签机制全拆解 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="完全基于 1.15.3 static_treaty_acceptance.txt、00_ai.txt 与全部 36 份 treaty_articles/*.txt 源码拆解：全局基础意愿项、1/10/30 随机接受曲线、各外交主张正负分值与上限、续签(Renegotiation)对 bad_faith / 公平度 / 锁定条款 / 约束期的全部影响、违约惩罚与 1.15 海军威胁。">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210b">
+  <script defer src="assets/search-index.js?v=20261210b"></script>
+  
+  <script defer src="assets/app.js?v=20261210b"></script>
+  <script defer src="assets/interactive.js?v=20261210b"></script>
+</head>
+<body data-page="chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">外交条约、意愿分计算与续签机制全拆解</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">V3</div>
+    <div class="brand-meta">
+      <strong>维多利亚 3 · 图谱典</strong>
+      <small>VIC3 1.15.3 · IVAN-CHAI</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 条约 / 日志</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop收支账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>17 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>双语百科词典 (621词条)</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">六大支柱 · 十章深度精讲</div>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑投资</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接受度</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
+    底层直采：00_defines / 00_ai / 36条约 / 48意识形态 / 449日志 / 2,407事件
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid">
+        <div class="article-col">
+<section class="hero-banner">
+  <div class="eyebrow"><span class="pillar-badge" style="background:var(--p-diplomacy)">外交条约与集团</span> <span>CHAPTER 07</span></div>
+  <h1>外交条约、意愿分计算与续签机制全拆解</h1>
+  <p class="subtitle">完全基于 1.15.3 static_treaty_acceptance.txt、00_ai.txt 与全部 36 份 treaty_articles/*.txt 源码拆解：全局基础意愿项、1/10/30 随机接受曲线、各外交主张正负分值与上限、续签(Renegotiation)对 bad_faith / 公平度 / 锁定条款 / 约束期的全部影响、违约惩罚与 1.15 海军威胁。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">Diplomatic Treaties, Acceptance Score Formula, All 36 Articles &amp; Renegotiation</span>
+    <span class="meta-chip">基准：Victoria 3 1.15.3 (Ivan-Chai)</span>
+  </div>
+</section>
+<div class="context-grid">
+  <div class="context-box"><h4>↑ 上游输入</h4><ul><li><a href="ch08-blocs-plays.html">外交关系、态度与恶名</a>：态度(+20~-50)、关系(+5/+10)、恶名(-10/-25/-50)构成基础盘</li><li><a href="ch05-politics-laws.html">游说团与陆海力量投射</a>：亲/反外游说团最高 ±30 分，陆海军力对比最高 +45 分</li></ul></div>
+  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">总接受度 = static_treaty_acceptance(全局基础项) + Σ[各条款 inherent_accept_score + contextual_accept_score (受同类上限 cap 约束)] + 义务加减分 + [可选]海军威胁分 → 查 1 / 10(50%) / 30(100%) 接受曲线。</p></div>
+  <div class="context-box"><h4>↓ 下游驱动</h4><ul><li><a href="ch03-market-trade.html">贸易优势与外国投资</a>：贸易特权/条约港/投资权直接改变世界市场溢价与资本流向</li><li><a href="ch05-politics-laws.html">立法承诺与强制外交</a>：立法承诺每级位阶差 +5% 变法通过率；撕毁条约触发巨额恶名</li></ul></div>
+</div>
+<figure class="diagram-card">
+  <figcaption class="diagram-head">
+    <span>机制流转图 · 点击节点跳转对应小节</span>
+    <strong>外交条约意愿分合成与续签判定全链 (1.15.3)</strong>
+  </figcaption>
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 860 190" width="100%" style="max-width:860px;height:auto;display:block;margin:0 auto" role="img" aria-label="外交条约意愿分合成与续签判定全链 (1.15.3)">
+      <defs>
+        <marker id="vic-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8c6d46"/>
+        </marker>
+      </defs>
+      <g class="svg-jump" data-jump="#static-acceptance" style="cursor:pointer"><rect x="16" y="20" width="205" height="60" rx="9" fill="#e6eef8" stroke="#1f4e8c" stroke-width="1.5"/><text x="118.5" y="45.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">全局静态底分</text><text x="118.5" y="63.0" text-anchor="middle" font-size="11" fill="#465569">-10基 + 态度/关系/恶名/军力/游说</text></g><g class="svg-jump" data-jump="#article-scores" style="cursor:pointer"><rect x="16" y="104" width="205" height="60" rx="9" fill="#fdf0dc" stroke="#b06c1d" stroke-width="1.5"/><text x="118.5" y="129.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">36 条约主张分值</text><text x="118.5" y="147.0" text-anchor="middle" font-size="11" fill="#465569">inherent + contextual (含cap上限)</text></g><g class="svg-jump" data-jump="#renegotiation-renewal" style="cursor:pointer"><rect x="262" y="20" width="210" height="60" rx="9" fill="#fae8eb" stroke="#9b2c3d" stroke-width="1.5"/><text x="367.0" y="45.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">续签 &amp; 约束期修正</text><text x="367.0" y="63.0" text-anchor="middle" font-size="11" fill="#465569">≥50年断崖 / 恶意改约-(10+2Δ)</text></g><g class="svg-jump" data-jump="#naval-threat" style="cursor:pointer"><rect x="262" y="104" width="210" height="60" rx="9" fill="#e6f2f0" stroke="#1d6b6e" stroke-width="1.5"/><text x="367.0" y="129.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">义务 &amp; 1.15海军威胁</text><text x="367.0" y="147.0" text-anchor="middle" font-size="11" fill="#465569">义务±30/-40 / 脆弱度×炮舰立威</text></g><g class="svg-jump" data-jump="#treaty-thresholds" style="cursor:pointer"><rect x="518" y="60" width="324" height="68" rx="9" fill="#f7ece0" stroke="#8c5a2b" stroke-width="1.5"/><text x="680.0" y="89.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">总分查表：0 / 10(50%) / 30(100%)</text><text x="680.0" y="107.0" text-anchor="middle" font-size="11" fill="#465569">被拒后365天内须+10分否则-1000；到期自动延续</text></g><line x1="221" y1="50" x2="260" y2="50" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="221" y1="134" x2="260" y2="134" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="472" y1="50" x2="516" y2="86" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="472" y1="134" x2="516" y2="104" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/>
+    </svg>
+  </div>
+</figure>
+<section id="treaty-thresholds" class="mech-section"><h2>7.1 总意愿分判定曲线 (0 / 10 / 30) 与被拒冷却机制</h2><span class="sec-en">Acceptance Probability Curve &amp; Rejection Memory</span>
+<p>当玩家向 AI 提出新条约或续签（Renegotiate）草案时，引擎将计算 AI 对该草案的总意愿分 <strong>Total Acceptance Score</strong>，并严格依据 <code>00_ai.txt</code> 第 67–69 行与第 1197–1212 行执行判定：</p>
+<ul>
+  <li><strong>总分 <code>≤ 0</code></strong>：<strong>0% 接受</strong>（必然拒绝）。</li>
+  <li><strong>总分 <code>1 ~ 29</code></strong>：随机概率接受！核心节点：<code>DIPLO_PROPOSAL_HALFWAY_RANDOM_ACCEPTANCE_THRESHOLD = 10</code> 时接受率为 <strong>50%</strong>；在 <code>1–10</code> 与 <code>10–30</code> 之间线性插值。</li>
+  <li><strong>总分 <code>≥ 30</code></strong>（<code>DIPLO_PROPOSAL_GUARANTEED_RANDOM_ACCEPTANCE_THRESHOLD = 30</code>）：<strong>100% 必然接受！</strong></li>
+  <li><strong>被拒惩罚与冷却</strong>：提案被拒后 <code>TREATY_PROPOSAL_COOLDOWN_DAYS = 7 天</code> 内不能再发；且在长达 <code>365 天（1 年）</code> 内，AI 会记住被拒方案——如果你新提交的条约意愿分没有比上次被拒方案<strong>至少提高 +10 分</strong>（<code>REJECTED_TREATY_MIN_ACCEPTANCE_IMPROVEMENT_FOR_NEW_PROPOSAL = 10</code>），将直接吃一个 <strong>-1,000 分</strong> 否决惩罚！</li>
+  <li><strong>AI 主动提议门槛</strong>：AI 自己拼条约时最多塞 <code>6</code> 条条款，且要求对方接受度 ≥15、己方自身接受度 ≥10；默认提议 <code>5 年</code> 约束期。</li>
+</ul>
+</section><section id="static-acceptance" class="mech-section"><h2>7.2 全局静态意愿分（static_treaty_acceptance）逐项清表</h2><span class="sec-en">Complete Breakdown of Global Static Treaty Acceptance</span>
+<p>在累加任何具体条款之前，每一份条约都会先通过 <code>common/script_values/static_treaty_acceptance.txt</code> 计算<strong>全局底分</strong>：</p>
+<div class="table-wrap"><table class="data-table">
+  <thead>
+    <tr><th>影响因子</th><th>精确意愿分值（1.15.3 源码）</th><th>生效条件 / 备注</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>基础意愿 (Base)</strong></td><td><code>-10</code></td><td>所有条约固定起步底分。</td></tr>
+    <tr><td><strong>外交声誉 (Diplo Reputation)</strong></td><td><code>+country_diplomatic_reputation_add</code></td><td>对方若为非委员会共和国、我方为委员会共和国，还会扣除双倍社会主义敌意修正。</td></tr>
+    <tr><td><strong>AI 对我方态度 (Attitude)</strong></td><td>友善/和解/效忠 <code>+20</code>；合作/保护 <code>+10</code>；谨慎 <code>-10</code>；敌对/霸道/好战/叛逆 <code>-50</code></td><td>最大单向基础波动项之一。</td></tr>
+    <tr><td><strong>宗主国敌对连带</strong></td><td><code>-25</code></td><td>当 AI 是效忠型属国，且其最高宗主国对我方敌对/好战/霸道或互为宿敌时触发。</td></tr>
+    <tr><td><strong>外交关系 (Relations)</strong></td><td>友好(≥50) <code>+5</code>；亲密(≥80) <code>+10</code></td><td>低于 +50 时关系本身不给额外加分（低关系主要通过态度体现）。</td></tr>
+    <tr><td><strong>我方恶名 (Infamy)</strong></td><td>臭名昭著(≥25) <code>-10</code>；声名狼藉(≥50) <code>-25</code>；众矢之的(≥100) <code>-50</code></td><td>直接按我方当前恶名档位扣分。</td></tr>
+    <tr><td><strong>列强位阶差 (Rank)</strong></td><td>我方位阶更高 <code>+10</code>；我方位阶更低 <code>-10</code></td><td>按是否严格大于/小于判定，固定 ±10。</td></tr>
+    <tr><td><strong>陆军 &amp; 海军实力威慑</strong></td><td>陆军 <code>[-10, +20]</code>（不接壤封顶 <code>+10</code>）<br>海军 <code>[-15, +25]</code>（不接壤下限可至 <code>-100</code>）</td><td><strong>仅当条约尚未生效（新签约或续签）且我方对应军力更强时计入！</strong>已生效条约评估是否退出时不计。</td></tr>
+    <tr><td><strong>意识形态观点</strong></td><td>正值 <code>min(+0.25×分, +10)</code>；负值 <code>max(+0.5×分, -25)</code></td><td>政体/法律越接近越容易签，差异大最多扣 -25。</td></tr>
+    <tr><td><strong>国内 &amp; 对方游说团</strong></td><td>AI 国内亲/反我游说团：<code>±50×Clout</code>（封顶 <code>±15</code>）<br>我方国内亲/反AI游说团：<code>±100×Clout</code>（封顶 <code>±15</code>）</td><td>双向最高合计 <strong>±30 分</strong>！（且具体条款如盟约/投资/贸易还能再吃最高 +50 游说机会奖励！）</td></tr>
+    <tr><td><strong>神圣公民集团原则 (同教)</strong></td><td><code>+10</code></td><td>我方所属国家集团拥有 Sacred Civics (1–3级) 且与 AI 同宗教。</td></tr>
+    <tr><td><strong>纯赠礼 / 等值互换奖励</strong></td><td>纯赠礼 <code>+1,000</code>；双方均得利等值互换 <code>+30</code></td><td>纯赠礼要求不涉及义务、全部条款均对 AI 有利且可赠予。</td></tr>
+    <tr><td><strong>条约公平度惩罚 (Fairness)</strong></td><td>若 <code>ai_treaty_fairness &lt; 0</code>：<code>clamp(公平度/2, -50, -1)</code></td><td><strong>仅新签条约生效！续签 (<code>is_renegotiation</code>) 跳过此项，改用 <code>bad_faith_factor</code>！</strong></td></tr>
+    <tr><td><strong>超长约束期惩罚 (≥50年)</strong></td><td><code>&lt; 50年</code>：<code>0</code>；<code>≥ 50年 (18,250天)</code>：<code>-(25 + clamp(年数, 1, 150))</code></td><td>50 年直接断崖 <strong>-75 分</strong>，99 年直接 <strong>-124 分</strong>！</td></tr>
+    <tr><td><strong>义务筹码 (Obligations)</strong></td><td>AI 欠我义务 <code>-40</code>；我欠 AI 义务 <code>+30</code>（近期背信减半 <code>+15</code>）；我兑现 AI 欠我的义务 <code>+30</code>（近期背信 <code>+15</code>）</td><td>来自 <code>00_ai.txt</code> 第 1221–1225 行。承诺义务在约束期结束或满 10 年（3,650 天）取先者生效。</td></tr>
+  </tbody>
+</table></div>
+</section><section id="article-scores" class="mech-section"><h2>7.3 各项外交主张能拿多少意愿分？（36 大条款核心速查）</h2><span class="sec-en">Acceptance Scores &amp; Caps Across All 36 Treaty Articles</span>
+<p>每条具体条款的意愿分由 <code>inherent_accept_score</code>（固有分，与条约其余内容无关）与 <code>contextual_accept_score</code>（上下文分，依赖约束期长度、已选其他条款或游说机会）相加而成。<strong>注意：多项经济/贸易条款有 <code>combined_acceptance_cap_max</code> 硬上限，不能无限叠分刷白嫖！</strong>以下为高频核心条款的精确分值（全部 36 条完整明细及原始脚本见 <a href="ledgers.html#treaty_articles">36 大条约条款全表</a> 与 <a href="treaty-calc.html">外交条约模拟器</a>）：</p>
+
+<div class="table-wrap"><table class="data-table">
+  <thead>
+    <tr><th>外交条款</th><th>付出方(AI给)分值区间</th><th>受惠方(AI拿)分值区间</th><th>同类叠加上限 / 约束期缩放</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>资金转让 (Money Transfer)</strong></td>
+      <td><code>-金额/25</code> × GDP/债务/赤字修正；违约中 <code>-1000</code>；对外输血超收入 20% 额外 <code>-200</code></td>
+      <td><code>min(+金额/100, +75)</code> × GDP/债务修正（默认 5 年单倍）</td>
+      <td><strong>约束期 5→15 年线性翻倍！</strong>签 15 年时受惠方最高可拿到 <code>+75 + 75 = +150</code>，付出方扣分也翻倍！</td>
+    </tr>
+    <tr>
+      <td><strong>商品输送 (Goods Transfer)</strong></td>
+      <td>按商品缺口与输量负分（最高可跌至 -500）</td>
+      <td>按 AI 市场紧缺度给正分</td>
+      <td><strong>硬上限封顶 <code>+25</code></strong>（<code>cap_max = 25</code>），多塞几种商品也无法突破 +25！</td>
+    </tr>
+    <tr>
+      <td><strong>取消关税 / 取消补助金</strong></td>
+      <td>基础 <code>-25</code>（孤立主义 -100），若为国内主力产出品每名排名再扣</td>
+      <td>按对方产出排名给 <code>+2 ~ +10</code></td>
+      <td><strong>硬上限封顶 <code>+20</code></strong>（<code>cap_max = 20</code>）</td>
+    </tr>
+    <tr>
+      <td><strong>禁止与世界市场贸易 / 公司垄断</strong></td>
+      <td>基础负分，按受影响规模扩大</td>
+      <td>对受益方/垄断公司给正分</td>
+      <td><strong>硬上限封顶 <code>+50</code></strong>（<code>cap_max = 50</code>）</td>
+    </tr>
+    <tr>
+      <td><strong>投资权 (Investment Rights)</strong></td>
+      <td>允许别人来投：基础 <code>-10</code>（孤立主义 -300，但破产国家 <code>+25</code> 渴求外资）</td>
+      <td>获得去别国投资权：基础 <code>+50</code> + 游说机会最高 <code>+50</code></td>
+      <td>互换投资权可同时吃「等值互换 +30」</td>
+    </tr>
+    <tr>
+      <td><strong>贸易特权 (Trade Privilege)</strong></td>
+      <td>给予方基础 <code>-25</code>（孤立 -100）+ GDP/贸易额调整</td>
+      <td>获取方给正分 + 游说机会最高 <code>+50</code></td>
+      <td>每签一份给贸易中心最高 +100 优势</td>
+    </tr>
+    <tr>
+      <td><strong>保证独立 / 支持独立 / 军事援助</strong></td>
+      <td>基础 <code>-10 / -20 / -10</code> + 陆军对比与战略修正</td>
+      <td>被保护/受援方正分；同宗主国支持独立 <code>+50</code></td>
+      <td><strong>约束期缩放公式</strong>：超 5 年后每多 1 年，付出方 <code>-2/年</code>（上限 -50），受惠方 <code>+1/年</code>（上限 +25）！</td>
+    </tr>
+    <tr>
+      <td><strong>同盟 / 共同防御 (Mutual)</strong></td>
+      <td colspan="2">双向条约：基础 <code>-10</code>，邻国 <code>+10</code>，共同宿敌每国 <code>+10</code>（上限 +30），同集团 <code>+15</code>，不同集团 <code>-25</code>，每已有1个盟友 <code>-20</code>，未受认可国 <code>-200</code>（共防 <code>-100</code>），游说机会最高 <code>+50</code></td>
+      <td>无上限；同盟维护费 150 影响力，共防 100</td>
+    </tr>
+    <tr>
+      <td><strong>建立大使馆 / 承认独立 / 修订继承法</strong></td>
+      <td>基础 <code>-50</code>，与宿敌结盟 <code>-1000</code></td>
+      <td>上下文联动：若同条约含贸易特权 <code>+10</code>、投资权 <code>+10</code>、同盟 <code>+30</code></td>
+      <td>承认独立为一次性条款（不可续签移除）</td>
+    </tr>
+    <tr>
+      <td><strong>地区转让 / 转让属国 / 条约港</strong></td>
+      <td>地区转让：<code>-max(ai_state_value, 100)</code>，海峡州 <code>-500</code>，造飞地 <code>-1000</code>，近期每次卖地叠 <code>-50</code>；属国转让常驻 <code>-1000</code></td>
+      <td>受让方按 <code>ai_state_value</code> / <code>ai_subject_value</code> 得正分</td>
+      <td>均为不可续签修改条款（其中地区/属国为一次性条款）</td>
+    </tr>
+    <tr>
+      <td><strong>船舰转让 (1.15.3 新增)</strong></td>
+      <td>付出方 <code>-7/25 × 舰船建造价值</code>（过时舰船仅乘 <code>×0.3</code>，极愿甩卖老船！）</td>
+      <td>买方 <code>+min(7/100 × 建造价值, +75)</code></td>
+      <td><strong>硬上限 <code>+100</code></strong>；一次性条款</td>
+    </tr>
+    <tr>
+      <td><strong>成为受保护国 / 成为朝贡国 (1.15.3)</strong></td>
+      <td>基础 <code>-200</code> + <code>ai_become_subject_value</code> - <code>0.05 × 恶名²</code> - 近期收属国 <code>-50/次</code>；受认可国拒做朝贡 <code>-1000</code>；有强邻威胁时按军力给 <code>+50~+200</code></td>
+      <td>宗主方按 <code>ai_subject_value</code> 加分并扣恶名影响</td>
+      <td>一次性条款（不可续签修改）</td>
+    </tr>
+    <tr>
+      <td><strong>1.15 海峡与海盗六条款</strong></td>
+      <td>通行费豁免(<code>-10</code> - 费率×0.25至-25)、免税(至-50)、海峡通行(<code>-10</code> -15)、禁封海峡(至-50)、不劫掠(<code>-10</code> - 收入/100至-50)、弃海盗(<code>-25</code> -至-100)</td>
+      <td>依海峡依赖度/海盗损失最高 <code>+15 ~ +30</code></td>
+      <td>可配合 <strong>1.15 海军威胁</strong>强压接受度</td>
+    </tr>
+  </tbody>
+</table></div>
+</section><section id="renegotiation-renewal" class="mech-section"><h2>7.4 续签 (Renegotiation) 与到期机制究竟会影响什么？</h2><span class="sec-en">What Renegotiation &amp; Expiration Actually Change (1.15.3 Ground Truth)</span>
+<p>许多玩家分不清「约束期到期自动延续」和「主动发起续签/重谈 (Renegotiate)」的区别。根据 <code>treaty_articles.md</code>、<code>static_treaty_acceptance.txt</code> 与 <code>00_ai.txt</code>，精确影响如下：</p>
+
+<ol>
+  <li><strong>约束期到期 ≠ 条约作废</strong>：约束期（Binding Period，如 5/10/15/25 年）走完后，条约<strong>自动无限期继续生效</strong>！唯一变化是<strong>违约惩罚解除</strong>：双方均可无恶名、无关系暴跌地自由退出（AI 在自身总接受度跌至 <code>≤ -50</code> 时退出，且会提前 <code>30 天</code> 发出撤约预警；若 AI 在该条约中 ≥50% 的利益来自已兑现的一次性条款，到期后 AI 会自动撤约免得白白继续付代价）。</li>
+  <li><strong>主动发起续签（Renegotiate）影响的五大底层机制</strong>：
+    <ul>
+      <li><strong>① 触发“恶意改约惩罚”（<code>bad_faith_factor</code>）</strong>：如果重谈后的新方案对 AI 的总价值<strong>不如原条约</strong>，AI 会立刻吃一个巨额负修正：
+        <div class="formula-box">恶意改约扣分 = -( 10 + 2 × bad_faith_factor )</div>
+        如果是<strong>仍在约束期内的历史条约</strong>且企图改差，更会直接 <strong>-1,000 分</strong> 否决！</li>
+      <li><strong>② 跳过“条约公平度惩罚”（<code>ai_treaty_fairness</code>）</strong>：<code>static_treaty_acceptance</code> 第 381 行明确写了 <code>NOT = { exists = scope:is_renegotiation }</code>——重谈旧约时不计算常规不公平扣分，完全以原约对比（<code>bad_faith_factor</code>）与新条款净分结算！</li>
+      <li><strong>③ 锁定无 <code>can_be_renegotiated</code> 标记的条款</strong>：全部 36 条款中，有 <strong>10 条没有该标记</strong>——包括 8 条一次性条款（承担债务、地区转让、加入集团、承认独立、转让属国、船舰转让、受保护国、朝贡国）以及 <strong>2 条持续条款：条约港 (<code>treaty_port</code>) 与法律承诺 (<code>law_commitment</code>)</strong>！在续签界面中，这些条款<strong>彻底锁死，不可删除、不可改参数</strong>，且原约携带过来的非可改条款不会重复触发 <code>on_entry_into_force</code>（例如不会重复刷新游说团安抚度）。</li>
+      <li><strong>④ 一次性条款防刷锁（-1,000）</strong>：若试图在重谈中利用一次性条款套利，<code>scope:has_one_time_articles</code> 会直接给出 <strong>-1,000 分</strong> 惩罚。</li>
+      <li><strong>⑤ 重置全新约束期（Binding Period）与违约恶名计算</strong>：一旦双方批准续签，新条约无缝替换旧条约，<strong>约束期按新设定重新倒计时</strong>（重新锁定对方不能无惩罚退约，同时重置承诺义务的生效倒计时；若之后中途撕毁，违约恶名按<strong>新条约的剩余约束年数</strong>计算：例如资金转让违约恶名 <code>5–20</code>，同盟违约恶名 <code>10–50</code> 且关系暴跌 <code>-10 ~ -80</code>！）。若 AI 拒绝续签，<strong>原条约毫发无损继续生效</strong>，无任何惩罚！</li>
+    </ul>
+  </li>
+</ol>
+</section><section id="naval-threat" class="mech-section"><h2>7.5 1.15.3 新增：海军威胁（炮舰外交）意愿加成公式</h2><span class="sec-en">Threaten Naval Hostilities Formula (1.15.3)</span>
+<p>在 1.15.3 中，如果你拥有更强的海军，可以对标注了 <code>ai_consider_threaten_naval_hostilities</code> 的条款（如资金转让、条约港、禁封海峡、免通行费等）启用<strong>海军威胁（Threaten Naval Hostilities）</strong>，直接往总意愿分里强灌炮舰外交得分（冷却 5 年 = 1,825 天）：</p>
+<div class="formula-box">
+  海军威胁加分 = clamp(5 × 海军力对比, 5, 25) × (0.1 + 1.9 × 对方海军脆弱度) × clamp(我方历史炮舰破坏均值 / 65, 0.1, 1.5) × [若我方低阶 ×0.25]
+</div>
+<ul>
+  <li><strong>对方海军脆弱度 (Naval Vulnerability, 0–1)</strong> = <code>0.75 × (贸易额/GDP) + 0.5 × (沿海GDP/总GDP) + 1.0 × (海军威望/总威望)</code>。打岛国/海贸国（如英国、荷兰、日本、西班牙）极其好用，打内陆国几乎无效！</li>
+  <li><strong>立威效应（Past Damage）</strong>：如果你过去发威胁却从不动手（历史破坏均值低），乘数跌到 <code>0.1×</code>；如果你真的执行封锁/炮击/击沉舰队打出高破坏分（最高 100 分），后续威胁乘数飙升至 <code>1.5×</code>！</li>
+  <li><strong>恶名代价</strong>：基础 <code>5</code> 恶名，威胁列强 <code>×3.0 (15)</code>、主要强权 <code>×2.5 (12.5)</code>、其他受认可国 <code>×2.0 (10)</code>、未受认可主要强权 <code>×1.5 (7.5)</code>。</li>
+</ul>
+</section>
+<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">1 / 10 / 30</div><h4>条约接受度三道线</h4><p>≤0 必拒；10 分 50% 概率；≥30 分 100% 必签。被拒后 1 年内重提须 +10 分否则 -1000。</p></div><div class="redline-item"><div class="redline-val">15 年 / 50 年</div><h4>约束期黄金线与断崖线</h4><p>资金转让 5→15 年分值翻倍；但 ≥50 年触发 -75 起步（99年 -124）断崖扣分！</p></div><div class="redline-item"><div class="redline-val">+25 / +20 / +50</div><h4>条款叠加硬上限</h4><p>商品输送封顶 +25，免税/免补封顶 +20，禁贸/垄断封顶 +50，船舰转让封顶 +100。</p></div><div class="redline-item"><div class="redline-val">-(10+2×Δ)</div><h4>续签恶意改约惩罚</h4><p>重谈若比原约对 AI 更差，立即扣 10+2倍差值；条约港与法律承诺在续签中锁死。</p></div></div></section>
+<section id="discussion-box" class="discussion-card"><h2>条约谈判与续签高阶技巧</h2>
+<ul>
+  <li><strong>技巧一（15 年黄金约束期）</strong>：当你用「资金转让」向 AI 买东西（如买条约港、买法律承诺、买投资权）时，把约束期从 5 年拉到 <strong>15 年</strong>，你的出钱意愿分直接 <strong>翻倍（最高 +150）</strong>，而全局超长惩罚在 50 年才触发，白赚翻倍筹码！</li>
+  <li><strong>技巧二（到期前主动续签防 AI 跑路）</strong>：当一份对己方极有利的条约快到约束期时，如果 AI 对该条约的当前评估已跌近 -50，千万别干等到期（到期后 AI 会立刻无惩罚退约），可提前发续签，加一点小甜头把新约垫回 ≥30 分，即可重新锁死未来 10–25 年！</li>
+  <li><strong>技巧三（善用等值互换 +30 与双向游说 +30）</strong>：哪怕两边关系一般，凑出双方各取所需的等值互换就能白拿 <code>+30</code> 底分，直接跨过必签门槛。</li>
+</ul>
+</section>
+<div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+  <strong style="font-size:13.5px">关联速查与实算工具：</strong>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="treaty-calc.html" class="btn-pill">外交条约意愿分交互模拟器</a><a href="ledgers.html#treaty_articles" class="btn-pill">全部 36 条约条款分值与上限全表</a><a href="lab.html" class="btn-pill">续签与违约恶名计算器</a></div>
+</div>
+<nav class="ch-pager"><a href="ch06-character-ideology.html" class="btn-pill">← 06 · 人物系统与意识形态几率机制全解</a><a href="ch08-blocs-plays.html" class="btn-pill">08 · 国家集团、属国自由渴望、外交博弈与恶名 →</a></nav></div>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#treaty-thresholds">7.1 总意愿分判定曲线 (0 / 10 / 30) 与被拒冷却机制</a><a href="#static-acceptance">7.2 全局静态意愿分（static_treaty_acceptance）逐项清表</a><a href="#article-scores">7.3 各项外交主张能拿多少意愿分？（36 大条款核心速查）</a><a href="#renegotiation-renewal">7.4 续签 (Renegotiation) 与到期机制究竟会影响什么？</a><a href="#naval-threat">7.5 1.15.3 新增：海军威胁（炮舰外交）意愿加成公式</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted);font-weight:700">⌘</span>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="输入受抚养、工资、意识形态、条约、续签、明治、鸦片、1000、MAPI…">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全景总览 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="Victoria 3 1.15.3 (Ivan-Chai) 系统图谱、核心数值公式与国家事件日志查看器">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210b">
+  <script defer src="assets/search-index.js?v=20261210b"></script>
+  
+  <script defer src="assets/app.js?v=20261210b"></script>
+  <script defer src="assets/interactive.js?v=20261210b"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">全景总览</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">V3</div>
+    <div class="brand-meta">
+      <strong>维多利亚 3 · 图谱典</strong>
+      <small>VIC3 1.15.3 · IVAN-CHAI</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 条约 / 日志</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link active"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop收支账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>17 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>双语百科词典 (621词条)</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">六大支柱 · 十章深度精讲</div>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑投资</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接受度</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
+    底层直采：00_defines / 00_ai / 36条约 / 48意识形态 / 449日志 / 2,407事件
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid wide">
+        <div class="article-col">
+<section class="hero-banner">
+  <div class="eyebrow">VICTORIA 3 · MECHANICS COMPENDIUM · 1.15.3 (IVAN-CHAI)</div>
+  <h1>维多利亚 3 · 系统图谱与全量数据速查典</h1>
+  <p class="subtitle">仿照《欧陆风云 V 系统图谱与速查典》架构，直采本地 <strong>Victoria 3 1.15.3 (Ivan-Chai)</strong> 游戏源码（<code>00_defines</code>、<code>00_ai</code>、<code>static_treaty_acceptance</code>、全部 36 份条约条款、48 种人物意识形态、99 级消费包与 449 日志 / 2,407 事件）编写，并结合社区讨论完成版本甄别。深度解答 <strong>Pop 收支账本、工资与雇佣、人物意识形态几率、外交条约意愿分与续签、以及国家事件日志关联查询</strong>五大硬核痛点。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">基准版本：1.15.3 (Ivan-Chai)</span>
+    <span class="meta-chip">2,717 条源码 Defines 校验</span>
+    <span class="meta-chip">17 大精排数据速查表</span>
+    <span class="meta-chip">449 日志 + 2,407 事件 + 62 决议关联器</span>
+    <span class="meta-chip">621 双语百科词条 + 5 大实算器</span>
+  </div>
+</section>
+
+<div class="four-col">
+  <a href="events.html" class="card" style="border-top:4px solid #9b2c3d;text-decoration:none;color:inherit">
+    <h3>★ 国家事件/日志关联查看器</h3>
+    <p>覆盖 193 个国家、449 日志、2,407 事件与 62 决议。支持按国筛选、查条件/选项，一键点亮上游触发源与下游事件链。</p>
+  </a>
+  <a href="treaty-calc.html" class="card" style="border-top:4px solid var(--p-diplomacy);text-decoration:none;color:inherit">
+    <h3>★ 外交条约意愿模拟器</h3>
+    <p>还原 1.15.3 静态底分、36 条款分值与叠加上限、1/10/30 接受曲线、15 年翻倍、50 年断崖、续签恶意扣分与海军威胁。</p>
+  </a>
+  <a href="pop-economy.html" class="card" style="border-top:4px solid var(--p-population);text-decoration:none;color:inherit">
+    <h3>★ Pop 收支账本与消费包</h3>
+    <p>实算 15 职业的工资、受抚养人口年薪 (D×w/52)、分红、消费单位 (W+0.5D)/1万 与 Wealth 1–99 全量需求包矩阵。</p>
+  </a>
+  <a href="ledgers.html" class="card" style="border-top:4px solid var(--p-economy);text-decoration:none;color:inherit">
+    <h3>★ 17 大全量精排速查表</h3>
+    <p>36 条约、48 意识形态、122 建筑、450 PM、54 商品、148 法律、179 科技、231 公司、41 运动与 1.15 舰船全表。</p>
+  </a>
+</div>
+
+<section class="diagram-card">
+  <figcaption class="diagram-head">
+    <span>全局结构图 · 六大支柱机制传导</span>
+    <strong>《维多利亚 3 (1.15.3)》核心系统流转总图</strong>
+  </figcaption>
+  <div class="diagram-scroll"><svg viewBox="0 0 960 255" width="100%" style="max-width:960px;height:auto;display:block;margin:0 auto" role="img" aria-label="维多利亚3核心系统因果流转全图">
+      <defs>
+        <marker id="vic-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8c6d46"/>
+        </marker>
+      </defs>
+      <g><rect x="20" y="25" width="200" height="74" rx="9" fill="#e6f2f0" stroke="#1d6b6e" stroke-width="1.5"/><text x="120.0" y="57.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">① 人口与收支账本</text><text x="120.0" y="75.0" text-anchor="middle" font-size="11" fill="#465569">工资 / 受抚养年薪 / 消费包1-99</text></g><g><rect x="260" y="25" width="200" height="74" rx="9" fill="#fdf0dc" stroke="#b06c1d" stroke-width="1.5"/><text x="360.0" y="57.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">② 工资与雇佣引擎</text><text x="360.0" y="75.0" text-anchor="middle" font-size="11" fill="#465569">±10%调薪 / 10%比例锁 / 满意度</text></g><g><rect x="500" y="25" width="200" height="74" rx="9" fill="#fdf0dc" stroke="#b06c1d" stroke-width="1.5"/><text x="600.0" y="57.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">③ 世界市场与贸易</text><text x="600.0" y="75.0" text-anchor="middle" font-size="11" fill="#465569">MAPI / 枢纽 / 1.15海峡与海盗</text></g><g><rect x="740" y="25" width="200" height="74" rx="9" fill="#f7ece0" stroke="#8c5a2b" stroke-width="1.5"/><text x="840.0" y="57.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">④ 所有权、公司与财政</text><text x="840.0" y="75.0" text-anchor="middle" font-size="11" fill="#465569">庄园金融区 / 繁荣100 / 信用破产</text></g><g><rect x="20" y="155" width="200" height="74" rx="9" fill="#fae8eb" stroke="#9b2c3d" stroke-width="1.5"/><text x="120.0" y="187.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">⑤ 政治、运动与立法</text><text x="120.0" y="205.0" text-anchor="middle" font-size="11" fill="#465569">20%强权 / 41运动 / 立法三阶段</text></g><g><rect x="260" y="155" width="200" height="74" rx="9" fill="#fae8eb" stroke="#9b2c3d" stroke-width="1.5"/><text x="360.0" y="187.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">⑥ 人物意识形态几率</text><text x="360.0" y="205.0" text-anchor="middle" font-size="11" fill="#465569">基础+顺逆法 +1000运动压 +声望</text></g><g><rect x="500" y="155" width="200" height="74" rx="9" fill="#e6eef8" stroke="#1f4e8c" stroke-width="1.5"/><text x="600.0" y="187.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">⑦ 外交条约与续签</text><text x="600.0" y="205.0" text-anchor="middle" font-size="11" fill="#465569">36条款分值 / 1-10-30 / 恶意改约</text></g><g><rect x="740" y="155" width="200" height="74" rx="9" fill="#e8edf2" stroke="#3d5467" stroke-width="1.5"/><text x="840.0" y="187.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">⑧ 陆海军事与事件日志</text><text x="840.0" y="205.0" text-anchor="middle" font-size="11" fill="#465569">1.15独立舰船 / 0-100厌战 / 2918日志</text></g><line x1="220" y1="62" x2="258" y2="62" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="239.0" y="57.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">资格/SoL</text><line x1="460" y1="62" x2="498" y2="62" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="479.0" y="57.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">产销/买单</text><line x1="700" y1="62" x2="738" y2="62" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="719.0" y="57.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">利润/GDP</text><line x1="120" y1="99" x2="120" y2="153" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="120.0" y="121.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">财富→政力</text><line x1="220" y1="192" x2="258" y2="192" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="239.0" y="187.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">+1000压力</text><line x1="460" y1="192" x2="498" y2="192" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="479.0" y="187.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">游说/法律</text><line x1="700" y1="192" x2="738" y2="192" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="719.0" y="187.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">威慑/战争</text><line x1="360" y1="155" x2="360" y2="101" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="360.0" y="123.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">政策/法律</text>
+    </svg></div>
+</section>
+
+<div class="card" style="margin-bottom:22px">
+  <h3 style="margin-bottom:10px">五大核心专题 &amp; 版本甄别一秒直达</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="ch01-pop-ledger.html#pop-income-ledger" class="btn-pill">① Pop 收支账本 &amp; 受抚养人口收入怎么算？</a><a href="ch02-wages-hiring.html#wage-adjustment" class="btn-pill">② 建筑工资调整、10%比例锁与工作满意度公式</a><a href="ch06-character-ideology.html#ideology-formula" class="btn-pill">③ 人物意识形态几率 (+1000 运动压力 / 声望)</a><a href="ch07-treaties.html#article-scores" class="btn-pill">④ 外交条约 36 条款意愿分与续签影响</a><a href="events.html" class="btn-pill">⑤ 193 国事件/日志/决议双向关联查看器</a><a href="ch10-culture-versions.html#version-audit" class="btn-pill">⚠ 1.15.3 版本甄别：破除 8 大老攻略误区</a></div>
+</div>
+
+<h2 style="font-family:var(--font-serif);margin:0 0 14px">六大支柱 · 十章深度因果精讲</h2>
+<div class="chapter-grid"><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 01</span><span class="pillar-badge" style="background:#1d6b6e">人口与生活水平</span></div>
+  <h3><a href="ch01-pop-ledger.html">人口结构、消费包与收支账本全拆解</a></h3>
+  <p>逐项推导游戏内 Pop 收支账本的每一行数字：工资、分红、受抚养人口年薪（dependent_wage/52）、自给产出、福利金、商品消费包（10,000基准×0.5受抚养系数）、五类税基与财富 102%/98% 升降红线。</p>
+  <div class="ch-flow"><strong>链路：</strong>工资与雇佣 · 市场价格与MAPI → <strong>本章</strong> → 工作满意度与跳槽 · 利益集团与政治运动</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 02</span><span class="pillar-badge" style="background:#b06c1d">工资、市场与财政</span></div>
+  <h3><a href="ch02-wages-hiring.html">工资定价、工作满意度与雇佣机制</a></h3>
+  <p>彻底拆解 Vic3 1.15.3 劳动力市场黑盒：基准工资(Normal Wage)、建筑每周 ±10% 调薪闭环、利润率与 0.67×预期SoL 目标函数、分红/福利/外资修正、10%/30% 职业比例锁、+10% 挖人门槛与 Job Satisfaction 完整算式。</p>
+  <div class="ch-flow"><strong>链路：</strong>人口资格与收支 · 建筑盈亏与商品价 → <strong>本章</strong> → 去农化与工业化速度 · 国内迁移与求职者</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 03</span><span class="pillar-badge" style="background:#b06c1d">工资、市场与财政</span></div>
+  <h3><a href="ch03-market-trade.html">商品市场、MAPI、世界市场与海峡贸易</a></h3>
+  <p>完整覆盖 1.9–1.15.3 彻底重做的世界市场与贸易中心体系：±75% 定价公式、50% 短缺惩罚、世界市场枢纽距离与结冰系数、贸易优势算法、威望商品 +20% 吞吐、垄断 +20% 溢价、以及 1.15 新增海峡通行费与海盗拦截公式。</p>
+  <div class="ch-flow"><strong>链路：</strong>建筑生产与消费包 · 外交条约(贸易特权/免税) → <strong>本章</strong> → 人口生活水平 · 工业利润与 GDP</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 04</span><span class="pillar-badge" style="background:#b06c1d">工资、市场与财政</span></div>
+  <h3><a href="ch04-buildings-finance.html">建筑投资、所有权、公司与财政金融</a></h3>
+  <p>解析庄园/金融区/公司总部所有权体系、投资池再投资与私有化/国有化成本（250/500 每建造点）、公司繁荣度 100/75 开关、规模经济与信用上限/破产红线。</p>
+  <div class="ch-flow"><strong>链路：</strong>商品价与工资 · 经济体制法律 → <strong>本章</strong> → 人群分红与政治力量 · 国家威望与列强排名</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 05</span><span class="pillar-badge" style="background:#9b2c3d">政治、运动与人物</span></div>
+  <h3><a href="ch05-politics-laws.html">利益集团、政治运动、立法与合法性</a></h3>
+  <p>厘清 1.8–1.15.3 全新政治生态：利益集团强权(20%)/边缘化(5%)滞回线、政治运动三元支持度(34%/33%/33%)与激进内战红线(75%/100%)、立法三阶段检定与条约立法承诺加成。</p>
+  <div class="ch-flow"><strong>链路：</strong>人口财富与识字率 · 人物意识形态 → <strong>本章</strong> → 人物意识形态生成 · 外交游说与条约</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 06</span><span class="pillar-badge" style="background:#9b2c3d">政治、运动与人物</span></div>
+  <h3><a href="ch06-character-ideology.html">人物系统与意识形态几率机制全解</a></h3>
+  <p>彻底拆解 Vic3 1.15.3 人物意识形态抽取公式：合法候选池 → 基础权重 + 立法顺逆加减权 → 政治运动压力核爆级加权(MOVEMENT_PRESSURE_IDEOLOGY_FACTOR = +1000) → 潜在继任者声望×职位加权(含历史人物 ×2.0) → 路径锁定 ×0.1 与实战刷词条手法。</p>
+  <div class="ch-flow"><strong>链路：</strong>利益集团与政治运动 · 现行法律与科技 → <strong>本章</strong> → 立法通过率与改革路线 · 统治者权威与选举势头</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 07</span><span class="pillar-badge" style="background:#1f4e8c">外交条约与集团</span></div>
+  <h3><a href="ch07-treaties.html">外交条约、意愿分计算与续签机制全拆解</a></h3>
+  <p>完全基于 1.15.3 static_treaty_acceptance.txt、00_ai.txt 与全部 36 份 treaty_articles/*.txt 源码拆解：全局基础意愿项、1/10/30 随机接受曲线、各外交主张正负分值与上限、续签(Renegotiation)对 bad_faith / 公平度 / 锁定条款 / 约束期的全部影响、违约惩罚与 1.15 海军威胁。</p>
+  <div class="ch-flow"><strong>链路：</strong>外交关系、态度与恶名 · 游说团与陆海力量投射 → <strong>本章</strong> → 贸易优势与外国投资 · 立法承诺与强制外交</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 08</span><span class="pillar-badge" style="background:#1f4e8c">外交条约与集团</span></div>
+  <h3><a href="ch08-blocs-plays.html">国家集团、属国自由渴望、外交博弈与恶名</a></h3>
+  <p>汇总 1.7–1.15.3 国际秩序核心常数：国家集团杠杆(200邀请/1000上限)与权争(1.2×威望)、自由渴望增减曲线、外交博弈三阶段(0–21–80–100)、退让信心与 1.15 恶名软上限计算。</p>
+  <div class="ch-flow"><strong>链路：</strong>外交条约与经济依赖 · 陆海军力投射与 GDP → <strong>本章</strong> → 包围网与恶名惩罚 · 市场份额与集团原则</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 09</span><span class="pillar-badge" style="background:#3d5467">陆海军事与战争</span></div>
+  <h3><a href="ch09-military-naval.html">陆军作战、1.15 海军舰船实装与战争支持度</a></h3>
+  <p>全面更新至 1.15.3 军事底层：战斗效率与伤亡公式、军官比例 75% 红线、1.15 全新独立舰船建造/改装/护航/命中率与炮击封锁系统、以及全新非线性战争支持度曲线。</p>
+  <div class="ch-flow"><strong>链路：</strong>军工产能与财政 · 人口与军官资格 → <strong>本章</strong> → 和平协议与恶名 · 外交威慑与海军威胁</div>
+</article><article class="ch-card">
+  <div class="ch-card-head"><span class="ch-num">CH 10</span><span class="pillar-badge" style="background:#5c4687">文化、日志与版本</span></div>
+  <h3><a href="ch10-culture-versions.html">文化接受度、民族觉醒与 1.15.3 版本甄别手册</a></h3>
+  <p>整理 1.8–1.15.3 文化接受度(0–100)、文化狂热与民族觉醒机制、整合州耗时阶梯(2/5/10/15/25年)，并集中甄别社区旧攻略中已完全过时的 10 大版本陷阱！</p>
+  <div class="ch-flow"><strong>链路：</strong>公民权与宗教法律 · 识字率与战争伤亡 → <strong>本章</strong> → 同化与归化速率 · 国家事件与日志链</div>
+</article></div></div>
+        
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted);font-weight:700">⌘</span>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="输入受抚养、工资、意识形态、条约、续签、明治、鸦片、1000、MAPI…">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

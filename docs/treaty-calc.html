@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>外交条约意愿模拟器 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="Victoria 3 1.15.3 外交条约接受度、约束期、续签与海军威胁交互模拟器">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210b">
+  <script defer src="assets/search-index.js?v=20261210b"></script>
+  
+  <script defer src="assets/app.js?v=20261210b"></script>
+  <script defer src="assets/interactive.js?v=20261210b"></script>
+</head>
+<body data-page="treaty-calc">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">外交条约意愿模拟器</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">V3</div>
+    <div class="brand-meta">
+      <strong>维多利亚 3 · 图谱典</strong>
+      <small>VIC3 1.15.3 · IVAN-CHAI</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 条约 / 日志</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop收支账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>17 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>双语百科词典 (621词条)</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">六大支柱 · 十章深度精讲</div>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑投资</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接受度</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
+    底层直采：00_defines / 00_ai / 36条约 / 48意识形态 / 449日志 / 2,407事件
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid wide">
+        <div class="article-col">
+<section class="hero-banner">
+  <div class="eyebrow">DIPLOMATIC TREATY ACCEPTANCE SIMULATOR · VIC3 1.15.3</div>
+  <h1>外交条约意愿分模拟器 · 约束期、续签与海军威胁实算台</h1>
+  <p class="subtitle">严格按照 1.15.3 <code>static_treaty_acceptance.txt</code>、<code>00_ai.txt</code>、<code>00_diplomacy_values.txt</code> 与 36 份 <code>treaty_articles/*.txt</code> 构建。实时演练<strong>基础底分、各类主张上限 (cap_max)、5→15 年资金翻倍、≥50 年断崖扣分、续签恶意惩罚 -(10+2Δ)、锁死条款提醒与 1.15 海军威胁加成</strong>。</p>
+</section>
+
+<div class="treaty-sim-grid">
+  <div class="calc-card">
+    <h3>① 外交环境、约束期、续签与海军威胁设定</h3>
+    <div class="two-col" style="margin-bottom:8px">
+      <div class="calc-row"><label><span>AI 对我方态度</span></label>
+        <select id="ts-att" class="select-ctrl" style="width:100%">
+          <option value="20">友善 / 和解 / 效忠 (+20)</option>
+          <option value="10" selected>合作 / 保护 (+10)</option>
+          <option value="0">冷淡 / 无感 (0)</option>
+          <option value="-10">谨慎 (-10)</option>
+          <option value="-50">敌对 / 霸道 / 好战 / 叛逆 (-50)</option>
+        </select>
+      </div>
+      <div class="calc-row"><label><span>外交关系档位</span></label>
+        <select id="ts-rel" class="select-ctrl" style="width:100%">
+          <option value="10">亲密 ≥80 (+10)</option>
+          <option value="5" selected>友好 50–79 (+5)</option>
+          <option value="0">低于 50 (0)</option>
+        </select>
+      </div>
+      <div class="calc-row"><label><span>我方恶名档位</span></label>
+        <select id="ts-inf" class="select-ctrl" style="width:100%">
+          <option value="0" selected>正常 &lt;25 (0)</option>
+          <option value="-10">臭名昭著 25–49 (-10)</option>
+          <option value="-25">声名狼藉 50–99 (-25)</option>
+          <option value="-50">众矢之的 ≥100 (-50)</option>
+        </select>
+      </div>
+      <div class="calc-row"><label><span>列强位阶差</span></label>
+        <select id="ts-rank" class="select-ctrl" style="width:100%">
+          <option value="10" selected>我方位阶更高 (+10)</option>
+          <option value="0">同等位阶 (0)</option>
+          <option value="-10">我方位阶更低 (-10)</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-row"><label><span>陆海军力投射威慑合计 (陆[-10,+20] + 海[-15,+25])</span><span id="ts-mil-v">+10</span></label><input id="ts-mil" type="range" min="-25" max="45" value="10"></div>
+    <div class="calc-row"><label><span>意识形态观点 ([-25, +10])</span><span id="ts-ideo-v">+0</span></label><input id="ts-ideo" type="range" min="-25" max="10" value="0"></div>
+    <div class="calc-row"><label><span>双向游说团合计 (己方±15 + 对方±15)</span><span id="ts-lobby-v">+0</span></label><input id="ts-lobby" type="range" min="-30" max="30" value="0"></div>
+    <div class="calc-row"><label><span>义务筹码 (Obligations)</span></label>
+      <select id="ts-oblig" class="select-ctrl" style="width:100%">
+        <option value="0" selected>无义务交换 (0)</option>
+        <option value="30">我欠 AI 义务 / 兑现 AI 欠我义务 (+30)</option>
+        <option value="15">同上，但我方近期曾背信义务 (+15)</option>
+        <option value="-40">要求 AI 欠我义务 (-40)</option>
+      </select>
+    </div>
+    <div class="calc-row"><label><span>约束期年限 (Binding Period：15年资金翻倍，≥50年断崖!)</span><span id="ts-years-v">10 年</span></label><input id="ts-years" type="range" min="5" max="99" value="10"></div>
+    <div class="calc-row"><label><input id="ts-equal" type="checkbox"> 构成双方均获益的等值互换 (+30)</label></div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+    <div class="calc-row"><label><input id="ts-reneg" type="checkbox"> <strong>续签/重谈模式 (Renegotiation)</strong> — 跳过公平度但检查恶意改约</label></div>
+    <div class="calc-row"><label><span>恶意改约差值 (bad_faith_factor，仅续签改差时生效)</span><span id="ts-badfaith-v">0</span></label><input id="ts-badfaith" type="range" min="0" max="40" value="0"></div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+    <div class="calc-row"><label><input id="ts-naval" type="checkbox"> <strong>启用 1.15 海军威胁 (Threaten Naval Hostilities)</strong></label></div>
+    <div class="calc-row"><label><span>对方海军脆弱度 (贸易+沿海GDP+海威)</span><span id="ts-nvuln-v">60%</span></label><input id="ts-nvuln" type="range" min="0" max="100" value="60"></div>
+    <div class="calc-row"><label><span>我方历史炮舰平均破坏分 (65=1.0×，满97.5=1.5×)</span><span id="ts-ndmg-v">65</span></label><input id="ts-ndmg" type="range" min="0" max="100" value="65"></div>
+  </div>
+
+  <div>
+    <div class="calc-card" style="margin-bottom:16px">
+      <h3>② 条约意愿总分与接受概率</h3>
+      <div id="ts-score-box" class="score-meter"></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <select id="ts-add-article" class="select-ctrl" style="flex:1"></select>
+        <button type="button" id="ts-add-btn" class="btn-pill primary">+ 添加条款</button>
+      </div>
+      <div id="ts-basket"></div>
+    </div>
+    <div class="calc-card">
+      <h3>③ 逐项得分明细（1.15.3 源码逻辑）</h3>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>计分项</th><th>意愿分</th></tr></thead><tbody id="ts-breakdown"></tbody></table></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <a href="ledgers.html#treaty_articles" class="btn-pill">查看全部 36 条款源码表 →</a>
+        <a href="ch07-treaties.html" class="btn-pill">阅读第七章深度解析 →</a>
+      </div>
+    </div>
+  </div>
+</div></div>
+        
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted);font-weight:700">⌘</span>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="输入受抚养、工资、意识形态、条约、续签、明治、鸦片、1000、MAPI…">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

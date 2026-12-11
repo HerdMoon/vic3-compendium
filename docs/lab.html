@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>红线墙与实算排障台 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="Victoria 3 1.15.3 红线常量墙、4合1实算器与排障台">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210b">
+  <script defer src="assets/search-index.js?v=20261210b"></script>
+  <script defer src="assets/graph-data.js?v=20261210b"></script>
+  <script defer src="assets/app.js?v=20261210b"></script>
+  <script defer src="assets/interactive.js?v=20261210b"></script>
+</head>
+<body data-page="lab">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">红线墙与实算排障台</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">V3</div>
+    <div class="brand-meta">
+      <strong>维多利亚 3 · 图谱典</strong>
+      <small>VIC3 1.15.3 · IVAN-CHAI</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 条约 / 日志</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop收支账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>17 大核心数据速查表</span></a><a href="lab.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>双语百科词典 (621词条)</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">六大支柱 · 十章深度精讲</div>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑投资</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接受度</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
+    底层直采：00_defines / 00_ai / 36条约 / 48意识形态 / 449日志 / 2,407事件
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid wide">
+        <div class="article-col">
+<section class="hero-banner">
+  <div class="eyebrow">REDLINES · 4-IN-1 SIMULATORS · TROUBLESHOOTING · VIC3 1.15.3</div>
+  <h1>红线常量墙 · 4 合 1 实算实验室 · 14 症状排障台</h1>
+  <p class="subtitle">直采 Victoria 3 1.15.3 <code>00_defines.txt</code> 与 <code>00_ai.txt</code>。包含建筑调薪/满意度、人物意识形态 (+1000 运动压力)、条约违约恶名与 1.15 海战命中护航四大实算器。</p>
+</section>
+
+<div class="tab-bar">
+  <button type="button" class="tab-btn active" data-lab-tab="redlines">32 条 1.15.3 红线常量墙</button>
+  <button type="button" class="tab-btn" data-lab-tab="calc">4 合 1 实机常数计算器</button>
+  <button type="button" class="tab-btn" data-lab-tab="troubleshoot">14 大高频痛点排障台</button>
+</div>
+
+<div data-lab-panel="redlines">
+  <div class="filter-bar">
+    <input id="red-search" class="input-ctrl" type="search" placeholder="搜索红线数值或关键词（如 1000、102%、50年、75%、10%、0.67）…">
+    <select id="red-pillar" class="select-ctrl"><option value="all">全部六大支柱 (32 条)</option><option value="population">人口与生活水平</option><option value="economy">工资、市场与财政</option><option value="politics">政治、运动与人物</option><option value="diplomacy">外交条约与集团</option><option value="military">陆海军事与战争</option><option value="culture">文化、日志与版本</option></select>
+  </div>
+  <div id="redline-grid" class="glossary-grid"></div>
+</div>
+
+<div data-lab-panel="calc" hidden>
+  <div class="calc-grid">
+    <div class="calc-card">
+      <h3>① 建筑调薪闭环 &amp; 工作满意度检定器</h3>
+      <div class="calc-row"><label><span>建筑当前毛利润率 (涨薪≥20% / 扩招≥15% / 降薪≤10%)</span><span id="c1-margin-v">22%</span></label><input id="c1-margin" type="range" min="-20" max="60" value="22"></div>
+      <div class="calc-row"><label><span>建筑当前雇佣率 (≤50% 可主动加薪抢人)</span><span id="c1-emp-v">45%</span></label><input id="c1-emp" type="range" min="5" max="100" value="45"></div>
+      <div class="calc-row"><label><span>主要员工当前 SoL</span><span id="c1-sol-v">SoL 9</span></label><input id="c1-sol" type="range" min="3" max="30" value="9"></div>
+      <div class="calc-row"><label><span>员工预期 SoL</span><span id="c1-expsol-v">预期 12</span></label><input id="c1-expsol" type="range" min="5" max="30" value="12"></div>
+      <div class="calc-row"><label><span>外资持股占比 (满 100% 压低目标薪 -25%)</span><span id="c1-foreign-v">0%</span></label><input id="c1-foreign" type="range" min="0" max="100" step="10" value="0"></div>
+      <div class="calc-row"><label><span>具备更高阶职业资格比例 (每 1% 扣 1 满意度)</span><span id="c1-hiqual-v">40%</span></label><input id="c1-hiqual" type="range" min="0" max="100" step="5" value="40"></div>
+      <div class="calc-row"><label><input id="c1-afford" type="checkbox" checked> 员工能负担当前消费包与税收 (+1000 / 否则 -100)</label></div>
+      <div id="c1-out" class="calc-result"></div>
+    </div>
+
+    <div class="calc-card">
+      <h3>② 人物意识形态几率模拟器 (+1000 运动压力)</h3>
+      <div class="calc-row"><label><span>目标意识形态脚本基础分 (主流100 / 温和50)</span><span id="c2-base-v">100</span></label><input id="c2-base" type="range" min="10" max="300" step="10" value="100"></div>
+      <div class="calc-row"><label><span>现行「最反对法律」条数 (每条 +17)</span><span id="c2-dis-v">2 条</span></label><input id="c2-dis" type="range" min="0" max="8" value="2"></div>
+      <div class="calc-row"><label><span>现行「最赞成法律」条数 (每条 -17)</span><span id="c2-fav-v">0 条</span></label><input id="c2-fav" type="range" min="0" max="6" value="0"></div>
+      <div class="calc-row"><label><span>对应政治运动对该 IG 压力 (100% = +1,000!)</span><span id="c2-mv-v">30%</span></label><input id="c2-mv" type="range" min="0" max="100" step="5" value="30"></div>
+      <div class="calc-row"><label><span>[仅IG领袖换届] 现存同意识形态候选人总声望</span><span id="c2-prom-v">60</span></label><input id="c2-prom" type="range" min="0" max="200" step="10" value="60"></div>
+      <div class="calc-row"><label><input id="c2-hist" type="checkbox"> 候选人为历史人物 (声望权重 ×2.0)</label></div>
+      <div class="calc-row"><label><span>同 IG 其余候选意识形态总权重</span><span id="c2-other-v">250</span></label><input id="c2-other" type="range" min="50" max="1200" step="25" value="250"></div>
+      <div id="c2-out" class="calc-result"></div>
+    </div>
+
+    <div class="calc-card">
+      <h3>③ 外交条约中途撕毁违约恶名计算器</h3>
+      <div class="calc-row"><label><span>条约类型</span></label>
+        <select id="c3-type" class="select-ctrl" style="width:100%">
+          <option value="alliance">同盟条约 (恶名 3×剩余年 锁 10–50，关系 -10~-80)</option>
+          <option value="money">资金转让 (恶名 1×剩余年 锁 5–20，关系 -10)</option>
+          <option value="other">一般双边持续条款</option>
+        </select>
+      </div>
+      <div class="calc-row"><label><span>距离约束期到期剩余年数 (0 = 已到期免费撤约)</span><span id="c3-rem-v">剩余 8 年</span></label><input id="c3-rem" type="range" min="0" max="25" value="8"></div>
+      <div id="c3-out" class="calc-result"></div>
+    </div>
+
+    <div class="calc-card">
+      <h3>④ 1.15.3 海战命中率 &amp; 护航屏蔽计算器</h3>
+      <div class="calc-row"><label><span>目标舰船航速 (Speed)</span><span id="c4-spd-v">18</span></label><input id="c4-spd" type="range" min="5" max="35" value="18"></div>
+      <div class="calc-row"><label><span>目标舰船可见度 (Visibility，÷15 抵消航速)</span><span id="c4-vis-v">60</span></label><input id="c4-vis" type="range" min="10" max="150" step="5" value="60"></div>
+      <div class="calc-row"><label><span>攻击方舰炮精度 (Accuracy，×5 抵消航速)</span><span id="c4-acc-v">3</span></label><input id="c4-acc" type="range" min="1" max="10" step="0.5" value="3"></div>
+      <div class="calc-row"><label><span>我方舰队总护航值 (Screening)</span><span id="c4-scr-v">80</span></label><input id="c4-scr" type="range" min="0" max="200" step="5" value="80"></div>
+      <div class="calc-row"><label><span>我方舰队总易损度 (Vulnerability)</span><span id="c4-vuln-v">100</span></label><input id="c4-vuln" type="range" min="10" max="200" step="5" value="100"></div>
+      <div id="c4-out" class="calc-result"></div>
+    </div>
+  </div>
+</div>
+
+<div data-lab-panel="troubleshoot" hidden>
+  <div class="filter-bar"><input id="ts-search" class="input-ctrl" type="search" placeholder="输入痛点关键词（如 童工、比例锁、补贴、意识形态、条约、99年、海军、战争支持度）…"></div>
+  <div id="troubleshoot-list"></div>
+</div></div>
+        
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted);font-weight:700">⌘</span>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="输入受抚养、工资、意识形态、条约、续签、明治、鸦片、1000、MAPI…">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

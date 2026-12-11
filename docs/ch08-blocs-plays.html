@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>国家集团、属国自由渴望、外交博弈与恶名 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="汇总 1.7–1.15.3 国际秩序核心常数：国家集团杠杆(200邀请/1000上限)与权争(1.2×威望)、自由渴望增减曲线、外交博弈三阶段(0–21–80–100)、退让信心与 1.15 恶名软上限计算。">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210b">
+  <script defer src="assets/search-index.js?v=20261210b"></script>
+  
+  <script defer src="assets/app.js?v=20261210b"></script>
+  <script defer src="assets/interactive.js?v=20261210b"></script>
+</head>
+<body data-page="chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">国家集团、属国自由渴望、外交博弈与恶名</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">V3</div>
+    <div class="brand-meta">
+      <strong>维多利亚 3 · 图谱典</strong>
+      <small>VIC3 1.15.3 · IVAN-CHAI</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 条约 / 日志</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop收支账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>17 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>双语百科词典 (621词条)</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">六大支柱 · 十章深度精讲</div>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑投资</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接受度</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
+    底层直采：00_defines / 00_ai / 36条约 / 48意识形态 / 449日志 / 2,407事件
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid">
+        <div class="article-col">
+<section class="hero-banner">
+  <div class="eyebrow"><span class="pillar-badge" style="background:var(--p-diplomacy)">外交条约与集团</span> <span>CHAPTER 08</span></div>
+  <h1>国家集团、属国自由渴望、外交博弈与恶名</h1>
+  <p class="subtitle">汇总 1.7–1.15.3 国际秩序核心常数：国家集团杠杆(200邀请/1000上限)与权争(1.2×威望)、自由渴望增减曲线、外交博弈三阶段(0–21–80–100)、退让信心与 1.15 恶名软上限计算。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">Power Blocs, Subject Liberty Desire, Diplomatic Plays &amp; Infamy</span>
+    <span class="meta-chip">基准：Victoria 3 1.15.3 (Ivan-Chai)</span>
+  </div>
+</section>
+<div class="context-grid">
+  <div class="context-box"><h4>↑ 上游输入</h4><ul><li><a href="ch07-treaties.html">外交条约与经济依赖</a>：条约直接生成杠杆(如盟约+400)与经济依赖度(0–5)</li><li><a href="ch09-military-naval.html">陆海军力投射与 GDP</a>：军力对比主导博弈信心、退让率与中立度</li></ul></div>
+  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">威望与力量投射 → 国家集团杠杆与凝聚力 / 属国自由渴望 / 外交博弈退让信心(Boldness+Confidence) → 和平协议与领土扩张。</p></div>
+  <div class="context-box"><h4>↓ 下游驱动</h4><ul><li><a href="ch07-treaties.html">包围网与恶名惩罚</a>：恶名 25/50/100 依次拉高外交维护费(+25%/+50%/+100%)与条约扣分</li><li><a href="ch03-market-trade.html">市场份额与集团原则</a>：关税同盟型国家集团共享统一大市场与 4 项满级原则</li></ul></div>
+</div>
+<figure class="diagram-card">
+  <figcaption class="diagram-head">
+    <span>机制流转图 · 点击节点跳转对应小节</span>
+    <strong>国家集团、博弈三阶段与恶名体系</strong>
+  </figcaption>
+  <div class="diagram-scroll">
+    <svg viewBox="0 0 860 150" width="100%" style="max-width:860px;height:auto;display:block;margin:0 auto" role="img" aria-label="国家集团、博弈三阶段与恶名体系">
+      <defs>
+        <marker id="vic-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8c6d46"/>
+        </marker>
+      </defs>
+      <g class="svg-jump" data-jump="#power-blocs" style="cursor:pointer"><rect x="16" y="42" width="190" height="66" rx="9" fill="#e6eef8" stroke="#1f4e8c" stroke-width="1.5"/><text x="111.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">国家集团与杠杆</text><text x="111.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">净杠杆200邀群 / 1.2×威望夺权</text></g><g class="svg-jump" data-jump="#diplomatic-plays-infamy" style="cursor:pointer"><rect x="242" y="42" width="190" height="66" rx="9" fill="#fae8eb" stroke="#9b2c3d" stroke-width="1.5"/><text x="337.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">外交博弈 0-21-80-100</text><text x="337.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">信心+胆量&lt;0退让 / 退还75%恶名</text></g><g class="svg-jump" data-jump="#diplomatic-plays-infamy" style="cursor:pointer"><rect x="468" y="42" width="185" height="66" rx="9" fill="#fdf0dc" stroke="#b06c1d" stroke-width="1.5"/><text x="560.5" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">1.15 双指标恶名</text><text x="560.5" y="88.0" text-anchor="middle" font-size="11" fill="#465569">人口+GDP软上限10 / 首都×2</text></g><g class="svg-jump" data-jump="#power-blocs" style="cursor:pointer"><rect x="686" y="42" width="158" height="66" rx="9" fill="#e6f2f0" stroke="#1d6b6e" stroke-width="1.5"/><text x="765.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">属国自由渴望</text><text x="765.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">≥75自治 / ≥90独立</text></g><line x1="206" y1="75" x2="240" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="432" y1="75" x2="466" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="653" y1="75" x2="684" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/>
+    </svg>
+  </div>
+</figure>
+<section id="power-blocs" class="mech-section"><h2>8.1 国家集团：杠杆 (200 门槛)、凝聚力与权力斗争</h2><span class="sec-en">Power Bloc Leverage, Cohesion &amp; Power Struggles</span>
+<ul>
+  <li><strong>组建与维持</strong>：仅限位阶 ≥6（列强/主要强权）建立，领袖固定消耗 <code>500</code> 影响力，至少需要 <code>2</code> 名成员维持，最多激活 <code>4</code> 项原则（每满 <code>2,000</code> 委任进度获 1 点委任，上限存 3 点）。</li>
+  <li><strong>杠杆 (Leverage)</strong>：单国总原始杠杆池 <code>MAX_LEVERAGE = 1,000</code>，每周向目标值漂移 <code>2%</code>（最低 ±1）。净杠杆优势达到 <code>200</code>（<code>leverage_threshold_to_invite = 200</code>）即可强制邀请入群！人口杠杆抗性每百万人口累加，在 <code>1 亿人口</code> 封顶；国内亲/反游说团提供 <code>500 × Clout</code> 杠杆。</li>
+  <li><strong>权力斗争 (Power Struggle)</strong>：当非领袖成员威望超过领袖的 <strong>1.20 倍</strong>（<code>120%</code>）时自动发起夺权（掉破 1.15 倍则失败），持续 <strong>12 个月</strong>（原创始人夺权打 0.75 折仅需 9 个月）即夺走集团领袖宝座！</li>
+</ul>
+</section><section id="diplomatic-plays-infamy" class="mech-section"><h2>8.2 外交博弈三阶段、退让机制与 1.15.3 恶名公式</h2><span class="sec-en">Diplomatic Plays, Backing Down &amp; 1.15.3 Infamy Formula</span>
+<ul>
+  <li><strong>博弈三阶段（每日 +1 升级，操作暂停 5 天上限 20 天）</strong>：<code>0–21</code> 开局阶段（守方设目标，禁止拉人）；<code>21–80</code> 外交拉拢期（可用义务/盟约/割地拉拢，升级 ≥10 后 AI 开始拉人）；<code>80–100</code> 战前倒计时（锁定双方阵营，不可再拉人）；<code>100</code> 正式开战。</li>
+  <li><strong>退让条件</strong>：升级 ≥30 且 AI 的 <code>信心(Confidence) + 胆量(Boldness) &lt; 0</code> 时开始概率退让；若低于 <code>-75</code> 且升级 ≥95，AI <strong>必然退让</strong>。若一方退让，未执行的目标退还 <strong>75% 恶名</strong>（帮手退还 100%）；和谈未割让的目标退还 <strong>50% 恶名</strong>！</li>
+  <li><strong>1.15.3 恶名软上限与减免</strong>：
+    <ul>
+      <li>基础恶名由目标州占世界人口与世界 GDP 份额共同计算（各占 <code>0.375</code> 权重，单州各在 <code>10</code> 点进入 <code>0.5×</code> 软衰减，上限 <code>15</code> 点），乘以地区地位系数（<strong>首都 ×2.0、主流文化本土 ×1.5、已整合 ×1.0、未整合 ×0.5</strong>）。</li>
+      <li>关键减免项：有宣称 <code>-75%</code>、脚本统一博弈 <code>-70%</code>、未整合 <code>-50%</code>、本国本土 <code>-25%</code>（科技再 -10%）、同语族 <code>-15%</code>、接壤 <code>-10%</code>、镇压叛逆/低自由渴望(&lt;25)属国直接 <strong>×0.25</strong>！</li>
+      <li>基础年衰减：<code>-5.0 恶名/年</code>（随剩余影响力加成）。</li>
+    </ul>
+  </li>
+</ul>
+</section>
+<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">200 / 1.2×</div><h4>入群杠杆与夺权红线</h4><p>净杠杆 ≥200 可邀入国家集团；成员威望 ≥领袖 1.2 倍触发 12 个月夺权。</p></div><div class="redline-item"><div class="redline-val">21 / 80 / 100</div><h4>外交博弈三阶段</h4><p>21 开放拉拢，80 封锁阵营，100 开战；退让退 75% 恶名，和谈弃标退 50%。</p></div><div class="redline-item"><div class="redline-val">25 / 50 / 100</div><h4>恶名三档惩罚线</h4><p>依次加 25%/50%/100% 盟约影响力维护费；≥100 触发列强遏制战争。</p></div><div class="redline-item"><div class="redline-val">75 / 90</div><h4>属国自治/独立自由渴望</h4><p>自由渴望 ≥75 可打提高自治战争，≥90 可打独立战争；&lt;25 时宗主吞并恶名 ×0.25。</p></div></div></section>
+<section id="discussion-box" class="discussion-card"><h2>外交博弈与降恶名实战建议</h2>
+<ul>
+  <li><strong>Q：为什么 1.15.3 吞并大清/印度核心大省不再动辄 80 恶名？</strong><br>A：1.15.3 引入了世界占比双指标（人口+GDP）与 <code>10 点软上限 / 15 点单州硬上限</code>，同时保留了未整合 <code>×0.5</code> 与宣称 <code>-75%</code>，使列强征服高人口未开发地区更加可控，而抢占欧洲高 GDP 首都（<code>×2.0</code>）依然代价惨重。</li>
+</ul>
+</section>
+<div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+  <strong style="font-size:13.5px">关联速查与实算工具：</strong>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="ledgers.html#power_bloc_principles" class="btn-pill">69 项国家集团原则全表</a><a href="ledgers.html#diplomatic_actions" class="btn-pill">57 项外交行动全表</a></div>
+</div>
+<nav class="ch-pager"><a href="ch07-treaties.html" class="btn-pill">← 07 · 外交条约、意愿分计算与续签机制全拆解</a><a href="ch09-military-naval.html" class="btn-pill">09 · 陆军作战、1.15 海军舰船实装与战争支持度 →</a></nav></div>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#power-blocs">8.1 国家集团：杠杆 (200 门槛)、凝聚力与权力斗争</a><a href="#diplomatic-plays-infamy">8.2 外交博弈三阶段、退让机制与 1.15.3 恶名公式</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted);font-weight:700">⌘</span>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="输入受抚养、工资、意识形态、条约、续签、明治、鸦片、1000、MAPI…">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>
