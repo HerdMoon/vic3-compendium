@@ -25,7 +25,7 @@ from graph_data import GRAPH_BUNDLE
 from svg_diagrams import CHAPTER_DIAGRAMS, build_home_svg
 
 ALL_CHAPTERS = CHAPTERS_1_5 + CHAPTERS_6_10
-ASSET_VER = "v=20261225a"
+ASSET_VER = "v=20261226a"
 
 
 def load_json(name):
@@ -43,6 +43,7 @@ def write_js(path, prefix, obj):
 def build_sidebar(active_slug, stats):
     tools = [
         ("index.html", "总览与导览 · Overview", "var(--accent)"),
+        ("metrics.html", "★ 核心数值与修正来源反查", "#b52b3b"),
         ("econ-model.html", "★ 建筑闭环与名贵商品评测 (1.15.3)", "#b45309"),
         ("events.html", f"★ 事件/日志关联器 ({stats['events_total']:,})", "#9b2c3d"),
         ("treaty-calc.html", "★ 外交条约意愿模拟器 (36款)", "var(--p-diplomacy)"),
@@ -88,7 +89,7 @@ def build_sidebar(active_slug, stats):
     {tool_links}
   </div>
   <div class="nav-group">
-    <div class="nav-caption">六大支柱 · 十章深度精讲</div>
+    <div class="nav-caption">六大支柱 · 十一章深度精讲</div>
     {ch_links}
   </div>
   <div class="sidebar-foot">
@@ -153,7 +154,7 @@ def wrap_tables(html_str):
     return re.sub(r'(<table class="data-table">.*?</table>)', r'<div class="table-wrap">\1</div>', html_str, flags=re.S)
 
 
-def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, events_jes, econ_model):
+def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, events_jes, econ_model, metrics_data):
     # Prepare enriched ledger JS chunks
     ta_rows = []
     for a in treaty_articles:
@@ -197,9 +198,11 @@ def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, event
     write_js(os.path.join(ASSETS_DIR, "graph-data.js"), "window.__VIC3_GRAPH__=", GRAPH_BUNDLE)
     write_js(os.path.join(ASSETS_DIR, "events-jes-data.js"), "window.__VIC3_EVENTS_JES__=", events_jes)
     write_js(os.path.join(ASSETS_DIR, "econ-model-data.js"), "window.__VIC3_ECON_MODEL__=", econ_model)
+    write_js(os.path.join(ASSETS_DIR, "metrics-data.js"), "window.__VIC3_METRICS__=", metrics_data)
 
     # Build Rich Global Ctrl+K Search Index with exact-row deep links & Chinese aliases
     search = [
+        {"title": "★ 核心数值与修正来源反查器 (14 核心 + 763 全词条)", "sub": "一键反查贸易优势、MAPI、吞吐量、再投资、公司槽位、征税能力、合法性等全部法律/科技/原则/法令来源", "kind": "专属工具", "href": "metrics.html", "kw": "核心数值 修正 反查 贸易优势 MAPI 吞吐量 再投资 公司槽位 建造效率 征税能力 合法性 政治力量 恶名 自由渴望"},
         {"title": "★ 1.15.3 建筑闭环产出与名贵商品评测 (鲲鹏鸭列昂惕夫模型)", "sub": "大经济理论、研讨会讨论精华、61 建筑闭环人均 + 8大资源(含铜) + 41大类/76种名贵商品双轨梯队", "kind": "专属工具", "href": "econ-model.html", "kw": "鲲鹏鸭 菜鸡仓鼠轮 大经济模型 建筑产出 闭环 人均GDP 名贵商品 威望商品 铜矿 电子厂 汽车 武器厂 烟草 牛消费"},
         {"title": "理论与研讨精华：大经济模型、生产方式五铁律与「牛消费」", "sub": "通解+特解、黄色炸药、丝绸削弱经济、FW电子厂/电话机、大战略游戏玩梗澄清与 1.15.3 四大巨变", "kind": "经济模型专题", "href": "econ-model.html#theory", "kw": "大经济模型 通解 特解 黄色炸药 丝绸削弱 电话机 电子厂 大战略游戏 牛消费 住友 金属矿业财团 电动卷烟机 离心分晶机 鲲鹏鸭 菜鸡仓鼠轮"},
         {"title": "双周期选型：前期百建回报、烧油 vs 省油电发、6-7槽终极公司骨架", "sub": "13消费组牛消费Δ矩阵 + 1836–1875建造力回报TOP7 + 柴油切电发灵敏度 + 1.15.3 生产方式铁律", "kind": "经济模型专题", "href": "econ-model.html#needs", "kw": "公司槽 选公司 烧油 省油 柴油发动机 电力发动机 建造力回报 商船 外贸流 住友 金属矿业财团 严禁事项"},
@@ -211,6 +214,8 @@ def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, event
         {"title": "交互概念因果星图 (24节点)", "sub": "食品涨价、采矿扩张、教育改革、战争封锁等系统级因果传导图", "kind": "专属工具", "href": "map.html", "kw": "星图 因果 MAPI 食物 教育 封锁"},
         {"title": "官方游戏概念词典 (621 词条)", "sub": "双语标题索引 + 中文释义，覆盖接纳地位、征税能力、杠杆、粮食安全、同化", "kind": "专属工具", "href": "glossary.html", "kw": "词典 概念 同化 皈依 杠杆 影响优势 受扶养 受抚养 接纳度 接受度"},
     ]
+    for m in metrics_data["flagships"]:
+        search.append({"title": f"核心数值：{m['zh']}", "sub": f"{m['base']} · {m['total_sources']} 条来源反查", "kind": "核心数值", "href": f"metrics.html#{m['id']}", "kw": f"{m['id']} {m['en']} {m['formula']}"})
     for ch in ALL_CHAPTERS:
         search.append({"title": f"CH {ch['num']} · {ch['title']}", "sub": ch["subtitle"][:95], "kind": "深度章节", "href": ch["slug"], "kw": ch["en"]})
         for s in ch["sections"]:
@@ -332,11 +337,12 @@ def build_index(stats):
         ("① Pop 账本 & 自耕农 vs 雇工对比", "ch01-pop-ledger.html#subsistence-vs-wage"),
         ("② 人口需求包、替代权重与名贵商品", "ch01-pop-ledger.html#pop-needs-prestige"),
         ("③ 建筑利润去向：储备→分红→再投资", "ch04-buildings-finance.html#profit-flow"),
-        ("④ 政治运动全周期与叛乱/影响阶层", "ch05-politics-laws.html#movements-civilwar"),
-        ("⑤ 1.15.3 闭环建筑与名贵商品评级", "econ-model.html"),
-        ("⑥ 工资雇佣、意识形态与条约续签", "ch07-treaties.html#renegotiation-renewal"),
-        ("⑦ 193 国事件/日志/决议关联查看器", "events.html"),
-        ("⚠ 1.15.3 版本甄别：破除 8 大老误区", "ch10-culture-versions.html#version-audit"),
+        ("④ 公司、五大特许权、垄断与名贵商品", "ch11-companies.html"),
+        ("⑤ 核心数值反查：贸易优势 / MAPI / 吞吐", "metrics.html#trade_advantage"),
+        ("⑥ 政治运动全周期与叛乱/影响阶层", "ch05-politics-laws.html#movements-civilwar"),
+        ("⑦ 1.15.3 闭环建筑与名贵商品评级", "econ-model.html"),
+        ("⑧ 193 国事件/日志/决议关联查看器", "events.html"),
+        ("⚠ 版本甄别：破除 8 大老攻略误区", "ch10-culture-versions.html#version-audit"),
     ]
     hot_pills = "".join(f'<a href="{h}" class="btn-pill">{escape(q)}</a>' for q, h in hot_qs)
 
@@ -355,6 +361,10 @@ def build_index(stats):
 </section>
 
 <div class="five-col" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px">
+  <a href="metrics.html" class="card" style="border-top:4px solid #b52b3b;text-decoration:none;color:inherit">
+    <h3>★ 核心数值与修正反查器</h3>
+    <p>反查贸易优势、MAPI、吞吐量、公司槽位等 14 项核心指标与全游戏 {stats["all_mods"]} 项修正词条的全部法律/科技/集团原则来源。</p>
+  </a>
   <a href="econ-model.html" class="card" style="border-top:4px solid #b06c1d;text-decoration:none;color:inherit">
     <h3>★ 1.15.3 建筑闭环 &amp; 名贵商品</h3>
     <p>复现并升级鲲鹏鸭/菜鸡仓鼠轮 Leontief 闭环模型：61 产业建筑从夯到拉排序、8 矿产(含1.15铜)耗用与 41 类名贵商品双轨评级。</p>
@@ -405,7 +415,7 @@ def build_index(stats):
   <div style="display:flex;flex-wrap:wrap;gap:8px">{hot_pills}</div>
 </div>
 
-<h2 style="font-family:var(--font-serif);margin:0 0 14px">六大支柱 · 十章深度因果精讲</h2>
+<h2 style="font-family:var(--font-serif);margin:0 0 14px">六大支柱 · 十一章深度因果精讲</h2>
 <div class="chapter-grid">{"".join(ch_cards)}</div>'''
     with open(os.path.join(DOCS_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(wrap_page("全景总览", "Victoria 3 1.15.3 (Ivan-Chai) 系统图谱、闭环经济模型、核心公式与国家事件日志查看器", "index.html", "home", main_html, stats))
@@ -1051,6 +1061,79 @@ def build_glossary_page(stats):
         f.write(wrap_page("双语百科词典", "Victoria 3 1.15.3 官方双语游戏概念百科词典", "glossary.html", "glossary", main_html, stats, scripts=("assets/glossary-data.js",)))
 
 
+def build_metrics_page(stats, metrics_data):
+    p_opts = '<option value="all">全部六大支柱 (14 项核心数值)</option>' + "".join(
+        f'<option value="{p["id"]}">仅看：{escape(p["zh"])}</option>' for p in GRAPH_BUNDLE["pillars"]
+    )
+    quick_pills = "".join(
+        f'<a href="#{m["id"]}" class="btn-pill" data-metric-jump="{m["id"]}">{escape(m["zh"].split(" (")[0])}</a>'
+        for m in metrics_data["flagships"]
+    )
+    main_html = f'''
+<section class="hero-banner">
+  <div class="eyebrow">CORE METRICS &amp; MODIFIER SOURCES REVERSE-LOOKUP · VIC3 1.15.3</div>
+  <h1>核心数值与修正来源反查器</h1>
+  <p class="subtitle">仿照 EU5 核心数值反查体系构建，直接扫描本地 Victoria 3 1.15.3 源码中的全部法律、科技、国家集团原则、州法令、公司繁荣、州特质、人物特质与生产方式。上篇拆解 <strong>{stats["flagships"]} 项战略核心数值</strong>（含基准值、完整公式与按类别汇总的精确来源），下篇提供 <strong>{stats["all_mods"]} 项全游戏修正词条</strong>（共 {stats["total_links"]:,} 条映射）的即时反查。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">{stats["flagships"]} 项核心数值全景拆解</span>
+    <span class="meta-chip">{stats["all_mods"]} 项全游戏修正词条</span>
+    <span class="meta-chip">{stats["total_links"]:,} 条法律/科技/原则/法令映射</span>
+    <span class="meta-chip">支持 #trade_advantage 等锚点直达</span>
+  </div>
+</section>
+
+<div class="card" style="margin-bottom:16px">
+  <div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:8px">快速直达核心数值：</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">{quick_pills}</div>
+</div>
+
+<div class="tab-bar">
+  <button type="button" class="tab-btn active" data-metrics-tab="flagships">① {stats["flagships"]} 项核心数值拆解与来源反查</button>
+  <button type="button" class="tab-btn" data-metrics-tab="allmods">② 全游戏 {stats["all_mods"]} 项修正词条反查库</button>
+</div>
+
+<div id="metrics-flagships-panel" data-metrics-panel="flagships">
+  <div class="filter-bar">
+    <input id="met-search" class="input-ctrl" type="search" placeholder="检索核心数值、公式或具体来源（如 自由贸易、贸易优势、MAPI、公司槽、吞吐、再投资、自由渴望）…">
+    <select id="met-pillar" class="select-ctrl">{p_opts}</select>
+    <button type="button" class="btn-pill" id="met-expand-all">全部展开 / 收起</button>
+    <span id="met-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
+  </div>
+  <div id="metrics-stack" class="metrics-stack"></div>
+</div>
+
+<div id="metrics-allmods-panel" data-metrics-panel="allmods" hidden>
+  <div class="filter-bar">
+    <input id="mod-search" class="input-ctrl" type="search" placeholder="输入中文词条名、英文 modifier_key 或来源名称（如 trade_advantage、throughput、legitimacy、自由贸易）…">
+    <select id="mod-scope" class="select-ctrl">
+      <option value="all">全部作用域 ({stats["all_mods"]} 项)</option>
+      <option value="国家">国家级 (country_*)</option>
+      <option value="州">州级 (state_*)</option>
+      <option value="建筑">建筑级 (building_*)</option>
+      <option value="军事">军事级 (unit_* / military_*)</option>
+      <option value="人物/集团">人物与集团 (character_* / interest_group_*)</option>
+      <option value="其他">其他作用域</option>
+    </select>
+    <span id="mod-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
+  </div>
+  <div class="table-wrap"><table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:26%">修正中文名</th>
+        <th style="width:28%">底层修正键 (Modifier Key)</th>
+        <th style="width:9%">作用域</th>
+        <th style="width:9%">来源数</th>
+        <th>来源分布预览（点击行展开完整清单）</th>
+      </tr>
+    </thead>
+    <tbody id="mod-tbody"></tbody>
+  </table></div>
+  <div id="mod-pager" class="pager-bar" hidden></div>
+</div>'''
+    with open(os.path.join(DOCS_DIR, "metrics.html"), "w", encoding="utf-8") as f:
+        f.write(wrap_page("核心数值与修正来源反查", "Victoria 3 1.15.3 14项核心数值拆解与763项修正词条全量反查器", "metrics.html", "metrics", main_html, stats, scripts=("assets/metrics-data.js",)))
+
+
 def main():
     treaty_articles = load_json("treaty_articles.json")
     pop_econ = load_json("pop_economy.json")
@@ -1059,6 +1142,7 @@ def main():
     glossary = load_json("glossary.json")
     events_jes = load_json("events_jes.json")
     econ_model = load_json("econ_model.json")
+    metrics_data = load_json("metrics.json")
 
     stats = {
         "jes": len(events_jes["jes"]),
@@ -1067,10 +1151,14 @@ def main():
         "events_total": len(events_jes["jes"]) + len(events_jes["events"]) + len(events_jes["decisions"]),
         "countries": len(events_jes["countries"]),
         "glossary": len(glossary),
+        "flagships": metrics_data["stats"]["flagships"],
+        "all_mods": metrics_data["stats"]["all_mods"],
+        "total_links": metrics_data["stats"]["total_links"],
     }
 
-    compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, events_jes, econ_model)
+    compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, events_jes, econ_model, metrics_data)
     build_index(stats)
+    build_metrics_page(stats, metrics_data)
     build_econ_model_page(stats)
     build_chapters(stats)
     build_ledgers_page(stats)
@@ -1083,7 +1171,7 @@ def main():
 
     with open(os.path.join(DOCS_DIR, ".nojekyll"), "w", encoding="utf-8") as f:
         f.write("")
-    print(f"SITE BUILD COMPLETE -> {DOCS_DIR} (10 chapters + 8 interactive hub pages)")
+    print(f"SITE BUILD COMPLETE -> {DOCS_DIR} ({len(ALL_CHAPTERS)} chapters + 9 interactive hub pages)")
 
 
 if __name__ == "__main__":

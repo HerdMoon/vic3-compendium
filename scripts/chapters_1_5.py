@@ -531,98 +531,168 @@ CHAPTERS_1_5 = [
         "slug": "ch03-market-trade.html",
         "pillar": "economy",
         "title": "商品市场、MAPI、世界市场与海峡贸易",
-        "en": "Market Pricing, MAPI, World Market Hubs, Strait Tolls & Piracy",
-        "subtitle": "完整覆盖 1.9–1.15.3 世界市场与贸易中心体系：±75% 定价公式、MAPI × 市场接入度精确算例、严格 <0.5 短缺与爬坡恢复速度、法律上限比例关税、贸易优势、名贵商品 +20% 吞吐、以及 1.15 海峡通行费与海盗拦截。",
-        "engine": "本地买卖单 & 市场买卖单 → 有效权重 (MAPI × 市场接入度) 生成本地价(±75%) → 贸易中心按相对优势接入世界市场自动进出口 → 受海峡通行费、封锁与海盗损耗影响。",
+        "en": "Market Pricing, MAPI, World Market Hubs, Trade Profit, Strait Tolls & Piracy",
+        "subtitle": "系统拆解商品定价公式、MAPI 与市场接入度联动、垄断判定与溢价、短缺两档惩罚、世界市场枢纽评分、贸易优势价格乘数、国际贸易利润分配，以及海上贸易航线、海峡通行费、贸易偏好与海盗劫掠机制。",
+        "engine": "本地买卖单与全国市场买卖单 → 有效权重 (MAPI × 市场接入度) 合成州成交价(±75%) → 贸易中心经世界市场枢纽按贸易优势自动进出口，利润在港口、国库、海峡控制国与贸易中心间分账。",
         "upstream": [
             ("建筑生产与消费包", "ch01-pop-ledger.html", "生产方式产生工业买卖单，人口消费包产生终端买单"),
-            ("外交条约(贸易特权/免税)", "ch07-treaties.html", "贸易特权 +100 优势、条约港 +200 优势、禁运 -100 优势"),
+            ("公司特许与垄断", "ch11-companies.html", "公司垄断产生最高 +20% 价格溢价，贸易特许权与名贵出口推高贸易优势"),
+            ("外交条约(贸易特权/过境)", "ch07-treaties.html", "贸易特权 +100 优势、条约港 +200 优势、禁运 -100 优势、过境权打通内陆出海口"),
         ],
         "downstream": [
-            ("人口生活水平", "ch01-pop-ledger.html", "本地物价直接缩放 Pop 支出账本"),
-            ("工业利润与 GDP", "ch04-buildings-finance.html", "投入品短缺最高 -50%~-75% 产出，名贵投入品最高 +20% 吞吐"),
+            ("人口生活水平", "ch01-pop-ledger.html", "州本地成交价直接缩放人群消费包支出"),
+            ("工业利润与吞吐", "ch04-buildings-finance.html", "投入品短缺最高压减 -50% 至 -75% 建筑产出，价差决定工业与贸易中心盈利"),
         ],
         "sections": [
             {
                 "id": "price-shortage",
-                "title": "3.1 商品定价公式 (±75%)、MAPI × 接入度算例与短缺惩罚",
-                "en": "Price Formula, Effective MAPI & Input Shortage Penalties",
+                "title": "3.1 商品定价公式 (±75%)、MAPI、垄断溢价与短缺惩罚",
+                "en": "Price Formula, Effective MAPI, Monopoly Impact & Input Shortage Penalties",
                 "html": """
-<p>《维多利亚 3》中所有商品围绕基准价（<code>cost</code>，见 <a href="ledgers.html#goods">54 种商品全表</a>）在 <code>[-75%, +75%]</code> 区间波动（<code>PRICE_RANGE = 0.75</code>，满幅比 <code>2</code>）：</p>
+<h4>1) 市场定价与有效 MAPI 公式</h4>
+<p>所有可交易商品的价格围绕基准价（<code>P<sub>base</sub></code>，见 <a href="ledgers.html#goods">54 种商品全表</a>）在 <code>[-75%, +75%]</code> 区间内浮动，满幅供需比为 <code>2:1</code>：</p>
 <div class="formula-box">
-  市场价 = 基准价 × (1 + 0.75 × (买单 - 卖单) / min(买单, 卖单))，截断于 [0.25×基准价, 1.75×基准价]
+  P<sub>market</sub> = clamp( P<sub>base</sub> × [ 1 + 0.75 × ( B - S ) / min( B, S ) ], 0.25 × P<sub>base</sub>, 1.75 × P<sub>base</sub> )<br>
+  P<sub>local</sub> = P<sub>state</sub> + ( P<sub>market</sub> - P<sub>state</sub> ) × ( MAPI × M<sub>acc</sub> )
 </div>
 <ul>
-  <li><strong>有效 MAPI 权重公式（含市场接入度！）</strong>：州内最终本地价并非只乘 MAPI，而是乘以<strong>有效权重 = <code>MAPI × 州市场接入度 (Market Access)</code></strong>：
-    <div class="formula-box">
-      州最终成交价 = 本地纯价 + (市场价 - 本地纯价) × (MAPI × 市场接入度)
-    </div>
-    <p><strong>数字算例</strong>：假设某州本地铁价 <code>£25</code>，全国市场铁价 <code>£55</code>，该州 MAPI = <code>80%</code>、但因缺铁路导致市场接入度仅 <code>50%</code>。则有效权重 = <code>0.8 × 0.5 = 0.40</code>，最终成交价 = <code>£25 + (£55 - £25) × 0.40 = £37</code>！<em>缺基建会让富矿州本地价被压死在低位、而缺矿工厂州被拉死在高位，双重杀伤全国利润。</em></p>
-  </li>
-  <li><strong>垄断溢价（1.9+ / 1.15.3）</strong>：若某商品供给由公司/国家垄断控制，价格额外上浮最多 <code>MONOPOLY_PRICE_IMPACT = +20%</code>（按垄断供给占比线性缩放）。</li>
-  <li><strong>短缺惩罚红线（严格 &lt; 0.5 与爬坡/恢复速率）</strong>：
-    <ul>
-      <li>当 <code>卖单 / 买单 = 0.5</code> 时，价格刚好顶到 <code>+75%</code>，但<strong>尚未触发短缺</strong>；必须<strong>严格 <code>&lt; 0.5</code></strong>（买单超过卖单 2 倍以上）才触发短缺惩罚！</li>
-      <li>有少量供给时目标惩罚最高 <strong>-50% 产出</strong>（<code>GOODS_SHORTAGE_PENALTY_MAX = 0.5</code>），完全断供时直冲 <strong>-75% 产出</strong>。</li>
-      <li><strong>爬坡与恢复速度</strong>：恶化时每日增加目标惩罚的 <strong><code>1%</code></strong>（军工建筑加速 <code>5×</code>）；补足供给后，每日恢复<strong>最大上限的 <code>1%</code></strong>（即满 -50% 惩罚需约 50 天完全消退）。</li>
-    </ul>
-  </li>
-  <li><strong>名贵商品吞吐加成</strong>：建筑投入品中名贵商品按基准价占比越高，建筑获得最高 <code>PRESTIGE_GOODS_INPUT_THROUGHPUT_BONUS = +20%</code> 吞吐加成！</li>
+  <li><code>P<sub>base</sub></code>：商品基准价；<code>B</code>、<code>S</code>：该市场（或该州本地）的总买单量与总卖单量。</li>
+  <li><code>P<sub>state</sub></code>：仅按本州自身买卖单算出的纯本地价；<code>P<sub>market</sub></code>：整个国家市场的统一市场价。</li>
+  <li><code>MAPI</code>（市场接入价格影响）：全国基础值为 <code>75%</code>，未整合州 <code>-10%</code>，法律与科技来源见 <a href="metrics.html#mapi"><strong>核心数值反查器 → MAPI</strong></a>。</li>
+  <li><code>M<sub>acc</sub></code>（州市场接入度）：由本州基础设施与港口提供，上限 <code>100%</code>。有效联动权重为 <code>MAPI × M<sub>acc</sub></code>。</li>
 </ul>
+<p><strong>算例</strong>：若某州纯本地铁价 <code>£25</code>、全国市场铁价 <code>£55</code>，该州 <code>MAPI = 80%</code>、因缺铁路 <code>M<sub>acc</sub> = 50%</code>，则有效权重仅 <code>0.8 × 0.5 = 0.40</code>，最终成交价为 <code>£25 + (£55 - £25) × 0.40 = £37</code>。缺基础设施会同时压低矿区售价、抬高工业区原料进价。</p>
+
+<h4>2) 垄断判定与垄断溢价</h4>
+<ul>
+  <li><strong>垄断如何判定</strong>：当国家对某类建筑授予<strong>公司垄断</strong>（通过向公司授予垄断特许权）或设立<strong>国家垄断</strong>（全国上限 <code>5</code> 个，每个消耗 <code>100</code> 权威力）时，仅垄断持有方有权新建该类建筑（完整规则与私有化折扣见 <a href="ch11-companies.html#company-monopoly">第十一章 11.4 垄断机制</a>）。</li>
+  <li><strong>价格溢价机制</strong>：受垄断建筑生产的商品在市场上会产生最高 <strong><code>+20%</code></strong> 的额外价格上浮，按该商品卖单中「垄断方供给占比 <code>f<sub>mono</sub></code>」线性缩放：
+    <div class="formula-box">ΔP<sub>mono</sub> = +20% × f<sub>mono</sub></div>
+    若市场内某商品 <code>50%</code> 的卖单由垄断建筑产出，则价格额外上浮 <code>+10%</code>；若 <code>100%</code> 由垄断产出，则上浮满额 <code>+20%</code>。
+  </li>
+</ul>
+
+<h4>3) 短缺惩罚的定义、触发条件与两档影响</h4>
+<p><strong>定义</strong>：当建筑所需投入品在市场或本州处于严重供不应求状态时，建筑将承受持续扩大的产出削减惩罚（<code>Shortage Penalty</code>）。</p>
+<ul>
+  <li><strong>触发红线</strong>：当且仅当供给满足 <strong><code>S / B &lt; 0.5</code></strong>（卖单严格不足买单的一半）时触发。恰好 <code>S / B = 0.5</code> 时价格封顶 <code>+75%</code>，但尚未触发短缺。</li>
+  <li><strong>两档影响上限</strong>：
+    <table class="data-table">
+      <thead><tr><th>供需状态</th><th>最大产出惩罚</th><th>适用情形说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>部分短缺</strong>（<code>0 &lt; S / B &lt; 0.5</code>）</td><td>最高 <strong><code>-50%</code></strong></td><td>市场仍有部分卖单供给，惩罚上限随缺口比例线性增长至 <code>-50%</code></td></tr>
+        <tr><td><strong>完全断供</strong>（<code>S = 0</code> 且 <code>B &gt; 0</code>）</td><td>最高 <strong><code>-75%</code></strong></td><td>该项投入品在市场内卖单完全归零，惩罚直接跃升至 <code>-75%</code></td></tr>
+      </tbody>
+    </table>
+  </li>
+  <li><strong>爬坡与恢复速度</strong>：触发后每日向目标惩罚推进 <code>1%</code>（军工建筑恶化速度 <code>×5</code>）；供需恢复至 <code>S / B ≥ 0.5</code> 后，每日按最大上限的 <code>1%</code> 消退（满 <code>-50%</code> 惩罚需约 50 天完全清除）。</li>
+</ul>
+<p><em>注：名贵商品作为建筑投入品提供的最高 <code>+20%</code> 吞吐加成属于建筑产出乘区，详见 <a href="ch04-buildings-finance.html#building-throughput">第四章 4.3 建筑吞吐量总览</a> 与 <a href="ch11-companies.html#company-prestige">第十一章 11.5 名贵商品效应</a>。</em></p>
 """
             },
             {
                 "id": "world-market-trade",
-                "title": "3.2 世界市场枢纽、贸易中心、贸易优势与关税档位 (1.9–1.15.3)",
-                "en": "World Market Hubs, Trade Centers, Advantage & Tariff Tiers",
+                "title": "3.2 世界市场枢纽、贸易优势、关税与世界贸易利润分配",
+                "en": "World Market Hubs, Trade Advantage, Tariffs & Profit Distribution",
                 "html": """
-<p>自 1.9 重做至 1.15.3，旧版手动拉贸易路线已彻底取消，改为<strong>贸易中心 (Trade Center) 自主对接世界市场 (World Market)</strong>：</p>
+<p>对外贸易由各州的<strong>贸易中心 (Trade Center)</strong> 自动对接<strong>世界市场 (World Market)</strong> 完成：贸易中心消耗商船与贸易容量，根据本国市场价与世界市场价的差额自主决定进出口品类与规模。</p>
+
+<h4>1) 世界市场枢纽与「枢纽评分」的作用</h4>
+<p><strong>枢纽评分的作用</strong>：每个连续的市场区域最多设立 <strong><code>4</code> 个世界市场枢纽</strong>（相邻枢纽海距须 <code>≥ 700</code>）。市场内所有州都必须经由最近的枢纽接入世界市场，且该枢纽也是所有对外海上贸易航线的起终点。<strong>枢纽评分用于评选本市场区域内哪几个沿海州当选世界市场枢纽</strong>：</p>
 <ul>
-  <li><strong>世界市场枢纽选址</strong>：每个市场区域最多允许 <code>4</code> 个世界市场枢纽（需海距 ≥700），枢纽评分 = <code>港口等级×10 + 州GDP/100,000 + 贸易容量×0.1 + 市场首都100</code>，并受冬季海冰系数削减（中度结冰 <code>×0.75</code>，重度结冰 <code>×0.5</code>）。旧枢纽有 <code>2.0×</code> 粘性。</li>
-  <li><strong>贸易优势 (Trade Advantage)</strong>：决定本国贸易中心相对于世界均价的买卖溢价（<code>价格乘数 = 1 + (相对优势 - 1) × 0.25</code>）：
+  <li>州距离最近枢纽越远，其<strong>世界市场接入度 (World Market Access)</strong> 越低（随距离线性衰减，距离达 <code>1,000</code> 时跌至最低 <code>25%</code>）；枢纽所在海域冬季中度结冰降 <code>-15%</code>、重度结冰降 <code>-33%</code>，遭海军满封锁降 <code>-75%</code>。因此将高阶港口与贸易中心集中在温暖、贴近主产区的沿海州，可稳固枢纽选址并最大化全国世界市场接入度。</li>
+</ul>
+<div class="formula-box">
+  H = ( 10 × L<sub>port</sub> + GDP / 100,000 + 0.1 × C<sub>trade</sub> + B<sub>cap</sub> ) × m<sub>ice</sub> × m<sub>stick</sub>
+</div>
+<ul>
+  <li><code>L<sub>port</sub></code>：该州港口等级；<code>GDP</code>：该州年 GDP；<code>C<sub>trade</sub></code>：该州总贸易容量。</li>
+  <li><code>B<sub>cap</sub></code>：市场首都所在州固定加 <code>100</code>，其余州为 <code>0</code>。</li>
+  <li><code>m<sub>ice</sub></code>：海冰修正（无冰 <code>1.0</code>、中度结冰 <code>0.75</code>、重度结冰 <code>0.50</code>）；<code>m<sub>stick</sub></code>：已成为枢纽的州享有 <code>2.0</code> 粘性倍率，避免枢纽频繁跳动。</li>
+</ul>
+
+<h4>2) 贸易优势 (Trade Advantage) 与价格乘数如何影响市场</h4>
+<p>每一种商品的<strong>进口</strong>与<strong>出口</strong>分别独立计算本国的贸易优势 <code>A</code>，并与世界市场中参与该商品交易的全局加权平均优势对比，得到<strong>相对优势 <code>A<sub>rel</sub> = A<sub>本国</sub> / A<sub>世界均</sub></code></strong>。相对优势通过<strong>价格乘数</strong>直接改写贸易中心的国际结算价：</p>
+<div class="formula-box">
+  P<sub>trade</sub> = P<sub>world</sub> × [ 1 + 0.25 × ( A<sub>rel</sub> - 1 ) ]
+</div>
+<ul>
+  <li><strong>对出口市场的影响</strong>：当出口相对优势 <code>A<sub>rel</sub> &gt; 1</code> 时，本国贸易中心能以<strong>高于世界均价</strong>的实际结算价售出商品（例如 <code>A<sub>rel</sub> = 1.8</code> 时卖价上浮 <code>+20%</code>），扩大出口价差、拉高贸易中心利润并吸引更多出口运量，进而支撑国内工厂维持高价高产。</li>
+  <li><strong>对进口市场的影响</strong>：当进口相对优势 <code>A<sub>rel</sub> &gt; 1</code> 时，本国贸易中心能以<strong>低于世界均价</strong>的等效采购价抢购国际紧缺原料，既压低国内下游工厂的原料成本，又在世界市场紧缺时挤出低优势竞争对手。</li>
+  <li><strong>核心影响因素</strong>（全部法律、科技、集团原则与州特质修正来源见 <a href="metrics.html#trade_advantage"><strong>核心数值反查器 → 贸易优势</strong></a>）：
     <ul>
-      <li>基础值 <code>100</code>；本国市场区域产量占比最高 <code>+200</code>（×市场接入度）</li>
-      <li>公司特许权 <code>+50</code>；本国名贵商品占比最高 <code>+100</code>（仅出口）</li>
-      <li>贸易特权/协定最高 <code>+100</code>；条约港最高 <code>+200</code>；名贵商船投入使总优势直接 <strong><code>×1.25</code></strong></li>
-      <li>负面惩罚（取最重一项）：禁运 <code>-100</code>，交战 <code>-75</code></li>
+      <li><strong>基础与产能</strong>：基础值 <code>100</code>；本国市场区域产量占全球比例最高 <code>+200</code>（乘以市场接入度，仅出口）。</li>
+      <li><strong>公司与名贵</strong>：本国名贵商品供给占比最高 <code>+100</code>（仅出口）；公司<strong>贸易特许权</strong>提供 <code>+50</code>；贸易中心投入 100% <strong>名贵商船</strong>令总贸易优势整体 <strong><code>×1.25</code></strong>。</li>
+      <li><strong>外交与条约</strong>：贸易特权条约最高 <code>+100</code>、条约港最高 <code>+200</code>（按对向贸易覆盖占比缩放）；被禁运 <code>-100</code> 或交战 <code>-75</code>（取较重一项）。</li>
     </ul>
   </li>
-  <li><strong>关税与补贴档位（按「当前贸易法法定上限」的百分比计！）</strong>：低档 = 法定上限的 <code>25%</code>、高档 = 法定上限的 <code>50%</code>、最高档 = 法定上限的 <code>100%</code>（例如重商主义的法定上限是进口 50% / 出口 20%，因此其“高档关税”实际是 <strong>进口 25% / 出口 10%</strong>，而非一刀切 50%！）。切换后有 7 天反悔期与 3 个月冷却。对世界市场新商品设进口补贴会触发 <code>×20</code> 贸易中心抢购意愿。</li>
 </ul>
+
+<h4>3) 关税与补贴档位</h4>
+<p>各商品的进出口关税并非固定百分数，而是按<strong>当前贸易法法定上限的比例</strong>分档：低档 <code>25%</code>、高档 <code>50%</code>、最高档 <code>100%</code>（例如重商主义法定上限为进口 50% / 出口 20%，其高档关税实际为进口 <code>25%</code> / 出口 <code>10%</code>）。调整税档后有 7 天反悔期与 3 个月冷却。对世界市场新交易商品启用进口补贴会触发 <code>×20</code> 贸易中心抢购意愿。</p>
+
+<h4>4) 世界贸易的利润是如何分配的？</h4>
+<p>贸易中心赚取的毛差价为国际结算价与国内本地价之差（出口为 <code>P<sub>export</sub> - P<sub>local</sub></code>，进口为 <code>P<sub>local</sub> - P<sub>import</sub></code>），这笔交易总收入按如下链路在五大主体间分配：</p>
+<table class="data-table">
+  <thead><tr><th>分配去向</th><th>收款主体</th><th>结算规则与分配比例</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① 商船运费</strong></td><td>本国<strong>港口 (Ports)</strong></td><td>每级贸易中心按生产方式固定采购 <code>3 / 4 / 5 / 6</code> 单位商船，货款直接构成港口建筑的营业收入</td></tr>
+    <tr><td><strong>② 进出口关税 / 补贴</strong></td><td>本国<strong>政府国库</strong></td><td>按过境货值 × 对应档位税率划归国库（若开启进出口补贴，则反方向由国库向贸易中心拨款补差）</td></tr>
+    <tr><td><strong>③ 海峡通行费</strong></td><td><strong>海峡控制国国库</strong></td><td>若海运航线途经收税海峡，按过境货值 × 海峡税率（最高 <code>20%</code>，控制两岸翻倍至 <code>40%</code>）划归控制国国库</td></tr>
+    <tr><td><strong>④ 陆地过境权</strong></td><td>无直接利润抽成</td><td>过境权协议<strong>不从贸易利润中抽成</strong>；它的作用是允许内陆国借道邻国的世界市场枢纽，使内陆国贸易中心获得出海交易资格</td></tr>
+    <tr><td><strong>⑤ 贸易中心净利</strong></td><td>员工工资 → <strong>所有者建筑</strong></td><td>扣除前三项支出及 <code>800</code> 职员 + <code>200</code> 店主工资后，剩余净利按 <a href="ch04-buildings-finance.html#profit-flow">第四章 4.1 瀑布流</a> 依次存入储备、汇入金融区 / 持有贸易特许权的公司总部 / 国营，并按规则提取投资池再投资与个人分红</td></tr>
+  </tbody>
+</table>
 """
             },
             {
                 "id": "straits-piracy",
-                "title": "3.3 1.15.3 新增：海峡通行费、封锁不满与海盗劫掠",
-                "en": "Strait Tolls, Strait Grievances & Piracy Mechanics (1.15.3)",
+                "title": "3.3 海上贸易航线、海峡通行费、贸易偏好与海盗劫掠",
+                "en": "Maritime Trade Lanes, Strait Tolls, Trade Preference, Diplomatic Catalysts & Piracy",
                 "html": """
-<p>1.15.3（Ivan-Chai）大幅强化了海运咽喉与海盗经济机制：</p>
+<h4>1) 逻辑前提：海上贸易航线从哪里来？</h4>
+<p>当两个市场的贸易中心通过世界市场发生跨国商品往来时，引擎会自动在双方<strong>世界市场枢纽</strong>之间沿最短可通航海道生成<strong>海上贸易航线 (Maritime Trade Lanes)</strong>，由商船承运。当这些海道必须穿过关键咽喉水道（如博斯普鲁斯、直布罗陀、苏伊士、巴拿马、丹麦海峡、霍尔木兹、马六甲等）时，便进入海峡管辖范围。</p>
+
+<h4>2) 海峡通行权限、海峡通行费率与「单国控制两岸翻倍」</h4>
+<p>任何国家只要控制某条海峡的<strong>任意一侧海岸</strong>，即成为该海峡的控制方，有权独立设定两项政策（调整后有 7 天宽限期与 6 个月冷却）：</p>
 <ul>
-  <li><strong>海峡通行费档位</strong>：无费 <code>0%</code>、低费 <code>5%</code>、中费 <code>10%</code>、高费 <code>20%</code>；<strong>单国控制海峡两岸时税率直接翻倍 (<code>×2.0</code>，高费高达 40%!)</strong>，切换冷却 6 个月。通行费还会把贸易偏好除以 <code>1 + 费率% × 0.05</code>（收 20% 费时偏好 <strong>÷2</strong>，两岸收 40% 时偏好 <strong>÷3</strong>！）。</li>
-  <li><strong>海峡不满（Strait Grievance）</strong>：某国经该海峡贸易额占年 GDP 达 <code>25%</code> 即视为 100% 依赖；依赖度 <code>≥ 5</code> 时，收税或关闭海峡每日扣关系（高费下限 -20，关闭海峡下限 -50），并触发 AI 的 <code>catalyst_strait_closed</code> 与<strong>海军威胁条约谈判</strong>！</li>
-  <li><strong>海盗劫掠公式</strong>：单条枢纽航线最多被劫走 <code>MAX_PIRATED_GOODS_PER_HUB = 25%</code> 货量；每点舰船航速劫掠 <code>0.3%</code> 贸易量；海盗把赃物按 <code>50%</code> 折价变现入国库。当被劫货值达受害国年 GDP 的 <code>0.5%</code> 时触发重度海盗不满（每日持续降关系，<strong>下限压至 -50</strong>，而非瞬间一次扣 50）。</li>
+  <li><strong>通行权限</strong>：<code>开放通行</code>、<code>禁止军事通行</code> 或 <code>完全关闭</code>（直布罗陀海峡例外，须同时控制两岸方可完全关闭）。</li>
+  <li><strong>海峡通行费率（针对经过该海峡的国际贸易货值征收）</strong>：分为四档——无费 <code>0%</code>、低费 <code>5%</code>、中费 <code>10%</code>、高费 <code>20%</code>，税金直接归入控制国国库。</li>
+  <li><strong>单国控制两岸税率翻倍（<code>×2.0</code>）</strong>：若同一国家同时控制海峡的<strong>两侧陆地</strong>，上述四档通行费率直接翻倍为 <strong><code>0% / 10% / 20% / 40%</code></strong>（并非两岸分别计算，而是直接以双倍税率向过境贸易征收）。</li>
+</ul>
+
+<h4>3) 什么是「贸易偏好 (Trade Preference)」？通行费如何迫使航线改道？</h4>
+<p><strong>定义</strong>：贸易偏好是引擎用来决定本国贸易中心<strong>优先与哪一个外国市场/枢纽成交</strong>的权重指标。除常规外交与距离因子（同国家集团 <code>+50%</code>、贸易协定 <code>+400%</code>、无利益区 <code>÷1.25</code>、禁运 <code>÷3</code>、海距衰减）外，途经收税海峡的航线还会承受如下折减：</p>
+<div class="formula-box">
+  W<sub>pref,after</sub> = W<sub>pref,base</sub> / ( 1 + 0.05 × R<sub>toll</sub> )
+</div>
+<p>其中 <code>R<sub>toll</sub></code> 为海峡通行费百分数（如 <code>20</code> 或 <code>40</code>）：当单岸收高费 <code>20%</code> 时，经过该海峡的贸易偏好被直接 <strong><code>÷ 2</code></strong>；当两岸同控收高费 <code>40%</code> 时，贸易偏好被 <strong><code>÷ 3</code></strong>，迫使世界各国贸易中心减少经由该海峡的贸易量并转向其他贸易伙伴。</p>
+
+<h4>4) 海峡不满与外交催化剂</h4>
+<ul>
+  <li><strong>海峡依赖度</strong>：当某国经由该海峡的国际贸易货值达到其年 GDP 的 <code>25%</code> 时，依赖度计为满额 <code>100</code>。依赖度达到 <code>≥ 5</code> 即开始产生<strong>海峡不满 (Strait Grievance)</strong>，每日持续削减双方关系直至对应档位下限：低费 <code>20</code>、中费 <code>0</code>、高费 <code>-20</code>、禁止军事通行 <code>0</code>、完全关闭 <code>-50</code>。</li>
+  <li><strong>外交催化剂 (<a href="glossary.html?q=concept_diplomatic_catalyst">Diplomatic Catalyst</a>)</strong>：外交催化剂是引擎用来通知 AI 国家<strong>重算外交态度、调整战略目标或催生游说团</strong>的触发事件。一旦控制国完全关闭海峡，对高依赖国家会立刻触发<strong>「海峡关闭」外交催化剂</strong>，驱动 AI 转向敌对态度、以 <code>10%</code>（若封锁方国际地位更高则提高至 <code>20%</code>）概率催生反对封锁方的政治游说团，并可能借助 <a href="ch07-treaties.html#naval-threat">海军威胁</a> 发起强迫重开海峡的条约博弈。</li>
+</ul>
+
+<h4>5) 海盗劫掠机制</h4>
+<ul>
+  <li><strong>劫掠对象与上限</strong>：海盗舰队拦截公海上的枢纽间贸易航线；单条枢纽航线最多被劫走 <strong><code>25%</code></strong> 的过境货量，每点舰船航速对应劫掠 <code>0.3%</code> 贸易量。</li>
+  <li><strong>变现与外交反噬</strong>：海盗将劫掠货物按 <strong><code>50%</code></strong> 折价变现直接入国库。当受害国被劫货值达到年 GDP 的 <code>0.1%</code>（轻度）或 <code>0.5%</code>（重度，严重度 <code>≥ 5</code>）时，触发海盗不满并每日持续拉低关系，下限分别压至 <code>-20</code> 与 <code>-50</code>。</li>
 </ul>
 """
             },
         ],
         "redlines": [
-            ("严格 < 0.5×", "短缺触发与爬坡线", "卖/买 = 0.5 仅顶到 +75% 价；严格 <0.5 才触发最高 -50%/-75% 产出惩罚。"),
-            ("MAPI × 接入", "本地价有效权重", "缺铁路时 MAPI 80% × 接入 50% 仅剩 40% 联动，严重撕裂产地与厂区价格。"),
-            ("×2.0 两岸税", "1.15 海峡通行费", "控制海峡两岸高通行费达 40%，贸易偏好 ÷3，并持续拉低邻国关系。"),
-            ("25% / 50%", "1.15 海盗上限与变现", "单航线最多被劫 25% 货量，赃物按 50% 折现入国库；重度不满压关系至 -50。"),
+            ("严格 < 0.5", "短缺触发与两档惩罚", "卖/买 = 0.5 仅顶到 +75% 价；严格 <0.5 触发最高 -50% 惩罚，完全断供直达 -75%。"),
+            ("MAPI × 接入", "本地价有效联动权重", "缺基础设施会让 MAPI 80% × 接入 50% 仅剩 40% 联动，双向压缩产区与工业区利润。"),
+            ("0 / 10 / 20 / 40%", "两岸同控海峡费率", "单岸最高 20%（偏好 ÷2），控制两岸翻倍至 40%（偏好 ÷3），关闭海峡触发外交催化剂。"),
+            ("25% / 50%", "海盗劫掠与变现红线", "单枢纽航线最高被劫 25% 货量，赃物按 50% 折现入国库，重度不满压关系至 -50。"),
         ],
-        "discussion": {
-            "title": "1.15.3 市场贸易避坑指南",
-            "html": """
-<ul>
-  <li><strong>Q：为什么老攻略说“手动建贸易路线倒卖”，但在 1.15.3 里找不到按钮了？</strong><br>A：自 1.9 起，所有对外贸易均由<strong>贸易中心 (Trade Center)</strong> 依据关税/补贴和贸易优势自动对接世界市场。玩家只需造贸易中心、签贸易特权条约、控好关税/补贴与名贵商船即可。</li>
-  <li><strong>Q：重度结冰港口会影响世界市场吗？</strong><br>A：会的！重度寒冬海域的枢纽评分 <code>×0.5</code>、有效距离 <code>×1.5</code>，俄国/北欧玩家务必在暖港布局高阶港口与贸易中心。</li>
-</ul>
-"""
-        },
+        "discussion": None,
         "quick_links": [
+            ("核心数值反查：贸易优势与 MAPI 全来源", "metrics.html#trade_advantage"),
+            ("第十一章：公司、五大特许权、垄断与名贵商品", "ch11-companies.html"),
             ("54 种商品基准价与威望系数表", "ledgers.html#goods"),
-            ("76 种名贵商品速查表", "ledgers.html#prestige_goods"),
             ("外交条约贸易特权/免税条款表", "ledgers.html#treaty_articles"),
         ],
     },
@@ -631,9 +701,9 @@ CHAPTERS_1_5 = [
         "num": "04",
         "slug": "ch04-buildings-finance.html",
         "pillar": "economy",
-        "title": "建筑利润去向、所有权、公司、建造与财政",
-        "en": "Building Profit Flow, Ownership, Reinvestment, Companies & National Finance",
-        "subtitle": "完整拆解建筑赚到的每一镑钱的去向（毛利→现金储备→所有权股权分红→投资池再投资→政府分红效率与蒸发→分红税），修正私有化 0.2 折与公司 60 月锁定期，并给出建造部门四档成本表与 1.15.3 闭环产业选型入口。",
+        "title": "建筑利润去向、所有权、吞吐量、建造与财政",
+        "en": "Building Profit Flow, Ownership, Throughput, Construction & National Finance",
+        "subtitle": "完整拆解建筑利润五级瀑布流（储备、股权分红、投资池再投资与 UI 查看路径、政府分红蒸发），结合私有化折上折、建造部门四档成本、建筑吞吐量（含名贵投入 +20%）与信用违约红线。",
         "engine": "建筑周毛利 → 现金储备(25%–50%) → 剩余净利按所有权股数汇入金融区/庄园/公司/工人/国库 → 私营先扣阶层再投资入池再发个人分红征分红税，国营按政府分红效率(25%+法律)入库。",
         "upstream": [
             ("商品价与工资", "ch02-wages-hiring.html", "决定建筑利润率、现金储备充盈速度与公司生产率"),
@@ -740,17 +810,23 @@ CHAPTERS_1_5 = [
 """
             },
             {
-                "id": "companies-prosperity",
-                "title": "4.3 公司系统、区域总部与繁荣度 (100 激活 / 75 失活)",
-                "en": "Companies, Regional HQs, Monopolies & Prosperity Math",
+                "id": "building-throughput",
+                "title": "4.3 建筑吞吐量总览（规模经济、公司加成与名贵投入 +20% 吞吐）",
+                "en": "Building Throughput: Economy of Scale, Company Bonus & Prestige Goods (+20%)",
                 "html": """
+<p><strong>吞吐量 (Throughput)</strong> 是中后期突破劳动力上限的核心乘数：吞吐量每提升 <code>+1%</code>，建筑的<strong>全部原料投入与商品产出等比例增加 <code>+1%</code>，但雇员人数与工资总额保持不变</strong>，因此会直接拉升人均产值、生产率与毛利润率。</p>
+<div class="formula-box">
+  M<sub>tp</sub> = 1 + T<sub>scale</sub> + T<sub>comp</sub> + 0.20 × f<sub>prestige</sub> + T<sub>other</sub>
+</div>
 <ul>
-  <li><strong>建司、不可解散锁定期与重建冷却</strong>：每座总部至少需 <code>COMPANY_MINIMUM_LEVELS_PER_HQ = 5</code> 级对应建筑；获投资特许权后基础给 <code>1</code> 个区域总部，此后每多持 <code>50</code> 级建筑多给 1 个。建司后有 <strong><code>60 个月</code> 不可解散锁定期</strong>（并非全国不能建其他公司的冷却！）；主动解散某公司后需等待 <strong><code>48 个月</code></strong> 才能重新设立同一公司。</li>
-  <li><strong>公司繁荣度目标值</strong>：
-    <div class="formula-box">目标繁荣度 = min(50 × 公司相对全球平均生产率, 100) + min(1 × 满编建筑级数, 50) + clamp(0.1 × 高管受欢迎度 Popularity, 0, 10)</div>
-    繁荣度达到 <strong>100</strong> 激活全国繁荣奖励与<strong>名贵商品产出</strong>，跌破 <strong>75</strong> 才会失活（25 点滞回缓冲）。每周增长速度 <code>0.2 + min(0.04 × 级数, 0.8)</code>（大公司最快每周 +1.0 点）。</li>
-  <li><strong>公司垄断权与特许权</strong>：全国最多 <code>5</code> 个国家垄断，每个垄断/特许权消耗 <code>100</code> 权威力；创建垄断会立刻与所有在本国拥有投资权的国家掉 <code>-10</code> 关系！</li>
+  <li><code>T<sub>scale</sub></code>（<strong>规模经济</strong>）：同州同类建筑超过 1 级后，每多 1 级提供 <code>+1%</code> 吞吐，基础封顶 <code>20</code> 级（<code>+20%</code>），随生产科技逐步提升至最高 <code>+50%</code>；此外规模经济还受国家法律与科技修正。</li>
+  <li><code>T<sub>comp</sub></code>（<strong>公司吞吐加成</strong>）：被公司持股的建筑享有公司基础吞吐加成（随国家威望排名放大），详见 <a href="ch11-companies.html#company-basics">第十一章 11.1 公司机制</a>。</li>
+  <li><code>0.20 × f<sub>prestige</sub></code>（<strong>名贵投入品吞吐加成</strong>）：当建筑消耗的原料中包含名贵商品时，按名贵商品在建筑全部投入品<strong>基准价成本中的占比 <code>f<sub>prestige</sub></code></strong>，提供独立于规模上限的最高 <strong><code>+20%</code></strong> 吞吐加成。
+    <br><em>算例</em>：若某工具厂的投入按基准价计为 <code>60%</code> 钢与 <code>40%</code> 木材，且全部钢均由名贵钢供应、木材为普通木材，则 <code>f<sub>prestige</sub> = 0.60</code>，该厂直接获得 <code>+12%</code> 吞吐加成。
+  </li>
+  <li><code>T<sub>other</sub></code>（<strong>其他来源</strong>）：包括科技、州特质、法令、电力/铁路周边加成与集团原则；未整合州的工业/政府/军事建筑承受 <code>-10%</code> 吞吐惩罚。全部修正来源见 <a href="metrics.html#throughput"><strong>核心数值反查器 → 建筑吞吐量</strong></a>。</li>
 </ul>
+<p><em>关于公司设立、五大特许权、区域总部、高管繁荣度、垄断与名贵商品的完整规则，已单设专章：<a href="ch11-companies.html"><strong>第十一章 · 公司、五大特许权、垄断与名贵商品</strong></a>。</em></p>
 """
             },
             {
@@ -782,8 +858,9 @@ CHAPTERS_1_5 = [
 """
         },
         "quick_links": [
+            ("第十一章：公司、特许权、垄断与名贵商品", "ch11-companies.html"),
+            ("核心数值反查：建筑吞吐量与再投资来源", "metrics.html#throughput"),
             ("★ 1.15.3 61 建筑闭环模型与 41 名贵商品评级", "econ-model.html"),
-            ("231 家公司与繁荣奖励全表", "ledgers.html#company_types"),
             ("122 种建筑与 450 PM 全表", "ledgers.html#buildings"),
         ],
     },

@@ -14,12 +14,16 @@ errors = []
 html_files = sorted(glob.glob(os.path.join(DOCS_DIR, "*.html")))
 print(f"Found {len(html_files)} HTML pages in docs/:")
 
-# Collect all IDs per page
+# Collect all IDs per page (including dynamic flagship metric IDs on metrics.html)
+metrics_data = json.load(open(os.path.join(DATA_DIR, "metrics.json"), encoding="utf-8"))
+metric_ids = {m["id"] for m in metrics_data["flagships"]} | {"allmods"}
 page_ids = {}
 for p in html_files:
     bn = os.path.basename(p)
     txt = open(p, encoding="utf-8").read()
     page_ids[bn] = set(re.findall(r'\bid="([^"]+)"', txt))
+    if bn == "metrics.html":
+        page_ids[bn] |= metric_ids
     sz = os.path.getsize(p)
     print(f"  - {bn:32s} {sz:>7,d} bytes")
 

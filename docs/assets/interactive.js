@@ -1852,9 +1852,228 @@
     render();
   }
 
+  // ============================================================
+  // 8. CORE METRICS & MODIFIER SOURCES REVERSE-LOOKUP (metrics.html)
+  // ============================================================
+  function initMetrics() {
+    const data = window.__VIC3_METRICS__;
+    const stackEl = document.getElementById("metrics-stack");
+    const modTbody = document.getElementById("mod-tbody");
+    if (!data || !stackEl) return;
+
+    const pLabels = {
+      population: ["人口与阶层", "var(--p-population)"],
+      economy: ["市场、产业与公司", "var(--p-economy)"],
+      politics: ["政治、运动与立法", "var(--p-politics)"],
+      diplomacy: ["外交与集团", "var(--p-diplomacy)"],
+      military: ["陆海军事", "var(--p-military)"],
+      culture: ["文化与接纳", "var(--p-culture)"],
+    };
+
+    const tabBtns = document.querySelectorAll("[data-metrics-tab]");
+    const panels = document.querySelectorAll("[data-metrics-panel]");
+    const metSearch = document.getElementById("met-search");
+    const metPillar = document.getElementById("met-pillar");
+    const metCount = document.getElementById("met-count");
+    const expandAllBtn = document.getElementById("met-expand-all");
+
+    const modSearch = document.getElementById("mod-search");
+    const modScope = document.getElementById("mod-scope");
+    const modCount = document.getElementById("mod-count");
+    const modPager = document.getElementById("mod-pager");
+
+    const openSet = new Set(["trade_advantage", "mapi", "throughput"]);
+    let highlightId = "";
+    let modPage = 1;
+    const MOD_PAGE_SIZE = 50;
+    const openMods = new Set();
+
+    function switchTab(tabId) {
+      tabBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-metrics-tab") === tabId));
+      panels.forEach((p) => { p.hidden = p.getAttribute("data-metrics-panel") !== tabId; });
+    }
+    tabBtns.forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-metrics-tab"))));
+
+    function renderFlagships() {
+      const groups = expandGroups(metSearch?.value || "");
+      const pil = metPillar?.value || "all";
+      const list = data.flagships.filter((m) => {
+        if (pil !== "all" && m.pillar !== pil) return false;
+        if (!groups.length) return true;
+        const srcTxt = m.groups.map((g) => g.cat + " " + g.items.map((i) => `${i.zh} ${i.val} ${i.mod_zh || ""} ${i.mod_key || ""}`).join(" ")).join(" ");
+        const hay = `${m.id} ${m.zh} ${m.en} ${m.base} ${m.formula} ${m.desc} ${srcTxt}`.toLowerCase();
+        return groups.every((alts) => alts.some((a) => hay.includes(a)));
+      });
+      if (metCount) metCount.textContent = `显示 ${list.length} / ${data.flagships.length} 项核心数值`;
+
+      stackEl.innerHTML = list
+        .map((m) => {
+          const isOpen = openSet.has(m.id) || groups.length > 0;
+          const [pzh, pcol] = pLabels[m.pillar] || ["系统", "var(--accent)"];
+          const grpHtml = m.groups
+            .map((g) => {
+              const rows = g.items
+                .map((it) => {
+                  const lbl = it.href ? `<a href="${esc(it.href)}">${esc(it.zh)}</a>` : esc(it.zh);
+                  const sub = it.mod_zh && it.mod_zh !== it.zh ? `<div style="font-size:11px;color:var(--ink-muted)">${esc(it.mod_zh)}</div>` : "";
+                  return `<div class="metric-src-row"><div>${lbl}${sub}</div><span class="metric-src-val">${esc(it.val)}</span></div>`;
+                })
+                .join("");
+              return `<div class="metric-group-box"><h5><span>${esc(g.cat)}</span><span class="tag-pill">${g.count} 条</span></h5>${rows}</div>`;
+            })
+            .join("");
+
+          return `<article class="metric-card${highlightId === m.id ? " highlight" : ""}" id="${esc(m.id)}">
+            <button type="button" class="metric-head" data-toggle-metric="${esc(m.id)}">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px">
+                  <span class="pillar-badge" style="background:${pcol}">${esc(pzh)}</span>
+                  <span class="tag-pill">${esc(m.scope)}</span>
+                  <span class="tag-pill ok">${m.total_sources} 条来源</span>
+                </div>
+                <h3>${esc(m.zh)}</h3>
+                <div class="metric-meta"><span><strong>基准：</strong>${esc(m.base)}</span></div>
+              </div>
+              <span class="btn-pill" style="flex-shrink:0">${isOpen ? "收起 ▲" : "展开来源 ▼"}</span>
+            </button>
+            <div class="metric-body"${isOpen ? "" : " hidden"}>
+              <p style="margin:12px 0 8px;font-size:13.5px">${esc(m.desc)}</p>
+              <div class="formula-box" style="font-size:13px;margin:8px 0 10px">${esc(m.formula)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px">
+                <a href="${esc(m.chapter_href)}" class="btn-pill primary">阅读精讲：${esc(m.chapter_lbl)} →</a>
+                ${(m.matched_keys || []).slice(0, 6).map((k) => `<code style="font-size:11px">${esc(k)}</code>`).join("")}
+              </div>
+              <div class="metric-groups">${grpHtml}</div>
+            </div>
+          </article>`;
+        })
+        .join("");
+
+      stackEl.querySelectorAll("[data-toggle-metric]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-toggle-metric");
+          if (openSet.has(id)) openSet.delete(id);
+          else openSet.add(id);
+          renderFlagships();
+        });
+      });
+    }
+
+    function jumpToMetric(id) {
+      if (!data.flagships.some((m) => m.id === id)) return;
+      switchTab("flagships");
+      if (metPillar) metPillar.value = "all";
+      if (metSearch) metSearch.value = "";
+      openSet.add(id);
+      highlightId = id;
+      renderFlagships();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll("[data-metric-jump]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = a.getAttribute("data-metric-jump");
+        history.replaceState(null, "", "#" + id);
+        jumpToMetric(id);
+      });
+    });
+
+    expandAllBtn?.addEventListener("click", () => {
+      if (openSet.size >= data.flagships.length) openSet.clear();
+      else data.flagships.forEach((m) => openSet.add(m.id));
+      renderFlagships();
+    });
+    metSearch?.addEventListener("input", renderFlagships);
+    metPillar?.addEventListener("change", renderFlagships);
+
+    function renderAllMods() {
+      if (!modTbody) return;
+      const groups = expandGroups(modSearch?.value || "");
+      const sc = modScope?.value || "all";
+      const hits = data.all_mods.filter((m) => {
+        if (sc !== "all" && m.scope !== sc) return false;
+        if (!groups.length) return true;
+        if (!m._hay) {
+          m._hay = `${m.zh} ${m.en} ${m.key} ${m.scope} ${m.preview} ${m.sources.map((s) => `${s.cat} ${s.zh} ${s.val}`).join(" ")}`.toLowerCase();
+        }
+        return groups.every((alts) => alts.some((a) => m._hay.includes(a)));
+      });
+      const total = hits.length;
+      const maxPage = Math.max(1, Math.ceil(total / MOD_PAGE_SIZE));
+      if (modPage > maxPage) modPage = maxPage;
+      const slice = hits.slice((modPage - 1) * MOD_PAGE_SIZE, modPage * MOD_PAGE_SIZE);
+      if (modCount) modCount.textContent = `显示 ${slice.length} / 共 ${total} 项（第 ${modPage}/${maxPage} 页）`;
+
+      modTbody.innerHTML = slice
+        .map((m) => {
+          const isOpen = openMods.has(m.key);
+          const baseRow = `<tr class="mod-row-clickable" data-mod-key="${esc(m.key)}">
+            <td><strong>${esc(m.zh)}</strong><div style="font-size:11px;color:var(--ink-muted)">${esc(m.en)}</div></td>
+            <td><code style="font-size:11.5px">${esc(m.key)}</code></td>
+            <td><span class="tag-pill">${esc(m.scope)}</span></td>
+            <td style="font-family:var(--font-mono);font-weight:700">${m.count}</td>
+            <td style="font-size:12.5px;color:var(--ink-muted)">${esc(m.preview)} ${isOpen ? "▲" : "▼"}</td>
+          </tr>`;
+          if (!isOpen) return baseRow;
+          const srcChips = m.sources
+            .map((s) => {
+              const nm = s.href ? `<a href="${esc(s.href)}">${esc(s.zh)}</a>` : esc(s.zh);
+              return `<span class="tag-pill" style="padding:3px 8px;font-size:12px"><strong>[${esc(s.cat)}]</strong> ${nm} <span style="color:var(--accent-2);font-family:var(--font-mono)">${esc(s.val)}</span></span>`;
+            })
+            .join(" ");
+          return baseRow + `<tr class="mod-detail-row"><td colspan="5"><div style="display:flex;flex-wrap:wrap;gap:6px">${srcChips}</div></td></tr>`;
+        })
+        .join("");
+
+      modTbody.querySelectorAll("[data-mod-key]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const k = tr.getAttribute("data-mod-key");
+          if (openMods.has(k)) openMods.delete(k);
+          else openMods.add(k);
+          renderAllMods();
+        });
+      });
+
+      if (modPager) {
+        if (maxPage > 1) {
+          modPager.hidden = false;
+          modPager.innerHTML = `
+            <span>第 ${modPage} / ${maxPage} 页（共 ${total} 项修正词条）</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn-pill" id="mp-prev" ${modPage <= 1 ? "disabled" : ""}>← 上一页</button>
+              <button type="button" class="btn-pill" id="mp-next" ${modPage >= maxPage ? "disabled" : ""}>下一页 →</button>
+            </div>`;
+          modPager.querySelector("#mp-prev")?.addEventListener("click", () => { modPage--; renderAllMods(); });
+          modPager.querySelector("#mp-next")?.addEventListener("click", () => { modPage++; renderAllMods(); });
+        } else {
+          modPager.hidden = true;
+        }
+      }
+    }
+
+    modSearch?.addEventListener("input", () => { modPage = 1; renderAllMods(); });
+    modScope?.addEventListener("change", () => { modPage = 1; renderAllMods(); });
+
+    renderFlagships();
+    renderAllMods();
+
+    const initHash = location.hash.replace(/^#/, "");
+    if (initHash === "allmods") switchTab("allmods");
+    else if (initHash) setTimeout(() => jumpToMetric(initHash), 50);
+
+    window.addEventListener("hashchange", () => {
+      const h = location.hash.replace(/^#/, "");
+      if (h === "allmods") switchTab("allmods");
+      else if (h) jumpToMetric(h);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const kind = document.body.getAttribute("data-page");
-    if (kind === "econ-model") initEconModel();
+    if (kind === "metrics") initMetrics();
+    else if (kind === "econ-model") initEconModel();
     else if (kind === "ledgers") initLedgers();
     else if (kind === "events") initEventsViewer();
     else if (kind === "pop-economy") initPopEconomy();

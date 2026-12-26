@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>核心数值与修正来源反查 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="Victoria 3 1.15.3 14项核心数值拆解与763项修正词条全量反查器">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
+  <script defer src="assets/search-index.js?v=20261226a"></script>
+  <script defer src="assets/metrics-data.js?v=20261226a"></script>
+  <script defer src="assets/app.js?v=20261226a"></script>
+  <script defer src="assets/interactive.js?v=20261226a"></script>
+</head>
+<body data-page="metrics">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">核心数值与修正来源反查</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">V3</div>
+    <div class="brand-meta">
+      <strong>维多利亚 3 · 图谱典</strong>
+      <small>VIC3 1.15.3 · IVAN-CHAI</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 条约 / 日志</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="metrics.html" class="nav-link active"><span class="nav-dot" style="background:#b52b3b"></span><span>★ 核心数值与修正来源反查</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">六大支柱 · 十一章深度精讲</div>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑利润去向</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接纳度</span></a><a href="ch11-companies.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>11 · 公司</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
+    底层直采：00_defines / 00_ai / 36条约 / 48意识形态 / 449日志 / 2,407事件
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid wide">
+        <div class="article-col">
+<section class="hero-banner">
+  <div class="eyebrow">CORE METRICS &amp; MODIFIER SOURCES REVERSE-LOOKUP · VIC3 1.15.3</div>
+  <h1>核心数值与修正来源反查器</h1>
+  <p class="subtitle">仿照 EU5 核心数值反查体系构建，直接扫描本地 Victoria 3 1.15.3 源码中的全部法律、科技、国家集团原则、州法令、公司繁荣、州特质、人物特质与生产方式。上篇拆解 <strong>14 项战略核心数值</strong>（含基准值、完整公式与按类别汇总的精确来源），下篇提供 <strong>763 项全游戏修正词条</strong>（共 5,299 条映射）的即时反查。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">14 项核心数值全景拆解</span>
+    <span class="meta-chip">763 项全游戏修正词条</span>
+    <span class="meta-chip">5,299 条法律/科技/原则/法令映射</span>
+    <span class="meta-chip">支持 #trade_advantage 等锚点直达</span>
+  </div>
+</section>
+
+<div class="card" style="margin-bottom:16px">
+  <div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:8px">快速直达核心数值：</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px"><a href="#trade_advantage" class="btn-pill" data-metric-jump="trade_advantage">贸易优势</a><a href="#mapi" class="btn-pill" data-metric-jump="mapi">市场接入价格影响</a><a href="#throughput" class="btn-pill" data-metric-jump="throughput">建筑吞吐量</a><a href="#reinvestment" class="btn-pill" data-metric-jump="reinvestment">投资池再投资与效率</a><a href="#company_slots" class="btn-pill" data-metric-jump="company_slots">公司槽位与免费特许权</a><a href="#construction_efficiency" class="btn-pill" data-metric-jump="construction_efficiency">州建造效率与周建造上限</a><a href="#tax_capacity" class="btn-pill" data-metric-jump="tax_capacity">征税能力与税收效率</a><a href="#literacy_education" class="btn-pill" data-metric-jump="literacy_education">教育获取、识字率与职业资质</a><a href="#expected_sol_radicals" class="btn-pill" data-metric-jump="expected_sol_radicals">预期生活水平与激进/效忠转化</a><a href="#legitimacy_enactment" class="btn-pill" data-metric-jump="legitimacy_enactment">政府合法性与立法速度/通过率</a><a href="#political_strength" class="btn-pill" data-metric-jump="political_strength">人群政治力量与投票权</a><a href="#infamy_leverage" class="btn-pill" data-metric-jump="infamy_leverage">恶名衰减、外交声誉与集团杠杆</a><a href="#liberty_desire" class="btn-pill" data-metric-jump="liberty_desire">属国自由渴望</a><a href="#military_combat" class="btn-pill" data-metric-jump="military_combat">陆海军攻防、士气与恢复率</a></div>
+</div>
+
+<div class="tab-bar">
+  <button type="button" class="tab-btn active" data-metrics-tab="flagships">① 14 项核心数值拆解与来源反查</button>
+  <button type="button" class="tab-btn" data-metrics-tab="allmods">② 全游戏 763 项修正词条反查库</button>
+</div>
+
+<div id="metrics-flagships-panel" data-metrics-panel="flagships">
+  <div class="filter-bar">
+    <input id="met-search" class="input-ctrl" type="search" placeholder="检索核心数值、公式或具体来源（如 自由贸易、贸易优势、MAPI、公司槽、吞吐、再投资、自由渴望）…">
+    <select id="met-pillar" class="select-ctrl"><option value="all">全部六大支柱 (14 项核心数值)</option><option value="population">仅看：人口与生活水平</option><option value="economy">仅看：工资、市场与财政</option><option value="politics">仅看：政治、运动与人物</option><option value="diplomacy">仅看：外交条约与集团</option><option value="military">仅看：陆海军事与战争</option><option value="culture">仅看：文化、日志与版本</option></select>
+    <button type="button" class="btn-pill" id="met-expand-all">全部展开 / 收起</button>
+    <span id="met-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
+  </div>
+  <div id="metrics-stack" class="metrics-stack"></div>
+</div>
+
+<div id="metrics-allmods-panel" data-metrics-panel="allmods" hidden>
+  <div class="filter-bar">
+    <input id="mod-search" class="input-ctrl" type="search" placeholder="输入中文词条名、英文 modifier_key 或来源名称（如 trade_advantage、throughput、legitimacy、自由贸易）…">
+    <select id="mod-scope" class="select-ctrl">
+      <option value="all">全部作用域 (763 项)</option>
+      <option value="国家">国家级 (country_*)</option>
+      <option value="州">州级 (state_*)</option>
+      <option value="建筑">建筑级 (building_*)</option>
+      <option value="军事">军事级 (unit_* / military_*)</option>
+      <option value="人物/集团">人物与集团 (character_* / interest_group_*)</option>
+      <option value="其他">其他作用域</option>
+    </select>
+    <span id="mod-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
+  </div>
+  <div class="table-wrap"><table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:26%">修正中文名</th>
+        <th style="width:28%">底层修正键 (Modifier Key)</th>
+        <th style="width:9%">作用域</th>
+        <th style="width:9%">来源数</th>
+        <th>来源分布预览（点击行展开完整清单）</th>
+      </tr>
+    </thead>
+    <tbody id="mod-tbody"></tbody>
+  </table></div>
+  <div id="mod-pager" class="pager-bar" hidden></div>
+</div></div>
+        
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted);font-weight:700">⌘</span>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="输入受抚养、工资、意识形态、条约、续签、明治、鸦片、1000、MAPI…">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

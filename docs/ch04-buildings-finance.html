@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>建筑利润去向、所有权、公司、建造与财政 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
-  <meta name="description" content="完整拆解建筑赚到的每一镑钱的去向（毛利→现金储备→所有权股权分红→投资池再投资→政府分红效率与蒸发→分红税），修正私有化 0.2 折与公司 60 月锁定期，并给出建造部门四档成本表与 1.15.3 闭环产业选型入口。">
-  <link rel="stylesheet" href="assets/styles.css?v=20261225a">
-  <script defer src="assets/search-index.js?v=20261225a"></script>
+  <title>建筑利润去向、所有权、吞吐量、建造与财政 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="完整拆解建筑利润五级瀑布流（储备、股权分红、投资池再投资与 UI 查看路径、政府分红蒸发），结合私有化折上折、建造部门四档成本、建筑吞吐量（含名贵投入 +20%）与信用违约红线。">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226a">
+  <script defer src="assets/search-index.js?v=20261226a"></script>
   
-  <script defer src="assets/app.js?v=20261225a"></script>
-  <script defer src="assets/interactive.js?v=20261225a"></script>
+  <script defer src="assets/app.js?v=20261226a"></script>
+  <script defer src="assets/interactive.js?v=20261226a"></script>
 </head>
 <body data-page="chapter">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="mobile-bar">
     <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
-    <strong style="font-size:14px">建筑利润去向、所有权、公司、建造与财政</strong>
+    <strong style="font-size:14px">建筑利润去向、所有权、吞吐量、建造与财政</strong>
     <div style="display:flex;gap:6px">
       <button type="button" class="btn-pill" data-open-search>搜</button>
       <button type="button" class="btn-pill" data-theme-toggle>☾</button>
@@ -39,11 +39,11 @@
   </div>
   <div class="nav-group">
     <div class="nav-caption">枢纽与交互工具</div>
-    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="metrics.html" class="nav-link"><span class="nav-dot" style="background:#b52b3b"></span><span>★ 核心数值与修正来源反查</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
   </div>
   <div class="nav-group">
-    <div class="nav-caption">六大支柱 · 十章深度精讲</div>
-    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑利润去向</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接纳度</span></a>
+    <div class="nav-caption">六大支柱 · 十一章深度精讲</div>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑利润去向</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接纳度</span></a><a href="ch11-companies.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>11 · 公司</span></a>
   </div>
   <div class="sidebar-foot">
     基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
@@ -55,10 +55,10 @@
         <div class="article-col">
 <section class="hero-banner">
   <div class="eyebrow"><span class="pillar-badge" style="background:var(--p-economy)">工资、市场与财政</span> <span>CHAPTER 04</span></div>
-  <h1>建筑利润去向、所有权、公司、建造与财政</h1>
-  <p class="subtitle">完整拆解建筑赚到的每一镑钱的去向（毛利→现金储备→所有权股权分红→投资池再投资→政府分红效率与蒸发→分红税），修正私有化 0.2 折与公司 60 月锁定期，并给出建造部门四档成本表与 1.15.3 闭环产业选型入口。</p>
+  <h1>建筑利润去向、所有权、吞吐量、建造与财政</h1>
+  <p class="subtitle">完整拆解建筑利润五级瀑布流（储备、股权分红、投资池再投资与 UI 查看路径、政府分红蒸发），结合私有化折上折、建造部门四档成本、建筑吞吐量（含名贵投入 +20%）与信用违约红线。</p>
   <div class="hero-meta-row">
-    <span class="meta-chip">Building Profit Flow, Ownership, Reinvestment, Companies &amp; National Finance</span>
+    <span class="meta-chip">Building Profit Flow, Ownership, Throughput, Construction &amp; National Finance</span>
     <span class="meta-chip">基准：Victoria 3 1.15.3 (Ivan-Chai)</span>
   </div>
 </section>
@@ -70,16 +70,16 @@
 <figure class="diagram-card">
   <figcaption class="diagram-head">
     <span>机制流转图 · 点击节点跳转对应小节</span>
-    <strong>所有权建筑、公司繁荣度与信用循环</strong>
+    <strong>利润瀑布流、再投资、建筑吞吐与信用循环</strong>
   </figcaption>
   <div class="diagram-scroll">
-    <svg viewBox="0 0 860 150" width="100%" style="max-width:860px;height:auto;display:block;margin:0 auto" role="img" aria-label="所有权建筑、公司繁荣度与信用循环">
+    <svg viewBox="0 0 860 150" width="100%" style="max-width:860px;height:auto;display:block;margin:0 auto" role="img" aria-label="利润瀑布流、再投资、建筑吞吐与信用循环">
       <defs>
         <marker id="vic-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
           <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8c6d46"/>
         </marker>
       </defs>
-      <g class="svg-jump" data-jump="#ownership-privatization" style="cursor:pointer"><rect x="16" y="42" width="190" height="66" rx="9" fill="#fdf0dc" stroke="#b06c1d" stroke-width="1.5"/><text x="111.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">庄园 / 金融区 / 公司</text><text x="111.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">私有化£250 / 国有化£500</text></g><g class="svg-jump" data-jump="#ownership-privatization" style="cursor:pointer"><rect x="242" y="42" width="190" height="66" rx="9" fill="#e6f2f0" stroke="#1d6b6e" stroke-width="1.5"/><text x="337.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">建筑储备与投资池</text><text x="337.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">存25-50%利润 / 自给×0.5</text></g><g class="svg-jump" data-jump="#companies-prosperity" style="cursor:pointer"><rect x="468" y="42" width="185" height="66" rx="9" fill="#f7ece0" stroke="#8c5a2b" stroke-width="1.5"/><text x="560.5" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">公司繁荣 100 / 75</text><text x="560.5" y="88.0" text-anchor="middle" font-size="11" fill="#465569">每50级+1区总 / 威望商品</text></g><g class="svg-jump" data-jump="#credit-bankruptcy" style="cursor:pointer"><rect x="686" y="42" width="158" height="66" rx="9" fill="#fae8eb" stroke="#9b2c3d" stroke-width="1.5"/><text x="765.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">信用上限与破产</text><text x="765.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">10万+0.5GDP+储备</text></g><line x1="206" y1="75" x2="240" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="432" y1="75" x2="466" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="653" y1="75" x2="684" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/>
+      <g class="svg-jump" data-jump="#ownership-privatization" style="cursor:pointer"><rect x="16" y="42" width="190" height="66" rx="9" fill="#fdf0dc" stroke="#b06c1d" stroke-width="1.5"/><text x="111.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">庄园 / 金融区 / 公司</text><text x="111.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">私有化£250 / 国有化£500</text></g><g class="svg-jump" data-jump="#profit-flow" style="cursor:pointer"><rect x="242" y="42" width="190" height="66" rx="9" fill="#e6f2f0" stroke="#1d6b6e" stroke-width="1.5"/><text x="337.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">储备、分红与再投资</text><text x="337.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">存25-50% / 资本家30%入池</text></g><g class="svg-jump" data-jump="#building-throughput" style="cursor:pointer"><rect x="468" y="42" width="185" height="66" rx="9" fill="#f7ece0" stroke="#8c5a2b" stroke-width="1.5"/><text x="560.5" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">建筑吞吐与名贵投入</text><text x="560.5" y="88.0" text-anchor="middle" font-size="11" fill="#465569">规模+1%/级 / 名贵最高+20%</text></g><g class="svg-jump" data-jump="#credit-bankruptcy" style="cursor:pointer"><rect x="686" y="42" width="158" height="66" rx="9" fill="#fae8eb" stroke="#9b2c3d" stroke-width="1.5"/><text x="765.0" y="70.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">信用上限与破产</text><text x="765.0" y="88.0" text-anchor="middle" font-size="11" fill="#465569">10万+0.5GDP+储备</text></g><line x1="206" y1="75" x2="240" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="432" y1="75" x2="466" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="653" y1="75" x2="684" y2="75" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/>
     </svg>
   </div>
 </figure>
@@ -166,14 +166,20 @@
   </tbody>
 </table></div>
 <p>👉 想查看全部 61 条产业链在「后期满电满化 / 无油替代 / 基准」下的<strong>Leontief 闭环建力产出与万人产值从夯到拉排序</strong>？请直接访问全新专题页：<a href="econ-model.html"><strong>1.15.3 闭环建筑与 41 类名贵商品评级台 →</strong></a></p>
-</section><section id="companies-prosperity" class="mech-section"><h2>4.3 公司系统、区域总部与繁荣度 (100 激活 / 75 失活)</h2><span class="sec-en">Companies, Regional HQs, Monopolies &amp; Prosperity Math</span>
+</section><section id="building-throughput" class="mech-section"><h2>4.3 建筑吞吐量总览（规模经济、公司加成与名贵投入 +20% 吞吐）</h2><span class="sec-en">Building Throughput: Economy of Scale, Company Bonus &amp; Prestige Goods (+20%)</span>
+<p><strong>吞吐量 (Throughput)</strong> 是中后期突破劳动力上限的核心乘数：吞吐量每提升 <code>+1%</code>，建筑的<strong>全部原料投入与商品产出等比例增加 <code>+1%</code>，但雇员人数与工资总额保持不变</strong>，因此会直接拉升人均产值、生产率与毛利润率。</p>
+<div class="formula-box">
+  M<sub>tp</sub> = 1 + T<sub>scale</sub> + T<sub>comp</sub> + 0.20 × f<sub>prestige</sub> + T<sub>other</sub>
+</div>
 <ul>
-  <li><strong>建司、不可解散锁定期与重建冷却</strong>：每座总部至少需 <code>COMPANY_MINIMUM_LEVELS_PER_HQ = 5</code> 级对应建筑；获投资特许权后基础给 <code>1</code> 个区域总部，此后每多持 <code>50</code> 级建筑多给 1 个。建司后有 <strong><code>60 个月</code> 不可解散锁定期</strong>（并非全国不能建其他公司的冷却！）；主动解散某公司后需等待 <strong><code>48 个月</code></strong> 才能重新设立同一公司。</li>
-  <li><strong>公司繁荣度目标值</strong>：
-    <div class="formula-box">目标繁荣度 = min(50 × 公司相对全球平均生产率, 100) + min(1 × 满编建筑级数, 50) + clamp(0.1 × 高管受欢迎度 Popularity, 0, 10)</div>
-    繁荣度达到 <strong>100</strong> 激活全国繁荣奖励与<strong>名贵商品产出</strong>，跌破 <strong>75</strong> 才会失活（25 点滞回缓冲）。每周增长速度 <code>0.2 + min(0.04 × 级数, 0.8)</code>（大公司最快每周 +1.0 点）。</li>
-  <li><strong>公司垄断权与特许权</strong>：全国最多 <code>5</code> 个国家垄断，每个垄断/特许权消耗 <code>100</code> 权威力；创建垄断会立刻与所有在本国拥有投资权的国家掉 <code>-10</code> 关系！</li>
+  <li><code>T<sub>scale</sub></code>（<strong>规模经济</strong>）：同州同类建筑超过 1 级后，每多 1 级提供 <code>+1%</code> 吞吐，基础封顶 <code>20</code> 级（<code>+20%</code>），随生产科技逐步提升至最高 <code>+50%</code>；此外规模经济还受国家法律与科技修正。</li>
+  <li><code>T<sub>comp</sub></code>（<strong>公司吞吐加成</strong>）：被公司持股的建筑享有公司基础吞吐加成（随国家威望排名放大），详见 <a href="ch11-companies.html#company-basics">第十一章 11.1 公司机制</a>。</li>
+  <li><code>0.20 × f<sub>prestige</sub></code>（<strong>名贵投入品吞吐加成</strong>）：当建筑消耗的原料中包含名贵商品时，按名贵商品在建筑全部投入品<strong>基准价成本中的占比 <code>f<sub>prestige</sub></code></strong>，提供独立于规模上限的最高 <strong><code>+20%</code></strong> 吞吐加成。
+    <br><em>算例</em>：若某工具厂的投入按基准价计为 <code>60%</code> 钢与 <code>40%</code> 木材，且全部钢均由名贵钢供应、木材为普通木材，则 <code>f<sub>prestige</sub> = 0.60</code>，该厂直接获得 <code>+12%</code> 吞吐加成。
+  </li>
+  <li><code>T<sub>other</sub></code>（<strong>其他来源</strong>）：包括科技、州特质、法令、电力/铁路周边加成与集团原则；未整合州的工业/政府/军事建筑承受 <code>-10%</code> 吞吐惩罚。全部修正来源见 <a href="metrics.html#throughput"><strong>核心数值反查器 → 建筑吞吐量</strong></a>。</li>
 </ul>
+<p><em>关于公司设立、五大特许权、区域总部、高管繁荣度、垄断与名贵商品的完整规则，已单设专章：<a href="ch11-companies.html"><strong>第十一章 · 公司、五大特许权、垄断与名贵商品</strong></a>。</em></p>
 </section><section id="credit-bankruptcy" class="mech-section"><h2>4.4 信用上限、金库上限、违约 (-5% 起步) 与破产机制</h2><span class="sec-en">Credit Limit, Gold Reserves, Default &amp; Bankruptcy</span>
 <ul>
   <li><strong>国家信用上限（国债红线）</strong>：<code>信用上限 = £100,000 + 0.5 × 年GDP + 全国所有建筑当前现金储备之和</code>。<em>实用技巧：私有化把国营厂卖给金融区不仅给国库回血，建筑现金储备依然算入信用上限，因此“列强低息赤字→建厂→私有化回笼现金”是滚雪球最快引擎！</em></li>
@@ -190,10 +196,10 @@
 </section>
 <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
   <strong style="font-size:13.5px">关联速查与实算工具：</strong>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="econ-model.html" class="btn-pill">★ 1.15.3 61 建筑闭环模型与 41 名贵商品评级</a><a href="ledgers.html#company_types" class="btn-pill">231 家公司与繁荣奖励全表</a><a href="ledgers.html#buildings" class="btn-pill">122 种建筑与 450 PM 全表</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="ch11-companies.html" class="btn-pill">第十一章：公司、特许权、垄断与名贵商品</a><a href="metrics.html#throughput" class="btn-pill">核心数值反查：建筑吞吐量与再投资来源</a><a href="econ-model.html" class="btn-pill">★ 1.15.3 61 建筑闭环模型与 41 名贵商品评级</a><a href="ledgers.html#buildings" class="btn-pill">122 种建筑与 450 PM 全表</a></div>
 </div>
 <nav class="ch-pager"><a href="ch03-market-trade.html" class="btn-pill">← 03 · 商品市场、MAPI、世界市场与海峡贸易</a><a href="ch05-politics-laws.html" class="btn-pill">05 · 利益集团、政治运动全周期、叛乱、立法与合法性 →</a></nav></div>
-        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#profit-flow">4.1 核心专题：建筑利润的完整去向（哪些进储备、哪些进分红、哪些进投资池与国库）</a><a href="#ownership-privatization">4.2 私有化/国有化造价、0.2 折公司垄断与建造部门四档成本表</a><a href="#companies-prosperity">4.3 公司系统、区域总部与繁荣度 (100 激活 / 75 失活)</a><a href="#credit-bankruptcy">4.4 信用上限、金库上限、违约 (-5% 起步) 与破产机制</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#profit-flow">4.1 核心专题：建筑利润的完整去向（哪些进储备、哪些进分红、哪些进投资池与国库）</a><a href="#ownership-privatization">4.2 私有化/国有化造价、0.2 折公司垄断与建造部门四档成本表</a><a href="#building-throughput">4.3 建筑吞吐量总览（规模经济、公司加成与名贵投入 +20% 吞吐）</a><a href="#credit-bankruptcy">4.4 信用上限、金库上限、违约 (-5% 起步) 与破产机制</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
       </div>
     </main>
   </div>
