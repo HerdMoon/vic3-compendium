@@ -13,8 +13,8 @@ CHAPTERS_6_10 = [
         "pillar": "politics",
         "title": "人物系统与意识形态几率机制全解",
         "en": "Characters, Prominence & Ideology Generation Probability Engine",
-        "subtitle": "彻底拆解 Vic3 1.15.3 人物意识形态抽取公式：合法候选池 → 不同意识形态差异化顺逆法律步长(±17/±25/±9/±7) → 政治运动压力核爆级加权(+1000) → 潜在继任者逐人声望×职位(历史人物单人 ×2.0) → 附「手把手刷出市场自由地主」5 步实操。",
-        "engine": "合法候选池(IG池 + 施压运动扩展) → 逐项计算有效权重 = 基础脚本权重(差异化顺逆法律/事件变量/满意度) + 1000×运动压力 + [仅限下任IG领袖] Σ(单人声望 × 职位权重 × 单人历史倍率) → 归一化概率 P(i) = W(i) / ΣW。",
+        "subtitle": "拆解人物意识形态抽取公式：合法候选池、各意识形态差异化顺逆法律步长(±17/±25/±9/±7)、政治运动压力加权(+1,000)、潜在继任者逐人声望×职位(历史人物单人 ×2.0)，并附「稳定刷出市场自由地主」5 步实操。",
+        "engine": "合法候选池(IG池 + 施压运动扩展) → 逐项计算有效权重 = 基础脚本权重(差异化顺逆法律/事件路线/满意度) + 1,000×运动压力 + [仅下任IG领袖] Σ(单人声望 × 职位权重 × 单人历史倍率) → 归一化概率 P(i) = W(i) / ΣW。",
         "upstream": [
             ("利益集团与政治运动", "ch05-politics-laws.html", "IG 满意度、施压运动支持度直接主导 +1000 运动压力项"),
             ("现行法律与科技", "ch05-politics-laws.html", "决定解锁哪些意识形态（如证券交易所解锁市场自由），以及顺逆法律调权"),
@@ -26,55 +26,61 @@ CHAPTERS_6_10 = [
         "sections": [
             {
                 "id": "ideology-formula",
-                "title": "6.1 人物意识形态生成的完整概率公式（1.15.3 源码实锤）",
-                "en": "Complete Character Ideology Probability Formula (1.15.3)",
+                "title": "6.1 人物意识形态生成的完整概率公式",
+                "en": "Complete Character Ideology Probability Formula",
                 "html": """
-<p>当游戏动态生成新人物（包括 <strong>IG 领袖、将领、海军上将、煽动者、高管、非预设继承人</strong>）且未在历史模板中硬编码 <code>ideology = ...</code> 时，引擎按三步确定其个人意识形态：</p>
+<p>当游戏动态生成新人物（包括 <strong>IG 领袖、将领、海军上将、煽动者、高管、非预设继承人</strong>）且未在历史模板中指定固定意识形态时，引擎按三步确定其个人意识形态：</p>
 
-<h4>第一步：筛选合法候选池（Valid Pool）</h4>
+<h4>第一步：筛选合法候选池</h4>
 <ol>
-  <li><strong>IG 固有池</strong>：取自 <code>common/interest_groups/*.txt</code> 的 <code>character_ideologies</code> 列表（例如实业家默认仅有温和、市场自由、贸易保护；知识分子有温和、共和、激进、改良、主权、专制乌托邦、人道、乌托邦）。</li>
-  <li><strong>政治运动与通用池扩展</strong>：所有满足 <code>country_trigger</code> 与 <code>interest_group_leader_trigger</code>（非 IG 领袖检查 <code>non_interest_group_leader_trigger</code>）的 48 种人物意识形态进入判定；若某政治运动正在对该 IG 施压，其对应意识形态会被强制拉入高权重池。</li>
-  <li><strong>煽动者特例（Agitator Rule）</strong>：煽动者永不能抽中 <code>ideology_moderate</code>（温和主义者），且其主张必须与本国现行法律存在冲突。</li>
+  <li><strong>利益集团固有池</strong>：每个利益集团预设默认人物意识形态列表（例如实业家默认含温和、市场自由、贸易保护；知识分子含温和、共和、激进、改良、主权、人道、乌托邦等）。</li>
+  <li><strong>政治运动与通用池扩展</strong>：48 种人物意识形态中凡满足国家条件与对应角色条件的均进入候选池；若某政治运动正在对该 IG 施压，其对应意识形态会被同步纳入高权重池。</li>
+  <li><strong>煽动者特例</strong>：煽动者永不抽中温和主义者，且其主张必须与本国现行法律存在冲突。</li>
 </ol>
 
 <h4>第二步：计算每项意识形态的总权重 <code>W(i)</code></h4>
 <div class="formula-box">
-  W(i) = ScriptWeight(i) + 1000 × MovementPressure(i, IG) + [仅抽取下任 IG 领袖时] 1.0 × Σ<sub>候选人 k ∈ 意识形态 i</sub> (声望<sub>k</sub> × 职位权重<sub>k</sub> × [若 k 为历史人物则 ×2.0])
+  W(i) = W<sub>script</sub>(i) + 1,000 × P<sub>mov</sub>(i, IG) + W<sub>succ</sub>(i)<br>
+  W<sub>succ</sub>(i) = Σ<sub>k ∈ i</sub> ( Prom<sub>k</sub> × r<sub>role,k</sub> × m<sub>hist,k</sub> ) &nbsp;&nbsp;[仅在抽取下任 IG 领袖时计入]
 </div>
-<p>最终抽中概率为经典归一化权重比：<code>P(i) = W(i) / Σ W(j)</code>（若所有候选权重均为 0，回退至 <code>ideology_moderate</code>；未满 16 岁儿童固定为 <code>ideology_child</code>，满 16 岁重抽）。<strong>注意：历史人物 <code>×2.0</code> 是逐人乘在对应历史候选人自己头上，而非把整个意识形态所有普通候选人一起翻倍！</strong></p>
+<ul>
+  <li><code>W<sub>script</sub>(i)</code>：基础脚本权重（基础分 + 顺逆法律加减 + 集团满意度与路线修正，见 6.2）。</li>
+  <li><code>P<sub>mov</sub>(i, IG)</code>：支持意识形态 <code>i</code> 的政治运动对该 IG 的施压占比（满 100% 压力加 <code>+1,000</code> 权重）。</li>
+  <li><code>Prom<sub>k</sub></code>、<code>r<sub>role,k</sub></code>、<code>m<sub>hist,k</sub></code>：潜在继任者 <code>k</code> 的个人声望、职位权重及历史人物倍率（历史人物 <code>2.0</code> 仅乘在对应人物自身声望上，普通候选人为 <code>1.0</code>）。</li>
+  <li>最终抽中概率为归一化权重比 <code>P(i) = W(i) / Σ W(j)</code>；若所有候选权重均为 0，回退至温和主义者；未满 16 岁儿童固定为儿童意识形态，满 16 岁重抽。</li>
+</ul>
 """
             },
             {
                 "id": "script-weight-breakdown",
-                "title": "6.2 第一项：脚本基础权重 (ScriptWeight) 与各意识形态差异化法律步长",
+                "title": "6.2 第一项：脚本基础权重与各意识形态差异化法律步长",
                 "en": "Script Weight Breakdown & Per-Ideology Law Coefficients",
                 "html": """
-<p>在 <code>common/ideologies/01_character_ideologies.txt</code> 与 <code>common/script_values/ideology_values.txt</code> 中，<strong>不同意识形态的法律顺逆加减步长各不相同，切勿全部套用 ±17！</strong></p>
+<p>不同意识形态的法律顺逆加减步长彼此独立，不能一概按固定值估算：</p>
 <table class="data-table">
   <thead>
-    <tr><th>权重构成</th><th>1.15.3 精确数值规则</th><th>典型意识形态实测对照</th></tr>
+    <tr><th>权重构成</th><th>精确数值规则</th><th>典型意识形态实测对照</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>① 基础分 (Base)</strong></td>
+      <td><strong>① 基础分</strong></td>
       <td>温和 <code>50</code>；主流意识形态 <code>100</code>；共产/先锋/无政/法西斯/实证/和平/沙文 <code>50</code>；乌托邦/小攘夷 <code>25</code>；技术反动 <code>10</code>；特定历史派系 <code>200</code>；杰克逊民主党 <code>300</code>。</td>
-      <td>温和派基础分 <code>50</code> + <code>100 × 全国效忠率</code>；将领/上将抽非 IG 领袖时温和额外 <code>+50</code>。</td>
+      <td>温和派基础分 <code>50 + 100 × 全国效忠率</code>；将领/上将抽非 IG 领袖时温和额外 <code>+50</code>。</td>
     </tr>
     <tr>
       <td><strong>② 差异化法律顺逆加减权</strong></td>
-      <td>国家每实行 1 条该意识形态<strong>最反对的法律 (disfavoured)</strong> → <strong>加权</strong>；每实行 1 条<strong>最赞成的法律 (favoured)</strong> → <strong>减权</strong>。</td>
-      <td>• <strong>传统主义者</strong>：每条 <strong><code>±17</code></strong><br>• <strong>共和主义者</strong>：每条 <strong><code>±25</code></strong><br>• <strong>激进主义者</strong>：每组 OR 条件 <strong><code>±9</code></strong>（上限 6 组）<br>• <strong>市场自由派</strong>：每条 <strong><code>±7</code></strong>，且硬性要求已研究<strong>证券交易所</strong>、1836 年后实业家不得边缘化（地主/小资/实业家可出）！</td>
+      <td>国家每实行 1 条该意识形态<strong>最反对的法律</strong>则加权；每实行 1 条<strong>最赞成的法律</strong>则减权。</td>
+      <td>• <strong>传统主义者</strong>：每条 <code>±17</code><br>• <strong>共和主义者</strong>：每条 <code>±25</code><br>• <strong>激进主义者</strong>：每组条件 <code>±9</code>（上限 6 组）<br>• <strong>市场自由派</strong>：每条 <code>±7</code>，且硬性要求已研究<strong>证券交易所</strong>、1836 年后实业家不得边缘化（地主/小资/实业家可出）。</td>
     </tr>
     <tr>
       <td><strong>③ 集团满意度调权</strong></td>
-      <td>温和主义者在 IG 不满（<code>≤ -5</code>）时 <strong>-25</strong>，开心（<code>≥ +5</code>）时 <strong>+25</strong>。</td>
-      <td>想压制极端领袖，先把 IG 哄开心；想刷激进领袖，反而可让其保持不满。</td>
+      <td>温和主义者在 IG 不满（<code>≤ -5</code>）时 <code>-25</code>，开心（<code>≥ +5</code>）时 <code>+25</code>。</td>
+      <td>安抚 IG 可提高温和派权重；压低满意度有助于刷出改革或激进派领袖。</td>
     </tr>
     <tr>
       <td><strong>④ 历史事件与路径锁定 (×0.1)</strong></td>
-      <td>若该 IG 通过事件/日志树立路线变量（如 <code>communist_ig_var</code>、<code>chose_fascism</code> 等），对立意识形态权重 <strong>×0.1</strong>！</td>
-      <td>具体 48 种意识形态全部触发条件与脚本见 <a href="ledgers.html#character_ideologies">48 人物意识形态全表</a>。</td>
+      <td>若该 IG 经由事件或日志确立意识形态路线（如选择共产或法西斯路线），对立意识形态权重乘以 <code>×0.1</code>。</td>
+      <td>全部 48 种意识形态触发条件与脚本见 <a href="ledgers.html#character_ideologies">48 人物意识形态全表</a>。</td>
     </tr>
   </tbody>
 </table>
@@ -82,26 +88,21 @@ CHAPTERS_6_10 = [
             },
             {
                 "id": "movement-pressure",
-                "title": "6.3 第二项与第三项：政治运动压力 (+1000)、声望继承与「市场自由地主」5 步实操",
+                "title": "6.3 政治运动压力 (+1,000)、声望继承与「市场自由地主」5 步实操",
                 "en": "Movement Pressure (+1000), Prominence Succession & Market Liberal Walkthrough",
                 "html": """
-<div class="callout warn">
-  <strong>核爆常数 ①：<code>MOVEMENT_PRESSURE_IDEOLOGY_FACTOR = 1000</code></strong><br>
-  某政治运动对该 IG 施加的压力（Pressure）每达到 100%，给该运动对应的意识形态直接加 <strong>+1,000 权重</strong>（哪怕 25% 压力也有 +250，轻松碾压基础分 50–100 的传统/温和派）！运动只需获得该 IG 内部 <code>≥ 10%</code> 影响力支持即成为施压运动（每 IG 最多 3 席）。
-</div>
+<ul>
+  <li><strong>政治运动压力项（满额 <code>+1,000</code>）</strong>：某政治运动对该 IG 的压力每达 100%，给对应意识形态直接加 <code>+1,000</code> 权重（25% 压力即有 +250，远超常规基础分）。运动在某 IG 内获得 <code>≥ 10%</code> 影响力支持即成为施压运动，每 IG 最多同时受 <strong><code>3</code> 个</strong>运动施压（若 3 个席位已被保皇/宗教等旧运动占满，须先镇压冗余运动腾出席位）。</li>
+  <li><strong>潜在继任者声望继承（仅限 IG 领袖换届）</strong>：IG 领袖死亡、退位或被流放时，属于该 IG 的<strong>已服役满 5 年的将领/上将</strong>、公司高管、政治人物与煽动者，会将其 <code>声望 × 职位权重 × [历史人物 ×2.0]</code> 累加到自身所持意识形态权重上。</li>
+</ul>
 
-<div class="callout tip">
-  <strong>核心常数 ②：<code>CHARACTER_PROMINENCE_AND_ROLE_LEADER_IDEOLOGY_FACTOR = 1.0</code>（仅限 IG 领袖换届！）</strong><br>
-  当某 IG 领袖死亡/退位/被流放，系统抽取下一任领袖时，属于该 IG 的<strong>已服役满 5 年的将领/上将</strong>、公司高管、政治人物与煽动者会将其 <code>声望 × 职位权重 × [历史人物 ×2.0]</code> 累加到自己所持意识形态的权重上！
-</div>
-
-<h4>实战手把手：如何在 1.15.3 稳定刷出「市场自由派地主」打破传统主义+农奴制？</h4>
+<h4>实操流程：稳定刷出「市场自由派地主」</h4>
 <ol>
-  <li><strong>① 满足硬门槛</strong>：优先研发<strong>证券交易所 (Stock Exchange)</strong>，并确保<strong>实业家未陷入边缘化（Clout ≥ 5%）</strong>——缺一则市场自由派压根进不了地主的合法候选池！</li>
-  <li><strong>② 吃满反对法律加权</strong>：此时你身上大概率还挂着传统主义、农奴制、重商主义、消费税制等市场自由派最反对的法律（每条 <code>+7</code>），千万别急着先改掉无伤大雅的小法。</li>
-  <li><strong>③ 引爆市场自由运动施压（+1,000 引擎）</strong>：扶持或保留<strong>自由主义/市场自由运动</strong>，一旦它渗入地主内部拿到 ≥10% 施压，立刻给市场自由派灌入上百至数百点权重。</li>
-  <li><strong>④ 招募满阶市场自由派将领 / 建公司出高管</strong>：在招募池挑一名带「市场自由」的地主将领一路晋升到满阶并服役满 <strong>5 年</strong>（或成立地主系农业/矿业公司刷出市场自由高管），再垫高几十到上百点声望权重。</li>
-  <li><strong>⑤ 压低地主满意度后流放旧领袖</strong>：先让地主处于不满（<code>≤ -5</code>）砍掉温和派 -25 分，再流放传统派旧领袖，新任地主领袖抽中市场自由派的概率通常可达 <strong>60%–85%+</strong>！</li>
+  <li><strong>① 满足双硬门槛</strong>：优先研发<strong>证券交易所</strong>，并确保<strong>实业家未陷入边缘化（Clout ≥ 5%）</strong>——1836 年后实业家边缘化会直接锁死市场自由派资格。</li>
+  <li><strong>② 保留反对法律加权</strong>：传统主义、农奴制、重商主义、消费税制等均为市场自由派最反对法律（每条 <code>+7</code>），刷出前不必过早逐条改掉。</li>
+  <li><strong>③ 引入自由派运动施压</strong>：扶持市场自由/自由主义运动，并清理占满地主 3 个施压席位的保守旧运动，一旦进入施压即可注入数百点权重。</li>
+  <li><strong>④ 培养满阶将领或公司高管</strong>：招募带「市场自由」的地主将领升至满阶并服役满 <strong>5 年</strong>（或通过地主系公司产生市场自由高管）垫高声望项。</li>
+  <li><strong>⑤ 压低地主满意度后流放旧领袖</strong>：先令地主处于不满（<code>≤ -5</code>）砍掉温和派 <code>-25</code>，再流放旧领袖，抽中市场自由派的概率通常可达 <strong>60%–85%</strong>。</li>
 </ol>
 """
             },
@@ -111,28 +112,21 @@ CHAPTERS_6_10 = [
                 "en": "Life Expectancy, Trait Gain & Agitator Spawn Intervals",
                 "html": """
 <ul>
-  <li><strong>寿命正态分布（1.15.3 精确模型）</strong>：基准健康（1.0）下，人物寿命服从正态分布 <code>μ = 75 岁, σ = 5 岁</code>（截断于 ±3σ 即 60–90 岁）。健康低于 1.0 时每少 1.0 扣减 <code>30 × [0.5–1.5]</code> 年；高于 1.0 时每多 1.0 增加 <code>15 × [0.5–1.5]</code> 年。</li>
+  <li><strong>寿命正态分布</strong>：基准健康（1.0）下，人物寿命服从正态分布 <code>μ = 75 岁, σ = 5 岁</code>（截断于 <code>[60, 90]</code> 岁）。健康低于 1.0 时每少 1.0 扣减 <code>30 × [0.5–1.5]</code> 年；高于 1.0 时每多 1.0 增加 <code>15 × [0.5–1.5]</code> 年。</li>
   <li><strong>特质成长</strong>：普通上限为性格 2 个 + 技能 2 个 + 状态 2 个（总预期特质值上限 12.0），每周预期值基础增长 <code>0.25/100</code>（强权政客/统治者 +0.1/100），掷百分骰低于 <code>预期值 - 当前值</code> 即获新特质。</li>
-  <li><strong>煽动者生成间隔</strong>：0% 识字率平均每 <code>12 年</code> 刷 1 名，100% 识字率缩短至每 <code>2 年</code> 刷 1 名！</li>
+  <li><strong>煽动者生成间隔</strong>：0% 识字率平均每 <code>12 年</code> 刷 1 名，100% 识字率缩短至每 <code>2 年</code> 刷 1 名。</li>
   <li><strong>招募池刷将规律</strong>：将领招募池固定 3 人，超过 <code>55 岁</code> 移出池；边缘 IG 评分 -50，历史将领 +50（权重 ×2），与池内已有同 IG 扣 -40。</li>
 </ul>
 """
             },
         ],
         "redlines": [
-            ("+1,000", "MOVEMENT_PRESSURE_IDEOLOGY_FACTOR", "政治运动 100% 压力直接加 1,000 权重，彻底压倒百位数基础分。"),
+            ("+1,000", "政治运动施压权重", "政治运动 100% 压力直接加 1,000 权重，显著高于百位数基础分。"),
             ("±17/25/9/7", "差异化法律调权步长", "传统±17、共和±25、激进±9(限6组)、市场自由±7(需证券交易所)。"),
             ("5 年 / 单人×2", "将领接班与历史倍率", "将领须服役满 5 年才参与竞选；历史人物 ×2.0 仅作用于该人物自身声望。"),
             ("12 年 → 2 年", "煽动者刷新周期", "0% 识字率 12 年一刷，100% 识字率 2 年一刷；煽动者永不抽温和派。"),
         ],
-        "discussion": {
-            "title": "意识形态实操常见问题",
-            "html": """
-<ul>
-  <li><strong>Q：为什么我开了证券交易所、也扶持了运动，地主依然刷不出市场自由派？</strong><br>A：检查两点：① 1836 年后<strong>实业家是否边缘化（&lt;5%）</strong>？实业家边缘化会直接锁死市场自由派资格；② 地主是否被其他 3 个强势运动（如保皇/保守/宗教）占满了 <strong>3 个施压席位</strong>？先镇压不需要的运动腾出施压位！</li>
-</ul>
-"""
-        },
+        "discussion": None,
         "quick_links": [
             ("人物意识形态概率实时模拟器", "lab.html#calc"),
             ("48 种人物意识形态权重全表", "ledgers.html#character_ideologies"),
@@ -464,7 +458,7 @@ CHAPTERS_6_10 = [
         "pillar": "diplomacy",
         "title": "国家集团、属国自由渴望、外交博弈与恶名",
         "en": "Power Blocs, Subject Liberty Desire, Diplomatic Plays & Infamy",
-        "subtitle": "汇总 1.7–1.15.3 国际秩序核心常数：国家集团杠杆(200 邀请资格)与六大集团身份凝聚力表、属国自由渴望每周明细账本、外交博弈三阶段(0–21–80–100)与 1.15 恶名双分项软硬上限(15+15)及三大退还机制。",
+        "subtitle": "拆解国际秩序与危机博弈机制：国家集团杠杆(200 邀请资格)与五大集团身份凝聚力表、属国自由渴望每周明细账本、外交博弈三阶段(0–21–80–100)、双分项恶名上限(15+15)及三大退还比例。",
         "engine": "威望与力量投射 → 国家集团杠杆/凝聚力 & 属国自由渴望周增减 → 外交博弈退让信心(Boldness+Confidence) → 恶名双指标(人口+GDP)核算与和平协议。",
         "upstream": [
             ("外交条约与经济依赖", "ch07-treaties.html", "条约直接生成杠杆(如盟约+400)与经济依赖度(0–5)"),
@@ -477,16 +471,16 @@ CHAPTERS_6_10 = [
         "sections": [
             {
                 "id": "power-blocs",
-                "title": "8.1 国家集团：200 邀请资格线、六大身份凝聚力与权力斗争",
-                "en": "Power Bloc Leverage, 6 Identity Cohesion Drivers & Power Struggles",
+                "title": "8.1 国家集团：200 邀请资格线、五大身份凝聚力与权力斗争",
+                "en": "Power Bloc Leverage, 5 Identity Cohesion Drivers & Power Struggles",
                 "html": """
 <ul>
   <li><strong>组建与维持</strong>：仅限位阶 ≥6（列强/主要强权）建立，领袖消耗 <code>500</code> 影响力，至少 <code>2</code> 名成员维持，最多激活 <code>4</code> 项原则（每满 <code>2,000</code> 委任进度获 1 点委任，上限存 3 点）。</li>
-  <li><strong>杠杆 (Leverage) 精确机制</strong>：单国总原始杠杆池 <code>MAX_LEVERAGE = 1,000</code>，每周向目标漂移 <code>2%</code>（最低 ±1）。净杠杆优势达到 <code>200</code>（<code>leverage_threshold_to_invite = 200</code>）是<strong>允许发出邀请入群的资格门槛（并非强制无条件拉入！仍需过 AI 接受度检定）</strong>。人口杠杆抗性在 <code>1 亿人口</code> 封顶；国内亲/反游说团提供 <code>±500 × Clout</code> 杠杆。</li>
-  <li><strong>权力斗争 (Power Struggle)</strong>：非领袖成员威望超领袖 <strong>1.20 倍</strong> 自动发起夺权（跌破 1.15 倍失败），持续 <strong>12 个月</strong>（原创始人 9 个月）即夺位！</li>
+  <li><strong>杠杆 (Leverage) 精确机制</strong>：单国总原始杠杆池上限为 <code>1,000</code>，每周向目标漂移 <code>2%</code>（最低 ±1）。净杠杆优势达到 <code>200</code> 是<strong>允许发出邀请入群的资格门槛（并非强制拉入，仍需通过 AI 接受度检定）</strong>。人口杠杆抗性在 <code>1 亿人口</code> 封顶；国内亲/反游说团提供 <code>±500 × Clout</code> 杠杆。全部杠杆与恶名修正来源见 <a href="metrics.html#infamy_leverage"><strong>核心数值反查器 → 恶名与杠杆</strong></a>。</li>
+  <li><strong>权力斗争 (Power Struggle)</strong>：非领袖成员威望超领袖 <strong>1.20 倍</strong> 自动发起夺权（跌破 1.15 倍失败），持续 <strong>12 个月</strong>（原创始人 9 个月）即接任领袖。</li>
 </ul>
 
-<h4>六大国家集团身份（Power Bloc Identities）凝聚力驱动表</h4>
+<h4>五大国家集团身份（Power Bloc Identities）凝聚力驱动表</h4>
 <table class="data-table">
   <thead><tr><th>集团身份</th><th>核心解锁特权</th><th>凝聚力 (Cohesion) 主要驱动因素</th></tr></thead>
   <tbody>
@@ -508,21 +502,21 @@ CHAPTERS_6_10 = [
 <table class="data-table">
   <thead><tr><th>每周变动项</th><th>精确数值区间 / 机制</th><th>实战控属国要点</th></tr></thead>
   <tbody>
-    <tr><td><strong>基础自然增长</strong></td><td><strong><code>+0.10 / 周</code></strong></td><td><strong>关键陷阱</strong>：哪怕什么都不干，属国每周也会自然涨 +0.10 自由渴望！</td></tr>
-    <tr><td><strong>外交关系档位</strong></td><td>亲密(≥80) <code>-0.20/周</code>；<strong>友好(50–79) <code>-0.10/周</code></strong>；冷淡 <code>0</code>；差/敌对正涨</td><td><strong>友好关系 (-0.10) 仅仅刚好抵消基础增长 (+0.10)！</strong>想把自由渴望压下去，必须拉到亲密或靠经济依赖+安抚！</td></tr>
+    <tr><td><strong>基础自然增长</strong></td><td><strong><code>+0.10 / 周</code></strong></td><td>即使无任何负面事件，属国每周仍自然增长 +0.10 自由渴望</td></tr>
+    <tr><td><strong>外交关系档位</strong></td><td>亲密(≥80) <code>-0.20/周</code>；<strong>友善(50–79) <code>-0.10/周</code></strong>；冷漠 <code>0</code>；较差/敌意正涨</td><td>友善关系 (-0.10) 仅刚好抵消基础增长 (+0.10)；压低自由渴望须拉至亲密或叠加经济依赖与安抚</td></tr>
     <tr><td><strong>相对实力与声望</strong></td><td>属国军力/威望越接近宗主，每周大幅 <code>+</code> 自由渴望</td><td>宗主切忌在军力虚弱或战败时囤积巨型附庸</td></tr>
     <tr><td><strong>经济依赖度 (Economic Dependence)</strong></td><td>高经济依赖（市场买单/投资归宗主）提供强力持续 <strong><code>-</code> 自由渴望</strong></td><td>往属国猛建矿场/农场+让本国市场包圆其进出口，是最稳的免费铁链</td></tr>
     <tr><td><strong>支持政权 / 免除进贡 / 外交安抚</strong></td><td>宗主主动免贡、资助、知识共享均可稳定压低每周自由渴望</td><td>配合亲密关系可快速把大型属国压进 <code>&lt; 25</code> 安全线</td></tr>
     <tr><td><strong>文化狂热 / 民族觉醒 / 宗主恶名</strong></td><td>民族觉醒或宗主高恶名（≥25/50/100）大幅推高属国每周自由渴望</td><td>恶名破 50 后全球属国同时躁动，务必提前压低自由渴望</td></tr>
   </tbody>
 </table>
-<p><strong>低自由渴望 (&lt; 25) 的恶名减免区分</strong>：对自由渴望 <code>&lt; 25</code> 的温顺属国发动<strong>降低自治度 (Reduce Autonomy)</strong> 享 <strong><code>0.5×</code> 恶名减免</strong>；而吞并/其他对低自由渴望或叛逆属国目标可享低至 <strong><code>0.25×</code></strong> 恶名倍率（详见下节）。</p>
+<p><strong>低自由渴望 (&lt; 25) 的恶名减免</strong>：对自由渴望 <code>&lt; 25</code> 的温顺属国发动<strong>降低自治度</strong>享 <strong><code>0.5×</code> 恶名减免</strong>；对低自由渴望或叛逆属国吞并等目标可享低至 <strong><code>0.25×</code></strong> 恶名倍率。全部自由渴望修正来源见 <a href="metrics.html#liberty_desire"><strong>核心数值反查器 → 属国自由渴望</strong></a>。</p>
 """
             },
             {
                 "id": "diplomatic-plays-infamy",
-                "title": "8.3 外交博弈三阶段、退让机制与 1.15.3 双分项恶名上限 (15+15)",
-                "en": "Diplomatic Plays, Backing Down & 1.15.3 Dual-Cap Infamy Formula",
+                "title": "8.3 外交博弈三阶段、退让机制与双分项恶名上限 (15+15)",
+                "en": "Diplomatic Plays, Backing Down & Dual-Cap Infamy Formula",
                 "html": """
 <ul>
   <li><strong>博弈三阶段（每日 +1 升级，操作暂停 5 天上限 20 天）</strong>：<code>0–21</code> 开局设目标（禁拉人）；<code>21–80</code> 外交拉拢期（升级 ≥10 后 AI 开始拉人）；<code>80–100</code> 战前锁定阵营；<code>100</code> 正式开战。</li>
@@ -530,12 +524,12 @@ CHAPTERS_6_10 = [
     <ul>
       <li>对手在博弈中<strong>直接退让</strong>：未执行目标退还 <strong><code>75%</code> 恶名</strong>（如 20 恶名目标退 15 点）；</li>
       <li>以<strong>盟友/拉拢方身份</strong>添加的未执行目标：退还 <strong><code>100%</code> 恶名</strong>（20 退 20）；</li>
-      <li>正式开战后<strong>和谈放弃</strong>未执行目标：退还 <strong><code>50%</code> 恶名</strong>（20 退 10）！</li>
+      <li>正式开战后<strong>和谈放弃</strong>未执行目标：退还 <strong><code>50%</code> 恶名</strong>（20 退 10）。</li>
     </ul>
   </li>
-  <li><strong>1.15.3 恶名双分项软硬上限（<code>15 + 15 = 30</code> 基础上限！）</strong>：
+  <li><strong>恶名双分项软硬上限（<code>15 + 15 = 30</code> 基础上限）</strong>：
     <ul>
-      <li>目标州基础恶名由<strong>世界人口占比分项</strong>与<strong>世界 GDP 占比分项</strong>分别计算（各占 <code>0.375</code> 权重）——<strong>两项各自在 <code>10</code> 点进入 <code>0.5×</code> 软衰减、各自在 <code>15</code> 点封顶</strong>！因此单个超高人口+超高 GDP 巨型州在乘以地区地位系数前，双分项合计最高可达 <strong><code>30</code> 点</strong>（而非单州总上限 15 点！）。</li>
+      <li>目标州基础恶名由<strong>世界人口占比分项</strong>与<strong>世界 GDP 占比分项</strong>分别计算（各占 <code>0.375</code> 权重）——<strong>两项各自在 <code>10</code> 点进入 <code>0.5×</code> 软衰减、各自在 <code>15</code> 点封顶</strong>。因此单个超高人口与超高 GDP 巨型州在乘以地区地位系数前，双分项合计最高可达 <strong><code>30</code> 点</strong>。</li>
       <li>再乘以地区地位系数：<strong>首都 ×2.0、主流文化本土 ×1.5、已整合 ×1.0、未整合 ×0.5</strong>。</li>
       <li>关键减免：有宣称 <code>-75%</code>、脚本统一博弈 <code>-70%</code>、未整合 <code>-50%</code>、本国本土 <code>-25%</code>（科技再 -10%）、同语族 <code>-15%</code>、接壤 <code>-10%</code>；基础年衰减 <code>-5.0 恶名/年</code>（随剩余影响力加成）。</li>
     </ul>
@@ -546,19 +540,13 @@ CHAPTERS_6_10 = [
         ],
         "redlines": [
             ("200 / 1.2×", "入群资格与夺权红线", "净杠杆 ≥200 具备邀入资格(非强拉)；成员威望 ≥领袖 1.2 倍触发 12 月夺权。"),
-            ("+0.10 / -0.10", "自由渴望基础抵消线", "属国每周自带 +0.10 自由渴望，友好关系 -0.10 仅刚好打平，需亲密或经济依赖压制。"),
+            ("+0.10 / -0.10", "自由渴望基础抵消线", "属国每周自带 +0.10 自由渴望，友善关系 -0.10 仅刚好打平，需亲密或经济依赖压制。"),
             ("15 + 15 = 30", "单州恶名双分项上限", "人口与 GDP 分项各自 10 软上限 / 15 硬上限，再乘首都×2/本土×1.5/未整合×0.5。"),
             ("75% / 100% / 50%", "三大恶名退还比例", "对手退让退 75%，盟友未执行退 100%，开战后和谈弃标退 50%。"),
         ],
-        "discussion": {
-            "title": "外交博弈与降恶名实战建议",
-            "html": """
-<ul>
-  <li><strong>Q：为什么我拉满了 50 友好关系，属国自由渴望还是纹丝不动？</strong><br>A：属国每周自带 <code>+0.10</code> 基础自由渴望，友好关系（50–79）给的 <code>-0.10</code> 仅仅刚好把基础涨势抵消为 0！必须把关系拉进 <strong>80+ 亲密（-0.20）</strong>、靠经济依赖（往属国投资建厂）或免除进贡才能稳定往下压。</li>
-</ul>
-"""
-        },
+        "discussion": None,
         "quick_links": [
+            ("核心数值反查：恶名杠杆与属国自由渴望", "metrics.html#liberty_desire"),
             ("69 项国家集团原则全表", "ledgers.html#power_bloc_principles"),
             ("57 项外交行动全表", "ledgers.html#diplomatic_actions"),
         ],
@@ -568,9 +556,9 @@ CHAPTERS_6_10 = [
         "num": "09",
         "slug": "ch09-military-naval.html",
         "pillar": "military",
-        "title": "陆军作战、1.15 海军舰船实装与战争支持度",
-        "en": "Land Warfare, 1.15 Individual Ship System, Blockades & War Support",
-        "subtitle": "全面更新至 1.15.3 军事底层：战斗效率与伤亡/康复体系、军官比例 75% 红线、1.15 全新独立舰船建造/护航覆盖 vs 单舰易损增伤/风帆战列舰实机参数、以及四层战争支持度(0–100)与归零后每周 +8 投降意愿。",
+        "title": "陆军作战、独立舰船海军体系与战争支持度",
+        "en": "Land Warfare, Individual Ship Naval System, Blockades & War Support",
+        "subtitle": "拆解陆海军事底层规则：战斗效率与伤亡康复体系、军官比例 75% 红线、独立舰船建造/护航覆盖与单舰易损增伤、封锁与海岸炮击，以及四层战争支持度(0–100)与归零后每周 +8 投降意愿。",
         "engine": "兵营/海军局产兵员与独立舰船 → 补给与军官比例维持组织度 → 陆战攻防效率 / 海战命中·护航·装甲 → 封锁/炮击压垮 0–100 四层战争支持度 → 归零触发每周 +8 投降意愿迫降。",
         "upstream": [
             ("军工产能与财政", "ch03-market-trade.html", "军火/补给短缺以 5 倍速叠加惩罚，拖垮部队组织度"),
@@ -588,7 +576,7 @@ CHAPTERS_6_10 = [
                 "html": """
 <ul>
   <li><strong>兵力投射</strong>：<code>单位投射 = (攻 + 防) / 2 × 人力 / 1,000</code>（陆军投射威望上限 1,000，海军上限 1,100）。</li>
-  <li><strong>军官缺编惩罚（75% 红线）</strong>：当兵营的军官/士兵实际比例跌破理想比例的 <strong>75%</strong> 时，该营攻防开始线性下滑，完全无军官时直接 <strong>-50% 攻防</strong>！（提醒：军官要求接纳度门槛或现役军人晋升，殖民地兵营极易缺军官！）</li>
+  <li><strong>军官缺编惩罚（75% 红线）</strong>：当兵营的军官/士兵实际比例跌破理想比例的 <strong>75%</strong> 时，该营攻防开始线性下滑，完全无军官时直接 <strong>-50% 攻防</strong>（军官受文化接纳度门槛限制，殖民地兵营极易缺军官）。全部陆海军攻防、士气与恢复率修正来源见 <a href="metrics.html#military_combat"><strong>核心数值反查器 → 军事攻防</strong></a>。</li>
   <li><strong>战斗效率与伤亡康复</strong>：每轮交战的杀伤输出由纯兵力项与攻防战斗效率（CE）共同驱动——<strong>提升部队攻防质量与精锐编组带来的战损比收益远高于盲目堆人海</strong>。伤亡拆分为<strong>阵亡 (Killed)</strong>、<strong>受伤退伍转受抚养人口 (Wounded → Dependents)</strong> 与 <strong>经野战医院/救护队康复归队 (Recovered)</strong> 三路，并非固定死板的 66%/34% 二分（动员野战救护/急救显著提高康复归队率、减少永久阵亡与受抚养负担）。</li>
   <li><strong>特种兵超编与组织度</strong>：骑兵/炮兵占比超步兵允许上限时，组织度上限按 <code>-50 × 超编比例</code> 扣减；军火完全短缺的营组织度目标跌至 <code>25%</code>；流亡部队组织度归零。</li>
   <li><strong>指挥官战绩与人气</strong>：险胜 50% 概率 +10 人气，常规胜 10% 概率 +5 人气，以弱胜强史诗大捷 <strong>100% 概率 +20 人气</strong>（持续 30 个月衰减）。</li>
@@ -597,28 +585,28 @@ CHAPTERS_6_10 = [
             },
             {
                 "id": "naval-115",
-                "title": "9.2 1.15.3 全新海军：独立舰船参数、命中率、护航覆盖 vs 单舰增伤与炮击封锁",
-                "en": "1.15.3 Naval Overhaul: Ships, Hit Chance, Screening, Blockade & Bombardment",
+                "title": "9.2 独立舰船海军体系：命中率、护航覆盖与炮击封锁",
+                "en": "Individual Ship System: Hit Chance, Screening, Blockade & Bombardment",
                 "html": """
-<p><strong>版本重大甄别（1.15.3 Ivan-Chai）</strong>：旧版「风帆战列舰/铁甲舰商品」已被废弃（源码标记 <code># Deprecated</code>）！1.15.3 全面实装<strong>独立舰船建造、船槽改装与护航屏蔽体系</strong>（全部 22 种 1.15 舰型精确参数见 <a href="ledgers.html#military_units">陆军与 1.15 舰船全表</a>，以开局主力<strong>风帆战列舰 Ship of the Line</strong> 为例：<code>耐久 1,600 / 船员 800 / 装甲 12 / 航速 4.0 / 精度 5 / 易损度 48 / 护航 5</code>）：</p>
+<p>海军采用<strong>独立舰船建造、船槽改装与护航屏蔽体系</strong>（全部 22 种舰型参数见 <a href="ledgers.html#military_units">陆军与舰船全表</a>，以主力<strong>风帆战列舰</strong>为例：<code>耐久 1,600 / 船员 800 / 装甲 12 / 航速 4.0 / 精度 5 / 易损度 48 / 护航 5</code>）：</p>
 <ul>
-  <li><strong>船员与停泊维护</strong>：每级海军局提供 <code>1,000</code> 水手（每 <code>50</code> 水手提供 1 个指派槽）；舰船在港停泊时物资维护直降 <strong>-80%</strong>（<code>SHIP_UPKEEP_GOODS_DOCKED_MULT = -0.8</code>），但仍需周建造点维护——<strong>维护覆盖率低于 100% 即开始影响战备，跌至 50% 为满额掉血/惩罚红线</strong>（切勿误以为 51% 零惩罚！）。船员存活率跌破 <code>10%</code> 时舰船瘫痪。</li>
+  <li><strong>船员与停泊维护</strong>：每级海军局提供 <code>1,000</code> 水手（每 <code>50</code> 水手提供 1 个指派槽）；舰船在港停泊时物资维护降低 <strong>-80%</strong>，但仍需周建造点维护——<strong>维护覆盖率低于 100% 即开始影响战备，跌至 50% 为满额惩罚红线</strong>。船员存活率跌破 <code>10%</code> 时舰船瘫痪。</li>
   <li><strong>海战命中率公式</strong>：
     <div class="formula-box">
-      未命中率 = clamp( 0.5 + 0.03 × (目标有效航速 - 攻击方精度 × 5), 0.05, 0.90 )<br>
-      其中 目标有效航速 = 航速 - 目标可见度 / 15（命中率锁死在 10%–95%）
+      P<sub>miss</sub> = clamp( 0.5 + 0.03 × ( V<sub>eff</sub> - 5 × Acc ), 0.05, 0.90 )<br>
+      其中 V<sub>eff</sub> = 航速 - 目标可见度 / 15（实际命中率锁在 10%–95%）
     </div>
   </li>
-  <li><strong>护航覆盖率 (舰队级) vs 无护航额外增伤 (单舰级)</strong>：
+  <li><strong>护航覆盖率 (舰队级) 与无护航增伤 (单舰级)</strong>：
     <ul>
-      <li><strong>舰队护航覆盖率</strong> = <code>min(1, 舰队总护航值 Screening / 舰队总易损度 Fleet Vulnerability)</code>。满覆盖（100%）可将高达 <strong><code>90%</code></strong>（<code>TARGETING_SCREENING_MAX_EFFECT = 0.9</code>）的敌火从主力舰引开！</li>
-      <li><strong>单舰无护航额外增伤</strong> = <code>(被命中单舰自身易损度 / 100) × (1 - 舰队护航覆盖率)</code>（例如易损度 48 的风帆战列舰在 0% 护航下吃 <code>+48%</code> 额外伤害，护航 50% 时降为 <code>+24%</code>，满护航降为 <code>0%</code>）。暴击无视 50% 装甲。</li>
+      <li><strong>舰队护航覆盖率</strong>：<code>C<sub>scr</sub> = min(1, 舰队总护航值 / 舰队总易损度)</code>。满覆盖（100%）可将高达 <strong><code>90%</code></strong> 的敌火从主力舰引开。因此编队须保证总护航值不低于总易损度，避免缺乏驱逐/巡洋护航的主力舰被高速小船集火。</li>
+      <li><strong>单舰无护航额外增伤</strong>：<code>(被命中单舰易损度 / 100) × (1 - C<sub>scr</sub>)</code>（例如易损度 48 的风帆战列舰在 0% 护航下承受 <code>+48%</code> 额外伤害，护航 50% 时降至 <code>+24%</code>，满护航降为 <code>0%</code>）。暴击无视 50% 装甲。</li>
     </ul>
   </li>
   <li><strong>封锁与海岸炮击</strong>：
     <ul>
       <li><strong>封锁 (Blockade)</strong>：海域存在感 ≥50% 生效；满封锁削减对方 <strong>-75% 世界市场接入、-75% 航线效率、-75% 涉海建筑吞吐</strong>，100% 封锁会强行拦截出港敌舰。</li>
-      <li><strong>海岸炮击 (Port Bombardment)</strong>：存在感 ≥10% 生效，每日叠加最高 <code>0.20</code> 荒废度（上限 25），每日 <code>2%</code> 基础概率炸毁 1 级沿海建筑！</li>
+      <li><strong>海岸炮击 (Port Bombardment)</strong>：存在感 ≥10% 生效，每日叠加最高 <code>0.20</code> 荒废度（上限 25），每日 <code>2%</code> 基础概率炸毁 1 级沿海建筑。</li>
     </ul>
   </li>
 </ul>
@@ -626,38 +614,32 @@ CHAPTERS_6_10 = [
             },
             {
                 "id": "war-support-115",
-                "title": "9.3 1.15.3 四层战争支持度 (0–100) 与归零投降意愿机制",
-                "en": "1.15.3 4-Layer War Support (0–100) & Capitulation Desire",
+                "title": "9.3 四层战争支持度 (0–100) 与归零投降意愿机制",
+                "en": "4-Layer War Support (0–100) & Capitulation Desire",
                 "html": """
-<p><strong>版本重大甄别</strong>：1.15.3 彻底抛弃了旧版 <code>[-100, +100]</code> 战争支持度，重构为 <strong><code>[0, 100]</code> 四层正数区间</strong>：</p>
+<p>战争支持度采用 <strong><code>[0, 100]</code> 四层正数区间</strong>：</p>
 <table class="data-table">
-  <thead><tr><th>战争支持度层级</th><th>核心区间</th><th>1.15.3 实机效果</th></tr></thead>
+  <thead><tr><th>战争支持度层级</th><th>核心区间</th><th>实机效果</th></tr></thead>
   <tbody>
-    <tr><td><strong>① 信心区 (Confident)</strong></td><td><code>75 – 100</code></td><td>士气高昂，绝不因厌战主动求和（和平谈判主方开局下限即 75）</td></tr>
+    <tr><td><strong>① 信心区 (Confident)</strong></td><td><code>75 – 100</code></td><td>士气高昂，不因厌战主动求和（和平谈判主方开局下限即 75）</td></tr>
     <tr><td><strong>② 稳定区 (Steady)</strong></td><td><code>26 – 74</code></td><td>常规作战区间（开战非主方下限 50；无重大压迫时自然向 50 缓漂）</td></tr>
-    <tr><td><strong>③ 红区惩罚 (Low / Critical)</strong></td><td><code>1 – 25</code></td><td>按非线性曲线（线性度 0.58，越近 0 越陡峭）剧烈恶化：每月激进化最高 <code>2%</code> 人口（上限 25%）、压低部队战力、属国自由渴望每周最高 <code>+1</code></td></tr>
-    <tr><td><strong>④ 触底崩溃 (Zero → 投降意愿)</strong></td><td><code>= 0</code></td><td>战争支持度归 0 后，每周自动累加 <strong><code>+8</code> 投降意愿 (Capitulation Desire)</strong>（脱离 0 时每周 -8 衰减，上限 <strong><code>200</code></strong>），直至压垮全部抵抗分数强迫投降！</td></tr>
+    <tr><td><strong>③ 红区惩罚 (Low / Critical)</strong></td><td><code>1 – 25</code></td><td>按非线性曲线（线性度 0.58，越近 0 越陡峭）恶化：每月激进化最高 <code>2%</code> 人口（上限 25%）、压低部队战力、属国自由渴望每周最高 <code>+1</code></td></tr>
+    <tr><td><strong>④ 触底崩溃 (Zero → 投降意愿)</strong></td><td><code>= 0</code></td><td>战争支持度归 0 后，每周自动累加 <strong><code>+8</code> 投降意愿 (Capitulation Desire)</strong>（脱离 0 时每周 -8 衰减，上限 <strong><code>200</code></strong>），直至压垮全部抵抗分数迫使其投降</td></tr>
   </tbody>
 </table>
 """
             },
         ],
         "redlines": [
-            ("75% / -50%", "军官比例红线", "军官低于理想值 75% 即线性降攻防，缺光时全军攻防直接腰斩。"),
-            ("90% / -80%", "1.15 护航与停港省费", "满护航转移 90% 集火并免除单舰易损增伤；在港停泊物资立省 80%。"),
-            ("-75% 吞吐", "1.15 满封锁杀伤", "封锁 100% 砍掉敌方 75% 世界市场接入、航线与涉海建筑吞吐。"),
-            ("0–25–75–100", "1.15 四层战争支持度", "≤25 进红区非线性惩罚，归 0 每周 +8 投降意愿（上限 200）迫降。"),
+            ("75% / -50%", "军官比例红线", "军官低于理想值 75% 即线性降攻防，缺光时全军攻防腰斩。"),
+            ("90% / -80%", "护航遮蔽与停港省费", "满护航转移 90% 集火并免除单舰易损增伤；在港停泊物资立省 80%。"),
+            ("-75% 吞吐", "满封锁杀伤", "封锁 100% 削减敌方 75% 世界市场接入、航线与涉海建筑吞吐。"),
+            ("0–25–75–100", "四层战争支持度", "≤25 进红区非线性惩罚，归 0 每周 +8 投降意愿（上限 200）迫降。"),
         ],
-        "discussion": {
-            "title": "1.15.3 陆海军事配兵建议",
-            "html": """
-<ul>
-  <li><strong>Q：为什么我的战列舰队打不过 AI 的小船混编队？</strong><br>A：1.15.3 极度看重 <strong>护航覆盖率 (总护航/总易损)</strong> 与 <strong>命中率</strong>：缺乏驱逐/巡洋护航的主力舰不仅被集火，还会按自身易损度吃满无护航增伤；同时大炮打高速小船未命中率最高 90%。务必保证舰队总护航值 ≥ 总易损度！</li>
-</ul>
-"""
-        },
+        "discussion": None,
         "quick_links": [
-            ("41 陆军与 22 种 1.15 舰型全参数表", "ledgers.html#military_units"),
+            ("核心数值反查：陆海军攻防与恢复率", "metrics.html#military_combat"),
+            ("41 陆军与 22 种舰型全参数表", "ledgers.html#military_units"),
             ("海战命中率与护航屏蔽计算器", "lab.html#calc"),
             ("海军威胁条约模拟器", "treaty-calc.html"),
         ],
@@ -667,9 +649,9 @@ CHAPTERS_6_10 = [
         "num": "10",
         "slug": "ch10-culture-versions.html",
         "pillar": "culture",
-        "title": "文化接纳度、移民同化、民族觉醒与 1.15.3 版本甄别",
+        "title": "文化接纳度、移民同化、民族觉醒与版本甄别",
         "en": "Cultural Acceptance, Migration, Assimilation, Fervor & Version Audit",
-        "subtitle": "完整列出 1.8–1.15.3 官方中文五档文化接纳度(0–100)、新社区适应衰减、市场内移民 vs 大移民、同化与改信(0.002/未整合×0.1)、整合州耗时(2–25年)与民族觉醒，并集中甄别 8 大社区过时攻略误区！",
+        "subtitle": "完整列出官方五档文化接纳度(0–100)、新社区适应衰减、市场内移民与大移民门槛、同化与改信(0.2%/月，未整合×0.1)、整合州耗时(2–25年)与民族觉醒，并集中甄别 8 大社区过时攻略误区。",
         "engine": "公民权/宗教法 + 文化社区适应 → 五档接纳度(0–100) → 控制工资、晋升资格、移民门槛(≥30)、同化改信速率与文化狂热(≥25 爆发 120 月民族觉醒)。",
         "upstream": [
             ("公民权与宗教法律", "ch05-politics-laws.html", "决定不同文化血统/语言/传统的接纳度基础分"),
@@ -685,7 +667,7 @@ CHAPTERS_6_10 = [
                 "title": "10.1 官方五档文化接纳度 (0–100)、移民/同化/改信与整合州阶梯",
                 "en": "5-Tier Acceptance Status, Migration, Assimilation, Conversion & Incorporation",
                 "html": """
-<h4>1) 1.15.3 官方简中五档文化接纳度全表（直采本地化）</h4>
+<h4>1) 官方五档文化接纳度全表</h4>
 <table class="data-table">
   <thead><tr><th>接纳度区间</th><th>官方中文档位</th><th>核心实战限制与影响</th></tr></thead>
   <tbody>
@@ -701,9 +683,9 @@ CHAPTERS_6_10 = [
 <h4>2) 市场内移民 vs 大移民、同化 vs 改信、整合州耗时</h4>
 <ul>
   <li><strong>市场内移民 (Intra-Market Migration)</strong>：受目标州移民吸引力与原州求职者/低满意度驱动，主要受移民法（闭关锁国/移民控制/开放边境）约束。</li>
-  <li><strong>大移民 (Mass Migration)</strong>：独立于市场边界！爆发条件通常要求来源文化在本国动乱 <code>≥ 15%</code>、目标文化规模 <code>≥ 100,000</code> 人；且目标接收州必须同时满足：该文化在目标国接纳度 <strong><code>≥ 30</code></strong>、市场接入度 <strong><code>≥ 70%</code></strong>、以及至少 <strong><code>≥ 10</code> 块可用耕地 (Arable Land)</strong>！</li>
-  <li><strong>同化 (Assimilation) 与改信 (Conversion)</strong>：两者基础月速率均为 <strong><code>0.2% / 月</code></strong>（<code>0.002</code>），但规则截然不同——① 在<strong>未整合州</strong>速率直接 <strong><code>×0.1</code></strong>；② 处于自身<strong>文化本土 (Homeland)</strong> 的人群默认<strong>不发生文化同化</strong>（但仍可发生宗教改信！）；③ 文化狂热越高，同化速率被压得越死。</li>
-  <li><strong>整合州耗时阶梯（看「目标州本土文化 Homeland vs 本国主流文化」，而非看当地多数人口是谁！）</strong>：
+  <li><strong>大移民 (Mass Migration)</strong>：独立于市场边界。爆发条件通常要求来源文化在本国动乱 <code>≥ 15%</code>、目标文化规模 <code>≥ 100,000</code> 人；且目标接收州须同时满足：该文化在目标国接纳度 <strong><code>≥ 30</code></strong>、市场接入度 <strong><code>≥ 70%</code></strong>、以及至少 <strong><code>≥ 10</code> 块可用耕地 (Arable Land)</strong>。</li>
+  <li><strong>同化 (Assimilation) 与改信 (Conversion)</strong>：两者基础月速率均为 <strong><code>0.2% / 月</code></strong>（<code>0.002</code>），区别在于——① 在<strong>未整合州</strong>速率乘以 <strong><code>×0.1</code></strong>；② 处于自身<strong>文化本土 (Homeland)</strong> 的人群默认<strong>不发生文化同化</strong>（但仍可发生宗教改信）；③ 文化狂热越高，同化速率越低。</li>
+  <li><strong>整合州耗时阶梯（取决于目标州本土文化 Homeland 与本国主流文化的关系，而非当地多数人口）</strong>：
     <table class="data-table">
       <thead><tr><th>目标州本土文化 (Homeland) 与本国主流文化关系</th><th>基准整合耗时</th></tr></thead>
       <tbody>
@@ -714,54 +696,54 @@ CHAPTERS_6_10 = [
         <tr><td>完全无共同特征 (No Match)</td><td><strong>25 年</strong></td></tr>
       </tbody>
     </table>
-    <em>注：任何修正最多只能把整合耗时缩短到基准的 10%（<code>INCORPORATION_TIME_MIN_MULTIPLIER = 0.1</code>）。</em>
+    <em>注：任何加速修正最多只能将整合耗时缩短至基准的 <code>10%</code>。</em>
   </li>
-  <li><strong>文化狂热 (Cultural Fervor) 与民族觉醒</strong>：狂热上限 100，由识字率（+35）、战争伤亡（+30）、学者（+25）、民族主义/泛民族主义科技（各 +5）推高，接纳度每点降 -0.05。狂热 <strong><code>≥ 25</code></strong> 即可能爆发持续 <strong><code>120 个月（10 年）</code></strong> 的民族觉醒（狂热再 +20），强力抗同化并推高属国自由渴望！</li>
+  <li><strong>文化狂热 (Cultural Fervor) 与民族觉醒</strong>：狂热上限 100，由识字率（+35）、战争伤亡（+30）、学者（+25）、民族主义/泛民族主义科技（各 +5）推高，接纳度每点降 -0.05。狂热 <strong><code>≥ 25</code></strong> 即可爆发持续 <strong><code>120 个月（10 年）</code></strong> 的民族觉醒（狂热再 +20），强力抵抗同化并推高属国自由渴望。</li>
 </ul>
 """
             },
             {
                 "id": "version-audit",
-                "title": "10.2 必看！社区旧攻略 vs Vic3 1.15.3 (Ivan-Chai) 八大版本陷阱甄别表",
+                "title": "10.2 社区旧攻略 vs 现版机制（1.15.3）八大版本甄别表",
                 "en": "8 Outdated Community Guide Myths vs 1.15.3 Ground Truth",
                 "html": """
-<p>贴吧、B站、Reddit 与部分未更新的 Wiki 页面仍广泛流传着 1.0–1.9 时期的旧机制攻略，<strong>在 1.15.3 中已经完全失效甚至南辕北辙</strong>。请务必以以下 <strong>8 大版本甄别</strong> 为准：</p>
+<p>社区流传的部分早期（1.0–1.9）攻略与现版 1.15.3 (Ivan-Chai) 底层机制已发生重大变化，以下 8 项为最易踩坑的机制演进对照：</p>
 <table class="data-table">
   <thead>
-    <tr><th>过时旧认知（1.0–1.9 社区老攻略）</th><th>Vic3 1.15.3 (Ivan-Chai) 真实底层源码</th></tr>
+    <tr><th>过时旧认知（早期社区攻略）</th><th>现版（1.15.3）实际机制</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td>❌「① 二元歧视：文化要么接受要么被歧视」</td>
-      <td>✅ <strong>0–100 五档接纳度体系</strong>（暴力对抗/文化抹除/公开歧视/二等公民/完全接纳），细分为血统/语言/传统/宗教多维积分。</td>
+      <td>① 二元歧视：文化要么接受要么被歧视</td>
+      <td><strong>0–100 五档接纳度体系</strong>（暴力对抗/文化抹除/公开歧视/二等公民/完全接纳），细分为血统/语言/传统/宗教多维积分。</td>
     </tr>
     <tr>
-      <td>❌「② 手动建立一条条贸易路线倒卖、凑护航船」</td>
-      <td>✅ <strong>世界市场 + 贸易中心自动贸易体系</strong>（1.9+），靠贸易优势、法定上限比例关税与名贵商船（×1.25）博弈。</td>
+      <td>② 手动建立一条条贸易路线倒卖、凑护航船</td>
+      <td><strong>世界市场 + 贸易中心自动贸易体系</strong>，靠贸易优势、法定上限比例关税与名贵商船（×1.25）运作。</td>
     </tr>
     <tr>
-      <td>❌「③ 造船厂产风帆战列舰/铁甲舰商品供给海军基地」</td>
-      <td>✅ <strong>1.15 独立舰船系统</strong>！<code>manowars</code>/<code>ironclads</code> 已废弃，改由独立建造舰船、配护航/装甲改装槽与海军局水手槽，新增海峡税与海盗。</td>
+      <td>③ 造船厂产风帆战列舰/铁甲舰商品供给海军基地</td>
+      <td><strong>独立舰船系统</strong>：旧舰船商品已废弃，改由独立建造舰船、配护航/装甲改装槽与海军局水手槽，并新增海峡税与海盗。</td>
     </tr>
     <tr>
-      <td>❌「④ 战争支持度从 +100 掉到 -100 自动投降」</td>
-      <td>✅ <strong>1.15 四层 [0, 100] 正数区间</strong>！≤25 进入红区非线性惩罚，归 0 后每周累加 +8 投降意愿（上限 200）迫降。</td>
+      <td>④ 战争支持度从 +100 掉到 -100 自动投降</td>
+      <td><strong>四层 [0, 100] 正数区间</strong>：≤25 进入红区非线性惩罚，归 0 后每周累加 +8 投降意愿（上限 200）迫降。</td>
     </tr>
     <tr>
-      <td>❌「⑤ 外交靠单点行动签，不存在综合条约与续签」</td>
-      <td>✅ <strong>36 条款双边综合条约系统</strong>（1.9–1.15），含 1/10/30 接受曲线、新签公平度、同类双向上限、续签 <code>bad_faith_factor</code>、10 条锁死条款与 1.15 海军威胁。</td>
+      <td>⑤ 外交靠单点行动签，不存在综合条约与续签</td>
+      <td><strong>36 条款双边综合条约系统</strong>，含 1/10/30 接受曲线、新签公平度、同类双向上限、续签恶意改约惩罚、10 条锁死条款与海军威胁。</td>
     </tr>
     <tr>
-      <td>❌「⑥ 刷 IG 领袖意识形态全看几十点基础权重纯碰运气」</td>
-      <td>✅ <strong>政治运动压力 ×1,000 加权 + 服役满 5 年将领/高管声望继承</strong>（1.8–1.15），扶持对应运动直接灌入千位数权重！</td>
+      <td>⑥ 刷 IG 领袖意识形态全看几十点基础权重碰运气</td>
+      <td><strong>政治运动压力 ×1,000 加权 + 服役满 5 年将领/高管声望继承</strong>，扶持对应运动可直接灌入千位数权重。</td>
     </tr>
     <tr>
-      <td>❌「⑦ 法律请愿运动是临时生成的，改法完就消失」</td>
-      <td>✅ <strong>41 种常驻政治运动</strong>，按 34%人口+33%军事+33%财富算支持度，持续向 IG 施压并驱动立法与内战。</td>
+      <td>⑦ 法律请愿运动是临时生成的，改法完就消失</td>
+      <td><strong>41 种常驻政治运动</strong>，按 34%人口+33%军事+33%财富算支持度，持续向 IG 施压并驱动立法与内战。</td>
     </tr>
     <tr>
-      <td>❌「⑧ 受抚养人口收入是按工人周薪百分比算的，强制教育扣 -30%」</td>
-      <td>✅ <strong>按固定年薪 <code>dependent_wage</code> 除以 52 周且免所得税</strong>（劳工 £0.5、自耕农 £0.25、贵族/资本家 £0）；童工法三档是 <code>+30% / +15% / 0%</code>！</td>
+      <td>⑧ 受抚养人口收入按工人周薪百分比算，强制教育扣 -30%</td>
+      <td><strong>按固定年薪除以 52 周且免所得税</strong>（劳工 £0.5、自耕农 £0.25、贵族/资本家 £0）；童工法三档为 <code>+30% / +15% / 0%</code>。</td>
     </tr>
   </tbody>
 </table>
@@ -770,18 +752,13 @@ CHAPTERS_6_10 = [
         ],
         "redlines": [
             ("0/20/40/60/80", "官方五档接纳度", "暴力对抗 / 文化抹除 / 公开歧视 / 二等公民 / 完全接纳；<30 禁大移民，<60 可殖民奴役。"),
-            ("2/5/10/15/25年", "五档整合州耗时", "判定看该州 Homeland 与本国主流文化关系，而非当地多数人口是谁！"),
+            ("2/5/10/15/25年", "五档整合州耗时", "判定看该州 Homeland 与本国主流文化关系，而非当地多数人口。"),
             ("0.2%/月 · ×0.1", "同化与改信速率", "基础月速率 0.2%，未整合州 ×0.1；本土文化不同化但可宗教改信。"),
             ("25 狂热 / 120 月", "民族觉醒红线", "文化狂热 ≥25 即可爆发持续 10 年的民族觉醒，抵抗同化并抬高属国自由渴望。"),
         ],
-        "discussion": {
-            "title": "使用事件/日志查看器追踪国家专属路线",
-            "html": """
-<p>Vic3 1.15.3 拥有高达 <strong>449 条日志条目、2,407 个事件与 62 项决议</strong>（覆盖 193 个国家标签，包含西班牙/古巴/俄国/日本/奥斯曼/大清/印度/巴西/法国/美国全套路线）。请直接打开 <a href="events.html"><strong>国家事件与日志关联查看器</strong></a>，支持全文检索、分页浏览与一键追踪上下游因果链！</p>
-"""
-        },
+        "discussion": None,
         "quick_links": [
-            ("★ 国家事件与日志关联查看器 (2,918条)", "events.html"),
+            ("国家事件与日志关联查看器 (2,918条)", "events.html"),
             ("621 词条双语百科词典", "glossary.html"),
             ("全局概念因果星图", "map.html"),
         ],
@@ -921,7 +898,7 @@ CHAPTERS_6_10 = [
                 "title": "11.5 名贵商品的四大全局效应",
                 "en": "Four Global Effects of Prestige Goods",
                 "html": """
-<p>当公司繁荣度达到 <code>100</code>（且维持在 <code>≥ 75</code>）时，该公司持有的目标建筑产出的商品转化为对应的<strong>名贵商品 (Prestige Goods)</strong>（全 76 种列表与闭环强弱排名见 <a href="econ-model.html#prestige">1.15.3 名贵商品评级台</a> 与 <a href="ledgers.html#prestige_goods">76 名贵商品全表</a>）。名贵商品同时在四个维度产生实质增益：</p>
+<p>当公司繁荣度达到 <code>100</code>（且维持在 <code>≥ 75</code>）时，该公司持有的目标建筑产出的商品转化为对应的<strong>名贵商品 (Prestige Goods)</strong>（全 76 种列表与闭环强弱排名见 <a href="econ-model.html#prestige">名贵商品评级台</a> 与 <a href="ledgers.html#prestige_goods">76 名贵商品全表</a>）。名贵商品同时在四个维度产生实质增益：</p>
 <ol>
   <li><strong>工业投入端（最高 <code>+20%</code> 建筑吞吐）</strong>：下游建筑消耗名贵商品作为原料时，按名贵原料占总投入基准价的比例 <code>f<sub>prestige</sub></code> 获得最高 <code>+20%</code> 吞吐加成（详见 <a href="ch04-buildings-finance.html#building-throughput">第四章 4.3</a>）。这是工业类名贵商品（钢、工具、发动机、玻璃、炸药）统治中后期经济的核心原因。</li>
   <li><strong>世界贸易端（<code>+100</code> 出口优势 / 商船 <code>×1.25</code>）</strong>：本国市场某商品的名贵供给占比越高，出口该商品时获得最高 <code>+100</code> 贸易优势；若贸易中心投入 100% <strong>名贵商船</strong>，则直接使该国全部进出口贸易优势整体乘以 <strong><code>×1.25</code></strong>（详见 <a href="ch03-market-trade.html#world-market-trade">第三章 3.2</a>）。</li>
@@ -939,7 +916,7 @@ CHAPTERS_6_10 = [
         ],
         "discussion": None,
         "quick_links": [
-            ("★ 1.15.3 61 建筑闭环与 41 类名贵商品评级", "econ-model.html"),
+            ("61 建筑闭环与 41 类名贵商品评级", "econ-model.html"),
             ("核心数值反查：公司槽位与建筑吞吐量", "metrics.html#company_slots"),
             ("231 家公司与繁荣奖励全表", "ledgers.html#company_types"),
             ("76 种名贵商品速查全表", "ledgers.html#prestige_goods"),

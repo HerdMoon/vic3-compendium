@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>人物系统与意识形态几率机制全解 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
-  <meta name="description" content="彻底拆解 Vic3 1.15.3 人物意识形态抽取公式：合法候选池 → 不同意识形态差异化顺逆法律步长(±17/±25/±9/±7) → 政治运动压力核爆级加权(+1000) → 潜在继任者逐人声望×职位(历史人物单人 ×2.0) → 附「手把手刷出市场自由地主」5 步实操。">
-  <link rel="stylesheet" href="assets/styles.css?v=20261226b">
-  <script defer src="assets/search-index.js?v=20261226b"></script>
+  <meta name="description" content="拆解人物意识形态抽取公式：合法候选池、各意识形态差异化顺逆法律步长(±17/±25/±9/±7)、政治运动压力加权(+1,000)、潜在继任者逐人声望×职位(历史人物单人 ×2.0)，并附「稳定刷出市场自由地主」5 步实操。">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226c">
+  <script defer src="assets/search-index.js?v=20261226c"></script>
   
-  <script defer src="assets/app.js?v=20261226b"></script>
-  <script defer src="assets/interactive.js?v=20261226b"></script>
+  <script defer src="assets/app.js?v=20261226c"></script>
+  <script defer src="assets/interactive.js?v=20261226c"></script>
 </head>
 <body data-page="chapter">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -39,7 +39,7 @@
   </div>
   <div class="nav-group">
     <div class="nav-caption">枢纽与交互工具</div>
-    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="metrics.html" class="nav-link"><span class="nav-dot" style="background:#b52b3b"></span><span>★ 核心数值与修正来源反查</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="metrics.html" class="nav-link"><span class="nav-dot" style="background:#b52b3b"></span><span>★ 核心数值与修正来源反查</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="achievements.html" class="nav-link"><span class="nav-dot" style="background:#1d6b6e"></span><span>★ 全成就通关路线图 (47档/88项)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
   </div>
   <div class="nav-group">
     <div class="nav-caption">六大支柱 · 十一章深度精讲</div>
@@ -56,7 +56,7 @@
 <section class="hero-banner">
   <div class="eyebrow"><span class="pillar-badge" style="background:var(--p-politics)">政治、运动与人物</span> <span>CHAPTER 06</span></div>
   <h1>人物系统与意识形态几率机制全解</h1>
-  <p class="subtitle">彻底拆解 Vic3 1.15.3 人物意识形态抽取公式：合法候选池 → 不同意识形态差异化顺逆法律步长(±17/±25/±9/±7) → 政治运动压力核爆级加权(+1000) → 潜在继任者逐人声望×职位(历史人物单人 ×2.0) → 附「手把手刷出市场自由地主」5 步实操。</p>
+  <p class="subtitle">拆解人物意识形态抽取公式：合法候选池、各意识形态差异化顺逆法律步长(±17/±25/±9/±7)、政治运动压力加权(+1,000)、潜在继任者逐人声望×职位(历史人物单人 ×2.0)，并附「稳定刷出市场自由地主」5 步实操。</p>
   <div class="hero-meta-row">
     <span class="meta-chip">Characters, Prominence &amp; Ideology Generation Probability Engine</span>
     <span class="meta-chip">基准：Victoria 3 1.15.3 (Ivan-Chai)</span>
@@ -64,108 +64,105 @@
 </section>
 <div class="context-grid">
   <div class="context-box"><h4>↑ 上游输入</h4><ul><li><a href="ch05-politics-laws.html">利益集团与政治运动</a>：IG 满意度、施压运动支持度直接主导 +1000 运动压力项</li><li><a href="ch05-politics-laws.html">现行法律与科技</a>：决定解锁哪些意识形态（如证券交易所解锁市场自由），以及顺逆法律调权</li></ul></div>
-  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">合法候选池(IG池 + 施压运动扩展) → 逐项计算有效权重 = 基础脚本权重(差异化顺逆法律/事件变量/满意度) + 1000×运动压力 + [仅限下任IG领袖] Σ(单人声望 × 职位权重 × 单人历史倍率) → 归一化概率 P(i) = W(i) / ΣW。</p></div>
+  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">合法候选池(IG池 + 施压运动扩展) → 逐项计算有效权重 = 基础脚本权重(差异化顺逆法律/事件路线/满意度) + 1,000×运动压力 + [仅下任IG领袖] Σ(单人声望 × 职位权重 × 单人历史倍率) → 归一化概率 P(i) = W(i) / ΣW。</p></div>
   <div class="context-box"><h4>↓ 下游驱动</h4><ul><li><a href="ch05-politics-laws.html">立法通过率与改革路线</a>：IG 领袖个人意识形态可逆转整个集团立场（如地主出市场自由）</li><li><a href="ch05-politics-laws.html">统治者权威与选举势头</a>：统治者人气转权威力，党魁人气转选举势头</li></ul></div>
 </div>
 <figure class="diagram-card">
   <figcaption class="diagram-head">
     <span>机制流转图 · 点击节点跳转对应小节</span>
-    <strong>人物意识形态三轨权重合成流程 (1.15.3)</strong>
+    <strong>人物意识形态三轨权重合成流程</strong>
   </figcaption>
   <div class="diagram-scroll">
-    <svg viewBox="0 0 860 190" width="100%" style="max-width:860px;height:auto;display:block;margin:0 auto" role="img" aria-label="人物意识形态三轨权重合成流程 (1.15.3)">
+    <svg viewBox="0 0 860 190" width="100%" style="max-width:860px;height:auto;display:block;margin:0 auto" role="img" aria-label="人物意识形态三轨权重合成流程">
       <defs>
         <marker id="vic-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
           <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8c6d46"/>
         </marker>
       </defs>
-      <g class="svg-jump" data-jump="#script-weight-breakdown" style="cursor:pointer"><rect x="16" y="20" width="215" height="58" rx="9" fill="#fdf0dc" stroke="#b06c1d" stroke-width="1.5"/><text x="123.5" y="44.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">① 基础脚本权重</text><text x="123.5" y="62.0" text-anchor="middle" font-size="11" fill="#465569">Base(50-300) ± 顺逆法律 ± 满意度</text></g><g class="svg-jump" data-jump="#movement-pressure" style="cursor:pointer"><rect x="16" y="98" width="215" height="58" rx="9" fill="#fae8eb" stroke="#9b2c3d" stroke-width="1.5"/><text x="123.5" y="122.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">② 政治运动压力 (核爆)</text><text x="123.5" y="140.0" text-anchor="middle" font-size="11" fill="#465569">+1,000 × 施压运动压力占比</text></g><g class="svg-jump" data-jump="#movement-pressure" style="cursor:pointer"><rect x="276" y="18" width="225" height="62" rx="9" fill="#e6eef8" stroke="#1f4e8c" stroke-width="1.5"/><text x="388.5" y="44.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">③ 潜在继任者声望 (仅IG领袖)</text><text x="388.5" y="62.0" text-anchor="middle" font-size="11" fill="#465569">+1.0 × 声望 × 职位权 × 历史2.0</text></g><g class="svg-jump" data-jump="#ideology-formula" style="cursor:pointer"><rect x="276" y="100" width="225" height="62" rx="9" fill="#e6f2f0" stroke="#1d6b6e" stroke-width="1.5"/><text x="388.5" y="126.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">路径锁定与修正乘数</text><text x="388.5" y="144.0" text-anchor="middle" font-size="11" fill="#465569">已选路线×0.1 / 煽动者禁温和</text></g><g class="svg-jump" data-jump="#ideology-formula" style="cursor:pointer"><rect x="556" y="56" width="286" height="68" rx="9" fill="#f7ece0" stroke="#8c5a2b" stroke-width="1.5"/><text x="699.0" y="85.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">最终概率 P(i) = W(i) / ΣW</text><text x="699.0" y="103.0" text-anchor="middle" font-size="11" fill="#465569">加总三轨权重归一化抽取（空池回退温和）</text></g><line x1="231" y1="49" x2="274" y2="120" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="231" y1="127" x2="554" y2="96" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="392.5" y="106.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">直接加权</text><line x1="501" y1="49" x2="554" y2="82" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="527.5" y="60.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">领袖换届</text><line x1="501" y1="131" x2="554" y2="102" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/>
+      <g class="svg-jump" data-jump="#script-weight-breakdown" style="cursor:pointer"><rect x="16" y="20" width="215" height="58" rx="9" fill="#fdf0dc" stroke="#b06c1d" stroke-width="1.5"/><text x="123.5" y="44.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">① 基础脚本权重</text><text x="123.5" y="62.0" text-anchor="middle" font-size="11" fill="#465569">Base(50-300) ± 顺逆法律 ± 满意度</text></g><g class="svg-jump" data-jump="#movement-pressure" style="cursor:pointer"><rect x="16" y="98" width="215" height="58" rx="9" fill="#fae8eb" stroke="#9b2c3d" stroke-width="1.5"/><text x="123.5" y="122.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">② 政治运动压力</text><text x="123.5" y="140.0" text-anchor="middle" font-size="11" fill="#465569">+1,000 × 施压运动压力占比</text></g><g class="svg-jump" data-jump="#movement-pressure" style="cursor:pointer"><rect x="276" y="18" width="225" height="62" rx="9" fill="#e6eef8" stroke="#1f4e8c" stroke-width="1.5"/><text x="388.5" y="44.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">③ 潜在继任者声望 (仅IG领袖)</text><text x="388.5" y="62.0" text-anchor="middle" font-size="11" fill="#465569">+1.0 × 声望 × 职位权 × 历史2.0</text></g><g class="svg-jump" data-jump="#ideology-formula" style="cursor:pointer"><rect x="276" y="100" width="225" height="62" rx="9" fill="#e6f2f0" stroke="#1d6b6e" stroke-width="1.5"/><text x="388.5" y="126.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">路径锁定与修正乘数</text><text x="388.5" y="144.0" text-anchor="middle" font-size="11" fill="#465569">已选路线×0.1 / 煽动者禁温和</text></g><g class="svg-jump" data-jump="#ideology-formula" style="cursor:pointer"><rect x="556" y="56" width="286" height="68" rx="9" fill="#f7ece0" stroke="#8c5a2b" stroke-width="1.5"/><text x="699.0" y="85.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2432">最终概率 P(i) = W(i) / ΣW</text><text x="699.0" y="103.0" text-anchor="middle" font-size="11" fill="#465569">加总三轨权重归一化抽取（空池回退温和）</text></g><line x1="231" y1="49" x2="274" y2="120" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><line x1="231" y1="127" x2="554" y2="96" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="392.5" y="106.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">直接加权</text><line x1="501" y1="49" x2="554" y2="82" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/><text x="527.5" y="60.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b563c">领袖换届</text><line x1="501" y1="131" x2="554" y2="102" stroke="#8c6d46" stroke-width="1.8" marker-end="url(#vic-arr)"/>
     </svg>
   </div>
 </figure>
-<section id="ideology-formula" class="mech-section"><h2>6.1 人物意识形态生成的完整概率公式（1.15.3 源码实锤）</h2><span class="sec-en">Complete Character Ideology Probability Formula (1.15.3)</span>
-<p>当游戏动态生成新人物（包括 <strong>IG 领袖、将领、海军上将、煽动者、高管、非预设继承人</strong>）且未在历史模板中硬编码 <code>ideology = ...</code> 时，引擎按三步确定其个人意识形态：</p>
+<section id="ideology-formula" class="mech-section"><h2>6.1 人物意识形态生成的完整概率公式</h2><span class="sec-en">Complete Character Ideology Probability Formula</span>
+<p>当游戏动态生成新人物（包括 <strong>IG 领袖、将领、海军上将、煽动者、高管、非预设继承人</strong>）且未在历史模板中指定固定意识形态时，引擎按三步确定其个人意识形态：</p>
 
-<h4>第一步：筛选合法候选池（Valid Pool）</h4>
+<h4>第一步：筛选合法候选池</h4>
 <ol>
-  <li><strong>IG 固有池</strong>：取自 <code>common/interest_groups/*.txt</code> 的 <code>character_ideologies</code> 列表（例如实业家默认仅有温和、市场自由、贸易保护；知识分子有温和、共和、激进、改良、主权、专制乌托邦、人道、乌托邦）。</li>
-  <li><strong>政治运动与通用池扩展</strong>：所有满足 <code>country_trigger</code> 与 <code>interest_group_leader_trigger</code>（非 IG 领袖检查 <code>non_interest_group_leader_trigger</code>）的 48 种人物意识形态进入判定；若某政治运动正在对该 IG 施压，其对应意识形态会被强制拉入高权重池。</li>
-  <li><strong>煽动者特例（Agitator Rule）</strong>：煽动者永不能抽中 <code>ideology_moderate</code>（温和主义者），且其主张必须与本国现行法律存在冲突。</li>
+  <li><strong>利益集团固有池</strong>：每个利益集团预设默认人物意识形态列表（例如实业家默认含温和、市场自由、贸易保护；知识分子含温和、共和、激进、改良、主权、人道、乌托邦等）。</li>
+  <li><strong>政治运动与通用池扩展</strong>：48 种人物意识形态中凡满足国家条件与对应角色条件的均进入候选池；若某政治运动正在对该 IG 施压，其对应意识形态会被同步纳入高权重池。</li>
+  <li><strong>煽动者特例</strong>：煽动者永不抽中温和主义者，且其主张必须与本国现行法律存在冲突。</li>
 </ol>
 
 <h4>第二步：计算每项意识形态的总权重 <code>W(i)</code></h4>
 <div class="formula-box">
-  W(i) = ScriptWeight(i) + 1000 × MovementPressure(i, IG) + [仅抽取下任 IG 领袖时] 1.0 × Σ<sub>候选人 k ∈ 意识形态 i</sub> (声望<sub>k</sub> × 职位权重<sub>k</sub> × [若 k 为历史人物则 ×2.0])
+  W(i) = W<sub>script</sub>(i) + 1,000 × P<sub>mov</sub>(i, IG) + W<sub>succ</sub>(i)<br>
+  W<sub>succ</sub>(i) = Σ<sub>k ∈ i</sub> ( Prom<sub>k</sub> × r<sub>role,k</sub> × m<sub>hist,k</sub> ) &nbsp;&nbsp;[仅在抽取下任 IG 领袖时计入]
 </div>
-<p>最终抽中概率为经典归一化权重比：<code>P(i) = W(i) / Σ W(j)</code>（若所有候选权重均为 0，回退至 <code>ideology_moderate</code>；未满 16 岁儿童固定为 <code>ideology_child</code>，满 16 岁重抽）。<strong>注意：历史人物 <code>×2.0</code> 是逐人乘在对应历史候选人自己头上，而非把整个意识形态所有普通候选人一起翻倍！</strong></p>
-</section><section id="script-weight-breakdown" class="mech-section"><h2>6.2 第一项：脚本基础权重 (ScriptWeight) 与各意识形态差异化法律步长</h2><span class="sec-en">Script Weight Breakdown &amp; Per-Ideology Law Coefficients</span>
-<p>在 <code>common/ideologies/01_character_ideologies.txt</code> 与 <code>common/script_values/ideology_values.txt</code> 中，<strong>不同意识形态的法律顺逆加减步长各不相同，切勿全部套用 ±17！</strong></p>
+<ul>
+  <li><code>W<sub>script</sub>(i)</code>：基础脚本权重（基础分 + 顺逆法律加减 + 集团满意度与路线修正，见 6.2）。</li>
+  <li><code>P<sub>mov</sub>(i, IG)</code>：支持意识形态 <code>i</code> 的政治运动对该 IG 的施压占比（满 100% 压力加 <code>+1,000</code> 权重）。</li>
+  <li><code>Prom<sub>k</sub></code>、<code>r<sub>role,k</sub></code>、<code>m<sub>hist,k</sub></code>：潜在继任者 <code>k</code> 的个人声望、职位权重及历史人物倍率（历史人物 <code>2.0</code> 仅乘在对应人物自身声望上，普通候选人为 <code>1.0</code>）。</li>
+  <li>最终抽中概率为归一化权重比 <code>P(i) = W(i) / Σ W(j)</code>；若所有候选权重均为 0，回退至温和主义者；未满 16 岁儿童固定为儿童意识形态，满 16 岁重抽。</li>
+</ul>
+</section><section id="script-weight-breakdown" class="mech-section"><h2>6.2 第一项：脚本基础权重与各意识形态差异化法律步长</h2><span class="sec-en">Script Weight Breakdown &amp; Per-Ideology Law Coefficients</span>
+<p>不同意识形态的法律顺逆加减步长彼此独立，不能一概按固定值估算：</p>
 <div class="table-wrap"><table class="data-table">
   <thead>
-    <tr><th>权重构成</th><th>1.15.3 精确数值规则</th><th>典型意识形态实测对照</th></tr>
+    <tr><th>权重构成</th><th>精确数值规则</th><th>典型意识形态实测对照</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>① 基础分 (Base)</strong></td>
+      <td><strong>① 基础分</strong></td>
       <td>温和 <code>50</code>；主流意识形态 <code>100</code>；共产/先锋/无政/法西斯/实证/和平/沙文 <code>50</code>；乌托邦/小攘夷 <code>25</code>；技术反动 <code>10</code>；特定历史派系 <code>200</code>；杰克逊民主党 <code>300</code>。</td>
-      <td>温和派基础分 <code>50</code> + <code>100 × 全国效忠率</code>；将领/上将抽非 IG 领袖时温和额外 <code>+50</code>。</td>
+      <td>温和派基础分 <code>50 + 100 × 全国效忠率</code>；将领/上将抽非 IG 领袖时温和额外 <code>+50</code>。</td>
     </tr>
     <tr>
       <td><strong>② 差异化法律顺逆加减权</strong></td>
-      <td>国家每实行 1 条该意识形态<strong>最反对的法律 (disfavoured)</strong> → <strong>加权</strong>；每实行 1 条<strong>最赞成的法律 (favoured)</strong> → <strong>减权</strong>。</td>
-      <td>• <strong>传统主义者</strong>：每条 <strong><code>±17</code></strong><br>• <strong>共和主义者</strong>：每条 <strong><code>±25</code></strong><br>• <strong>激进主义者</strong>：每组 OR 条件 <strong><code>±9</code></strong>（上限 6 组）<br>• <strong>市场自由派</strong>：每条 <strong><code>±7</code></strong>，且硬性要求已研究<strong>证券交易所</strong>、1836 年后实业家不得边缘化（地主/小资/实业家可出）！</td>
+      <td>国家每实行 1 条该意识形态<strong>最反对的法律</strong>则加权；每实行 1 条<strong>最赞成的法律</strong>则减权。</td>
+      <td>• <strong>传统主义者</strong>：每条 <code>±17</code><br>• <strong>共和主义者</strong>：每条 <code>±25</code><br>• <strong>激进主义者</strong>：每组条件 <code>±9</code>（上限 6 组）<br>• <strong>市场自由派</strong>：每条 <code>±7</code>，且硬性要求已研究<strong>证券交易所</strong>、1836 年后实业家不得边缘化（地主/小资/实业家可出）。</td>
     </tr>
     <tr>
       <td><strong>③ 集团满意度调权</strong></td>
-      <td>温和主义者在 IG 不满（<code>≤ -5</code>）时 <strong>-25</strong>，开心（<code>≥ +5</code>）时 <strong>+25</strong>。</td>
-      <td>想压制极端领袖，先把 IG 哄开心；想刷激进领袖，反而可让其保持不满。</td>
+      <td>温和主义者在 IG 不满（<code>≤ -5</code>）时 <code>-25</code>，开心（<code>≥ +5</code>）时 <code>+25</code>。</td>
+      <td>安抚 IG 可提高温和派权重；压低满意度有助于刷出改革或激进派领袖。</td>
     </tr>
     <tr>
       <td><strong>④ 历史事件与路径锁定 (×0.1)</strong></td>
-      <td>若该 IG 通过事件/日志树立路线变量（如 <code>communist_ig_var</code>、<code>chose_fascism</code> 等），对立意识形态权重 <strong>×0.1</strong>！</td>
-      <td>具体 48 种意识形态全部触发条件与脚本见 <a href="ledgers.html#character_ideologies">48 人物意识形态全表</a>。</td>
+      <td>若该 IG 经由事件或日志确立意识形态路线（如选择共产或法西斯路线），对立意识形态权重乘以 <code>×0.1</code>。</td>
+      <td>全部 48 种意识形态触发条件与脚本见 <a href="ledgers.html#character_ideologies">48 人物意识形态全表</a>。</td>
     </tr>
   </tbody>
 </table></div>
-</section><section id="movement-pressure" class="mech-section"><h2>6.3 第二项与第三项：政治运动压力 (+1000)、声望继承与「市场自由地主」5 步实操</h2><span class="sec-en">Movement Pressure (+1000), Prominence Succession &amp; Market Liberal Walkthrough</span>
-<div class="callout warn">
-  <strong>核爆常数 ①：<code>MOVEMENT_PRESSURE_IDEOLOGY_FACTOR = 1000</code></strong><br>
-  某政治运动对该 IG 施加的压力（Pressure）每达到 100%，给该运动对应的意识形态直接加 <strong>+1,000 权重</strong>（哪怕 25% 压力也有 +250，轻松碾压基础分 50–100 的传统/温和派）！运动只需获得该 IG 内部 <code>≥ 10%</code> 影响力支持即成为施压运动（每 IG 最多 3 席）。
-</div>
+</section><section id="movement-pressure" class="mech-section"><h2>6.3 政治运动压力 (+1,000)、声望继承与「市场自由地主」5 步实操</h2><span class="sec-en">Movement Pressure (+1000), Prominence Succession &amp; Market Liberal Walkthrough</span>
+<ul>
+  <li><strong>政治运动压力项（满额 <code>+1,000</code>）</strong>：某政治运动对该 IG 的压力每达 100%，给对应意识形态直接加 <code>+1,000</code> 权重（25% 压力即有 +250，远超常规基础分）。运动在某 IG 内获得 <code>≥ 10%</code> 影响力支持即成为施压运动，每 IG 最多同时受 <strong><code>3</code> 个</strong>运动施压（若 3 个席位已被保皇/宗教等旧运动占满，须先镇压冗余运动腾出席位）。</li>
+  <li><strong>潜在继任者声望继承（仅限 IG 领袖换届）</strong>：IG 领袖死亡、退位或被流放时，属于该 IG 的<strong>已服役满 5 年的将领/上将</strong>、公司高管、政治人物与煽动者，会将其 <code>声望 × 职位权重 × [历史人物 ×2.0]</code> 累加到自身所持意识形态权重上。</li>
+</ul>
 
-<div class="callout tip">
-  <strong>核心常数 ②：<code>CHARACTER_PROMINENCE_AND_ROLE_LEADER_IDEOLOGY_FACTOR = 1.0</code>（仅限 IG 领袖换届！）</strong><br>
-  当某 IG 领袖死亡/退位/被流放，系统抽取下一任领袖时，属于该 IG 的<strong>已服役满 5 年的将领/上将</strong>、公司高管、政治人物与煽动者会将其 <code>声望 × 职位权重 × [历史人物 ×2.0]</code> 累加到自己所持意识形态的权重上！
-</div>
-
-<h4>实战手把手：如何在 1.15.3 稳定刷出「市场自由派地主」打破传统主义+农奴制？</h4>
+<h4>实操流程：稳定刷出「市场自由派地主」</h4>
 <ol>
-  <li><strong>① 满足硬门槛</strong>：优先研发<strong>证券交易所 (Stock Exchange)</strong>，并确保<strong>实业家未陷入边缘化（Clout ≥ 5%）</strong>——缺一则市场自由派压根进不了地主的合法候选池！</li>
-  <li><strong>② 吃满反对法律加权</strong>：此时你身上大概率还挂着传统主义、农奴制、重商主义、消费税制等市场自由派最反对的法律（每条 <code>+7</code>），千万别急着先改掉无伤大雅的小法。</li>
-  <li><strong>③ 引爆市场自由运动施压（+1,000 引擎）</strong>：扶持或保留<strong>自由主义/市场自由运动</strong>，一旦它渗入地主内部拿到 ≥10% 施压，立刻给市场自由派灌入上百至数百点权重。</li>
-  <li><strong>④ 招募满阶市场自由派将领 / 建公司出高管</strong>：在招募池挑一名带「市场自由」的地主将领一路晋升到满阶并服役满 <strong>5 年</strong>（或成立地主系农业/矿业公司刷出市场自由高管），再垫高几十到上百点声望权重。</li>
-  <li><strong>⑤ 压低地主满意度后流放旧领袖</strong>：先让地主处于不满（<code>≤ -5</code>）砍掉温和派 -25 分，再流放传统派旧领袖，新任地主领袖抽中市场自由派的概率通常可达 <strong>60%–85%+</strong>！</li>
+  <li><strong>① 满足双硬门槛</strong>：优先研发<strong>证券交易所</strong>，并确保<strong>实业家未陷入边缘化（Clout ≥ 5%）</strong>——1836 年后实业家边缘化会直接锁死市场自由派资格。</li>
+  <li><strong>② 保留反对法律加权</strong>：传统主义、农奴制、重商主义、消费税制等均为市场自由派最反对法律（每条 <code>+7</code>），刷出前不必过早逐条改掉。</li>
+  <li><strong>③ 引入自由派运动施压</strong>：扶持市场自由/自由主义运动，并清理占满地主 3 个施压席位的保守旧运动，一旦进入施压即可注入数百点权重。</li>
+  <li><strong>④ 培养满阶将领或公司高管</strong>：招募带「市场自由」的地主将领升至满阶并服役满 <strong>5 年</strong>（或通过地主系公司产生市场自由高管）垫高声望项。</li>
+  <li><strong>⑤ 压低地主满意度后流放旧领袖</strong>：先令地主处于不满（<code>≤ -5</code>）砍掉温和派 <code>-25</code>，再流放旧领袖，抽中市场自由派的概率通常可达 <strong>60%–85%</strong>。</li>
 </ol>
 </section><section id="character-lifecycle" class="mech-section"><h2>6.4 人物寿命正态分布、特质生成与煽动者刷新周期</h2><span class="sec-en">Life Expectancy, Trait Gain &amp; Agitator Spawn Intervals</span>
 <ul>
-  <li><strong>寿命正态分布（1.15.3 精确模型）</strong>：基准健康（1.0）下，人物寿命服从正态分布 <code>μ = 75 岁, σ = 5 岁</code>（截断于 ±3σ 即 60–90 岁）。健康低于 1.0 时每少 1.0 扣减 <code>30 × [0.5–1.5]</code> 年；高于 1.0 时每多 1.0 增加 <code>15 × [0.5–1.5]</code> 年。</li>
+  <li><strong>寿命正态分布</strong>：基准健康（1.0）下，人物寿命服从正态分布 <code>μ = 75 岁, σ = 5 岁</code>（截断于 <code>[60, 90]</code> 岁）。健康低于 1.0 时每少 1.0 扣减 <code>30 × [0.5–1.5]</code> 年；高于 1.0 时每多 1.0 增加 <code>15 × [0.5–1.5]</code> 年。</li>
   <li><strong>特质成长</strong>：普通上限为性格 2 个 + 技能 2 个 + 状态 2 个（总预期特质值上限 12.0），每周预期值基础增长 <code>0.25/100</code>（强权政客/统治者 +0.1/100），掷百分骰低于 <code>预期值 - 当前值</code> 即获新特质。</li>
-  <li><strong>煽动者生成间隔</strong>：0% 识字率平均每 <code>12 年</code> 刷 1 名，100% 识字率缩短至每 <code>2 年</code> 刷 1 名！</li>
+  <li><strong>煽动者生成间隔</strong>：0% 识字率平均每 <code>12 年</code> 刷 1 名，100% 识字率缩短至每 <code>2 年</code> 刷 1 名。</li>
   <li><strong>招募池刷将规律</strong>：将领招募池固定 3 人，超过 <code>55 岁</code> 移出池；边缘 IG 评分 -50，历史将领 +50（权重 ×2），与池内已有同 IG 扣 -40。</li>
 </ul>
 </section>
-<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">+1,000</div><h4>MOVEMENT_PRESSURE_IDEOLOGY_FACTOR</h4><p>政治运动 100% 压力直接加 1,000 权重，彻底压倒百位数基础分。</p></div><div class="redline-item"><div class="redline-val">±17/25/9/7</div><h4>差异化法律调权步长</h4><p>传统±17、共和±25、激进±9(限6组)、市场自由±7(需证券交易所)。</p></div><div class="redline-item"><div class="redline-val">5 年 / 单人×2</div><h4>将领接班与历史倍率</h4><p>将领须服役满 5 年才参与竞选；历史人物 ×2.0 仅作用于该人物自身声望。</p></div><div class="redline-item"><div class="redline-val">12 年 → 2 年</div><h4>煽动者刷新周期</h4><p>0% 识字率 12 年一刷，100% 识字率 2 年一刷；煽动者永不抽温和派。</p></div></div></section>
-<section id="discussion-box" class="discussion-card"><h2>意识形态实操常见问题</h2>
-<ul>
-  <li><strong>Q：为什么我开了证券交易所、也扶持了运动，地主依然刷不出市场自由派？</strong><br>A：检查两点：① 1836 年后<strong>实业家是否边缘化（&lt;5%）</strong>？实业家边缘化会直接锁死市场自由派资格；② 地主是否被其他 3 个强势运动（如保皇/保守/宗教）占满了 <strong>3 个施压席位</strong>？先镇压不需要的运动腾出施压位！</li>
-</ul>
-</section>
+<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">+1,000</div><h4>政治运动施压权重</h4><p>政治运动 100% 压力直接加 1,000 权重，显著高于百位数基础分。</p></div><div class="redline-item"><div class="redline-val">±17/25/9/7</div><h4>差异化法律调权步长</h4><p>传统±17、共和±25、激进±9(限6组)、市场自由±7(需证券交易所)。</p></div><div class="redline-item"><div class="redline-val">5 年 / 单人×2</div><h4>将领接班与历史倍率</h4><p>将领须服役满 5 年才参与竞选；历史人物 ×2.0 仅作用于该人物自身声望。</p></div><div class="redline-item"><div class="redline-val">12 年 → 2 年</div><h4>煽动者刷新周期</h4><p>0% 识字率 12 年一刷，100% 识字率 2 年一刷；煽动者永不抽温和派。</p></div></div></section>
+
 <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
   <strong style="font-size:13.5px">关联速查与实算工具：</strong>
   <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="lab.html#calc" class="btn-pill">人物意识形态概率实时模拟器</a><a href="ledgers.html#character_ideologies" class="btn-pill">48 种人物意识形态权重全表</a><a href="ledgers.html#political_movements" class="btn-pill">41 种政治运动与对应意识形态表</a></div>
 </div>
 <nav class="ch-pager"><a href="ch05-politics-laws.html" class="btn-pill">← 05 · 利益集团、政治运动全周期、叛乱、立法与合法性</a><a href="ch07-treaties.html" class="btn-pill">07 · 外交基础、外交态度、常规行动与条约机制 →</a></nav></div>
-        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#ideology-formula">6.1 人物意识形态生成的完整概率公式（1.15.3 源码实锤）</a><a href="#script-weight-breakdown">6.2 第一项：脚本基础权重 (ScriptWeight) 与各意识形态差异化法律步长</a><a href="#movement-pressure">6.3 第二项与第三项：政治运动压力 (+1000)、声望继承与「市场自由地主」5 步实操</a><a href="#character-lifecycle">6.4 人物寿命正态分布、特质生成与煽动者刷新周期</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#ideology-formula">6.1 人物意识形态生成的完整概率公式</a><a href="#script-weight-breakdown">6.2 第一项：脚本基础权重与各意识形态差异化法律步长</a><a href="#movement-pressure">6.3 政治运动压力 (+1,000)、声望继承与「市场自由地主」5 步实操</a><a href="#character-lifecycle">6.4 人物寿命正态分布、特质生成与煽动者刷新周期</a><a href="#redlines-strip">本章关键红线</a></div></aside>
       </div>
     </main>
   </div>

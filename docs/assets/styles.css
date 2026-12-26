@@ -465,6 +465,8 @@ tr.detail-row > td { background: var(--surface-2); padding: 12px 16px; border-bo
 .mod-row-clickable { cursor: pointer; }
 .mod-row-clickable:hover td { background: var(--surface-2); }
 .mod-detail-row td { background: var(--surface-2); padding: 12px 14px; }
+.ach-row-done td { opacity: 0.56; background: rgba(26, 122, 76, 0.06); }
+.ach-check { width: 17px; height: 17px; cursor: pointer; accent-color: #1a7a4c; }
 
 /* Glossary & Map */
 .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }

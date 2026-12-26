@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>建筑利润去向、所有权、吞吐量、建造与财政 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
   <meta name="description" content="完整拆解建筑利润五级瀑布流（储备、股权分红、投资池再投资与 UI 查看路径、政府分红蒸发），结合私有化折上折、建造部门四档成本、建筑吞吐量（含名贵投入 +20%）与信用违约红线。">
-  <link rel="stylesheet" href="assets/styles.css?v=20261226b">
-  <script defer src="assets/search-index.js?v=20261226b"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261226c">
+  <script defer src="assets/search-index.js?v=20261226c"></script>
   
-  <script defer src="assets/app.js?v=20261226b"></script>
-  <script defer src="assets/interactive.js?v=20261226b"></script>
+  <script defer src="assets/app.js?v=20261226c"></script>
+  <script defer src="assets/interactive.js?v=20261226c"></script>
 </head>
 <body data-page="chapter">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -39,7 +39,7 @@
   </div>
   <div class="nav-group">
     <div class="nav-caption">枢纽与交互工具</div>
-    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="metrics.html" class="nav-link"><span class="nav-dot" style="background:#b52b3b"></span><span>★ 核心数值与修正来源反查</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="metrics.html" class="nav-link"><span class="nav-dot" style="background:#b52b3b"></span><span>★ 核心数值与修正来源反查</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="achievements.html" class="nav-link"><span class="nav-dot" style="background:#1d6b6e"></span><span>★ 全成就通关路线图 (47档/88项)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
   </div>
   <div class="nav-group">
     <div class="nav-caption">六大支柱 · 十一章深度精讲</div>
@@ -84,7 +84,7 @@
   </div>
 </figure>
 <section id="profit-flow" class="mech-section"><h2>4.1 核心专题：建筑利润的完整去向（哪些进储备、哪些进分红、哪些进投资池与国库）</h2><span class="sec-en">Complete Building Profit Waterfall: Cash Reserves, Dividends, Reinvestment &amp; Gov Efficiency</span>
-<p>这是理解 Vic3 宏观资本滚雪球的绝对核心。一座盈利建筑每周赚到的钱，严格按照以下 <strong>5 级瀑布流</strong> 分配（全部常数直采 1.15.3 <code>00_defines.txt</code>、<code>00_code_static_modifiers.txt</code>、<code>01_economic_system.txt</code> 与 <code>11_private_infrastructure.txt</code>）：</p>
+<p>一座盈利建筑每周赚到的利润，严格按照以下 <strong>5 级瀑布流</strong> 分配：</p>
 
 <ol>
   <li><strong>第一级：计算周毛利润 (Weekly Balance)</strong>
@@ -94,29 +94,29 @@
     <ul>
       <li>储备未满时，常规生产建筑每周抽走 <strong><code>25%–50%</code></strong> 利润存入自身现金储备（所有权建筑金融区/庄园仅抽 <strong><code>12.5%–25%</code></strong>）。</li>
       <li>按投资回报率（ROI）动态决定存满周期：高回报（ROI ≥ 25%）目标 <code>26 周</code> 存满，中回报（15%）<code>52 周</code>，低回报（≤ 5%）<code>78 周</code>。</li>
-      <li><strong>储备一旦存满 100%</strong>，存入比例归零，<strong>周毛利润 100% 进入第三级总分红池！</strong></li>
+      <li><strong>储备一旦存满 100%</strong>，存入比例归零，周毛利润 100% 进入第三级总分红池。</li>
     </ul>
   </li>
-  <li><strong>第三级：按每级所有权（Ownership Shares）切分总分红——「每股」究竟是什么意思？</strong>
-    <p>同一座建筑的不同等级可归不同所有者持有，剩余利润按持股等级归属先打给对应所有者建筑（金融区/庄园/公司总部），再按所有者建筑内部各职业的<strong>人均权重股数（Shares per Person）</strong>分配。具体算法为：</p>
+  <li><strong>第三级：按每级所有权（Ownership Shares）切分总分红——「每股」的含义</strong>
+    <p>同一座建筑的不同等级可归不同所有者持有，剩余利润按持股等级归属先打给对应所有者建筑（金融区/庄园/公司总部），再按所有者建筑内部各职业的<strong>人均权重股数（Shares per Person）</strong>分配：</p>
     <div class="formula-box">
       某职业分得总分红比例 = ( 该职业劳动力人数 × 该职业每股权重 ) / Σ( 各持股职业劳动力人数 × 对应每股权重 )
     </div>
-    <p><em>示例</em>：1 级私营金融区雇佣 <code>50 名资本家（每人 10 股 → 500 股）</code> 与 <code>25 名店主（每人 1 股 → 25 股）</code>，总股数 <code>525</code> 股——资本家群体分走 <code>500/525 ≈ 95.2%</code>，店主群体分走 <code>25/525 ≈ 4.8%</code>，同职业内部再按人头平分！（此外若国家破产，持股人群每股还会额外叠加 +5% 激进化。）</p>
+    <p><em>示例</em>：1 级私营金融区雇佣 <code>50 名资本家（每人 10 股 → 500 股）</code> 与 <code>25 名店主（每人 1 股 → 25 股）</code>，总股数 <code>525</code> 股——资本家群体分走 <code>500/525 ≈ 95.2%</code>，店主群体分走 <code>25/525 ≈ 4.8%</code>，同职业内部再按人头平分（国家破产时持股人群每股额外叠加 +5% 激进化）。</p>
     <div class="table-wrap"><table class="data-table">
-      <thead><tr><th>所有者类型</th><th>股权分配结构（1.15.3 源码）</th><th>后续流向</th></tr></thead>
+      <thead><tr><th>所有者类型</th><th>股权分配结构</th><th>后续流向</th></tr></thead>
       <tbody>
         <tr><td><strong>金融区 (Financial District)</strong></td><td>私营：<code>资本家 10 股/人 + 店主 1 股/人</code>（公开募股后 <code>资本家 10 股/人</code>，另雇 25 官僚+25 职员；神圣经济原则加教士 2 股/人）</td><td>打入金融区盈利 → 扣自身工资与储备后，按股分给资本家/店主</td></tr>
         <tr><td><strong>庄园 (Manor House)</strong></td><td>私营：<code>贵族 10 股/人</code>（神圣经济原则加教士 1 股/人；国家无神论转官僚持有）</td><td>打入庄园盈利 → 分给贵族（受自耕农占比压低再投资）</td></tr>
         <tr><td><strong>公司总部 / 区域总部</strong></td><td>公司总部资本家/高管持股（合作社法律划给工人；计划经济划给政府）</td><td>海外区域总部将利润汇回母国总部的资本家与投资池</td></tr>
         <tr><td><strong>工人合作社 / 自营农场</strong></td><td>直接归本厂雇员（技工/工程师/劳工/农民）按岗位股权持有</td><td>拉高底层 SoL 与内需消费，但低阶层再投资率低于资本家</td></tr>
-        <tr><td><strong>政府国有 (Government-Owned)</strong></td><td>无私有股权，直接进入第五级「政府分红」结算</td><td>受<strong>政府分红效率</strong>折损（大头会被直接蒸发）</td></tr>
+        <tr><td><strong>政府国有 (Government-Owned)</strong></td><td>无私有股权，直接进入第五级「政府分红」结算</td><td>受<strong>政府分红效率</strong>折损（差额直接蒸发）</td></tr>
       </tbody>
     </table></div>
   </li>
-  <li><strong>第四级（私有部分）：先扣「投资池再投资」，剩余才发个人分红并征分红税！（附 UI 查看位置）</strong>
+  <li><strong>第四级（私有部分）：先扣「投资池再投资」，剩余才发个人分红并征分红税</strong>
     <ul>
-      <li><strong>极易搞反的顺序</strong>：每个持股阶层在拿到个人可支配分红<strong>之前</strong>，系统先按阶层基准再投资率切出一块直接打入<strong>国家投资池 (Investment Pool)</strong>：
+      <li><strong>扣除顺序</strong>：每个持股阶层在拿到个人可支配分红<strong>之前</strong>，系统先按阶层基准再投资率切出一块直接打入<strong>国家投资池 (Investment Pool)</strong>：
         <ul>
           <li><strong>资本家 (Capitalists)</strong>：基准 <strong><code>30%</code></strong></li>
           <li><strong>贵族 / 店主 / 教士</strong>：基准 <strong><code>20%</code></strong></li>
@@ -124,33 +124,33 @@
           <li><strong>技工 / 农民</strong>：基准 <strong><code>10%</code></strong></li>
         </ul>
       </li>
-      <li><strong>投资池效率放大/缩水（白印钱或蒸发！）</strong>：实际进入投资池的钱 = <code>扣出额 × (1 + 经济法再投资效率修正) × (1 - 0.5 × 自耕农持股比)</code>。例如<strong>自由放任</strong>给资本家与店主巨额正效率修正（相当于凭空多印投资资金！），而<strong>传统主义</strong>给严重负效率修正（凭空蒸发资金！）。</li>
-      <li><strong>个人实得分红与分红税</strong>：扣完再投资后剩下的钱（如资本家留下的 70%）正式写入 Pop 账本的「分红收入」，最后再按税法缴纳<strong>分红税 (Dividend Tax)</strong>——因此<strong>提高分红税不会直接削减投资池再投资基数</strong>！</li>
-      <li><strong>🔎 游戏内在哪里查看再投资数值（1.15.3 实机 UI 路径）</strong>：
+      <li><strong>投资池效率缩放</strong>：实际进入投资池的资金 = <code>扣出额 × (1 + 经济法再投资效率修正) × (1 - 0.5 × 自耕农持股比)</code>。<strong>自由放任</strong>既通过强制私有化消灭国营分红蒸发，又给予资本家与店主高额正效率修正（等效凭空放大投资池资金）并附加公司槽与低利率；而<strong>传统主义</strong>与高占比自耕农则会大幅蒸发资金。全部再投资与效率修正来源见 <a href="metrics.html#reinvestment"><strong>核心数值反查器 → 再投资与效率</strong></a>。</li>
+      <li><strong>个人实得分红与分红税</strong>：扣完再投资后剩余部分（如资本家留下的 70%）写入 Pop 账本的「分红收入」，再按税法缴纳<strong>分红税 (Dividend Tax)</strong>——因此<strong>提高比例税或累进税的分红税率不会直接削减投资池再投资基数</strong>。</li>
+      <li><strong>游戏内查看再投资数值的 UI 路径</strong>：
         <ol>
-          <li><strong>单个建筑层面（最精确）</strong>：点开具体建筑 → 鼠标悬停 <strong>「每周结余」</strong> 金额 → 在「来自正值结余和提取储备金的 £X 的去向」里直接显示 <strong><code>再投资：£X</code></strong>（同框并列显示现金储备、劳动力分红、给其他建筑的分红、政府分红、分红税与自给建筑浪费）。<em>注意：被金融区/庄园/公司持股的普通工厂本身不扣再投资（利润先记入「给其他建筑的分红」），必须点开对应的<strong>金融区 / 庄园 / 公司总部</strong>（或自营/合作社/国营建筑）悬停「每周结余」才能看到扣出的再投资！</em></li>
-          <li><strong>国家全局汇总（按建筑类型）</strong>：左侧栏 <strong>「预算」</strong> 面板（或「建造队列」面板）→ 悬停 <strong>「投资池」</strong> 金额 → 再悬停二级弹窗里的 <strong><code>+£X 再投资</code></strong>，即可展开全国各建筑类型（金融区/庄园/公司总部等）的每周再投资汇总明细。</li>
-          <li><strong>单个 Pop（人群）层面注意</strong>：<strong>Pop 面板的「经济」标签页不单独显示再投资行</strong>（因为再投资已在建筑结算环节先扣除，Pop 经济页显示的「劳动力收入/分红」是扣完再投资后到手的部分）。若想查某持股 Pop 贡献的再投资，需点进其所在所有者建筑，悬停「每周结余」看该建筑的 <code>再投资</code> 总额与 <code>劳动力分红</code> 内该 Pop 的占比。</li>
+          <li><strong>单个建筑层面</strong>：点开具体建筑 → 鼠标悬停 <strong>「每周结余」</strong> 金额 → 在「来自正值结余和提取储备金的 £X 的去向」里直接显示 <strong><code>再投资：£X</code></strong>（同框并列显示现金储备、劳动力分红、给其他建筑的分红、政府分红、分红税与自给建筑浪费）。注意：被金融区/庄园/公司持股的普通工厂本身不扣再投资（利润先记入「给其他建筑的分红」），须点开对应的<strong>金融区 / 庄园 / 公司总部</strong>悬停「每周结余」查看。</li>
+          <li><strong>国家全局汇总（按建筑类型）</strong>：左侧栏 <strong>「预算」</strong> 面板（或「建造队列」面板）→ 悬停 <strong>「投资池」</strong> 金额 → 再悬停二级弹窗里的 <strong><code>+£X 再投资</code></strong>，即可展开全国各建筑类型的每周再投资汇总明细。</li>
+          <li><strong>单个 Pop（人群）层面说明</strong>：Pop 面板的「经济」标签页不单独显示再投资行（再投资在建筑环节先扣除，Pop 页显示的是扣完再投资后到手的分红）。查询某持股 Pop 贡献的再投资，须点进其所在所有者建筑并对照「每周结余」的再投资总额与该 Pop 在劳动力分红中的占比。</li>
         </ol>
       </li>
     </ul>
   </li>
-  <li><strong>第五级（国有部分）：政府分红效率与利润蒸发（为什么不能盲目全盘国有？）</strong>
+  <li><strong>第五级（国有部分）：政府分红效率与利润蒸发</strong>
     <ul>
-      <li>国有等级的利润分成两路：一部分按 <code>country_government_dividends_reinvestment_add</code> 强制注入投资池；剩余进入国库前必须乘以<strong>政府分红效率 (Government Dividends Efficiency)</strong>！</li>
-      <li>1.15.3 基础政府分红效率仅为 <strong><code>25%</code></strong>（即默认白白蒸发 75% 利润！），各经济法叠加：<strong>干预主义 +25% → 50%</strong>、<strong>重农主义 +30% → 55%</strong>、<strong>计划经济 +40% → 65%</strong>（其余 35%–50% 依然彻底从经济体中蒸发销毁！）。</li>
-      <li><em>1.15.3 源码补充校验</em>：虽然 <code>00_defines.txt</code> 定义了 <code>ECONOMY_OF_SCALE_NATIONALIZED_FRACTION_MULT = 0.5</code>，但开关 <code>USE_NATIONALIZED_ECONOMY_OF_SCALE_PENALTY = no</code> 默认关闭，因此 1.15.3 国营厂的核心软肋是<strong>政府分红蒸发与缺乏资本家 30%×高效再投资</strong>，而非规模经济减半。</li>
+      <li>国有等级的利润分成两路：一部分按经济法强制注入投资池；剩余进入国库前须乘以<strong>政府分红效率 (Government Dividends Efficiency)</strong>。</li>
+      <li>基础政府分红效率仅为 <strong><code>25%</code></strong>（默认蒸发 75% 利润），各经济法叠加后：<strong>干预主义 50%</strong>、<strong>重农主义 55%</strong>、<strong>计划经济 65%</strong>（其余 35%–50% 仍直接从经济体中蒸发销毁）。</li>
+      <li><strong>规模经济说明</strong>：当前版本默认关闭国有建筑规模经济减半惩罚，因此国营厂的核心短板在于<strong>政府分红蒸发与缺乏资本家 30%×高效再投资</strong>，而非规模经济损失。</li>
     </ul>
   </li>
 </ol>
 </section><section id="ownership-privatization" class="mech-section"><h2>4.2 私有化/国有化造价、0.2 折公司垄断与建造部门四档成本表</h2><span class="sec-en">Privatization (0.2x/0.1x), Nationalization &amp; Construction Sector 4-Tier Costs</span>
 <ul>
-  <li><strong>私有化单价与折上折（精确算例）</strong>：基准价 <code>PRIVATIZATION_PER_LEVEL_COST = £250 × 建筑建造点数</code>（下限 100 点）。若授予某公司行业垄断权，该公司买厂乘 <code>×0.2</code>（<strong>2 折</strong>）；若开启禁止非公司私有化，再叠乘 <code>×0.1</code>（<strong>1 折</strong>），叠乘后为 <code>0.2 × 0.1 = 0.02 = 2%（即 0.2 折）</code>。
+  <li><strong>私有化单价与折上折</strong>：基准价为 <code>£250 × 建筑建造点数</code>（下限 100 点）。若授予某公司行业垄断权，该公司买厂乘 <code>×0.2</code>（<strong>2 折</strong>）；若开启禁止非公司私有化，再叠乘 <code>×0.1</code>（<strong>1 折</strong>），叠乘后为 <code>0.2 × 0.1 = 0.02 = 2%（即 0.2 折）</code>。
     <ul>
-      <li>以 <strong>800 建造点的炼钢厂/重工厂</strong> 为例：原价 <code>£200,000</code> → 公司垄断价 <code>£40,000</code> → 仅限公司价 <code>£20,000</code> → 双重叠乘仅 <strong><code>£4,000</code></strong>！</li>
+      <li>以 <strong>800 建造点的炼钢厂/重工厂</strong> 为例：原价 <code>£200,000</code> → 公司垄断价 <code>£40,000</code> → 仅限公司价 <code>£20,000</code> → 双重叠乘仅 <strong><code>£4,000</code></strong>。</li>
     </ul>
   </li>
-  <li><strong>国有化单价与无偿没收代价</strong>：<code>NATIONALIZATION_PER_LEVEL_COST = £500 × 建造点数</code>（800 点厂 = <code>£400,000</code>，是私有化的 2 倍）。不给补偿金没收（<code>×3.0</code>）会让激进度与外交掉好感全部翻三倍（没收外国政府资产每级 -2→-6 关系，外国 Pop 资产每级 -1→-3）。</li>
+  <li><strong>国有化单价与无偿没收代价</strong>：基准价为 <code>£500 × 建筑建造点数</code>（800 点厂 = <code>£400,000</code>，为私有化的 2 倍）。不给补偿金没收（<code>×3.0</code>）会令激进度与外交关系惩罚翻三倍（没收外国政府资产每级 -2→-6 关系，外国 Pop 资产每级 -1→-3）。</li>
 </ul>
 
 <h4>建造部门 (Construction Sector) 四档单点材料成本与电价临界点（基准价计算）</h4>
@@ -159,13 +159,13 @@
     <tr><th>建造方式 PM</th><th>每级建造点</th><th>每级基准材料投入</th><th>每 1 点建造力基准材料费</th><th>实战切换红线</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>木造建筑</strong></td><td><code>2</code></td><td>25 布 + 75 木 = £2,000</td><td><strong><code>£1,000.00</code></strong></td><td>仅开局极缺铁时过渡，单点最贵！</td></tr>
-    <tr><td><strong>铁构建筑</strong></td><td><code>5</code></td><td>40 木 + 20 布 + 50 铁 + 10 工具 = £3,600</td><td><strong><code>£720.00</code></strong></td><td>单点成本暴降 28%，开局第一优先目标！</td></tr>
+    <tr><td><strong>木造建筑</strong></td><td><code>2</code></td><td>25 布 + 75 木 = £2,000</td><td><strong><code>£1,000.00</code></strong></td><td>仅开局极缺铁时过渡，单点最贵</td></tr>
+    <tr><td><strong>铁构建筑</strong></td><td><code>5</code></td><td>40 木 + 20 布 + 50 铁 + 10 工具 = £3,600</td><td><strong><code>£720.00</code></strong></td><td>单点成本下降 28%，开局首要切换目标</td></tr>
     <tr><td><strong>钢构建筑</strong></td><td><code>10</code></td><td>50 钢 + 40 玻璃 + 10 炸药 + 20 工具 = £5,400</td><td><strong><code>£540.00</code></strong></td><td>再降 25%，中期工业化主力引擎</td></tr>
-    <tr><td><strong>电弧焊建筑</strong></td><td><code>15</code></td><td>50 钢 + 40 玻璃 + 20 炸药 + 40 工具 + 40 电 = £7,900</td><td><strong><code>£526.67</code></strong>（另附州建造效率 +1%）</td><td><strong>电价临界点 £35</strong>！一旦本地电价高于 <code>£35</code>（基准价 £30 的 +16.7%），电弧焊单点材料费就会反超钢构！</td></tr>
+    <tr><td><strong>电弧焊建筑</strong></td><td><code>15</code></td><td>50 钢 + 40 玻璃 + 20 炸药 + 40 工具 + 40 电 = £7,900</td><td><strong><code>£526.67</code></strong>（另附州建造效率 +1%）</td><td><strong>电价临界点 £35</strong>：当本地电价高于 <code>£35</code>（基准价 £30 的 +16.7%）时，电弧焊单点材料费反超钢构</td></tr>
   </tbody>
 </table></div>
-<p>👉 想查看全部 61 条产业链在「后期满电满化 / 无油替代 / 基准」下的<strong>Leontief 闭环建力产出与万人产值从夯到拉排序</strong>？请直接访问全新专题页：<a href="econ-model.html"><strong>1.15.3 闭环建筑与 41 类名贵商品评级台 →</strong></a></p>
+<p>全部州建造效率与单建筑每周建造推进上限来源见 <a href="metrics.html#construction_efficiency"><strong>核心数值反查器 → 建造效率</strong></a>；61 条产业链的闭环建力产出排序见 <a href="econ-model.html"><strong>建筑闭环与名贵商品评级台</strong></a>。</p>
 </section><section id="building-throughput" class="mech-section"><h2>4.3 建筑吞吐量总览（规模经济、公司加成与名贵投入 +20% 吞吐）</h2><span class="sec-en">Building Throughput: Economy of Scale, Company Bonus &amp; Prestige Goods (+20%)</span>
 <p><strong>吞吐量 (Throughput)</strong> 是中后期突破劳动力上限的核心乘数：吞吐量每提升 <code>+1%</code>，建筑的<strong>全部原料投入与商品产出等比例增加 <code>+1%</code>，但雇员人数与工资总额保持不变</strong>，因此会直接拉升人均产值、生产率与毛利润率。</p>
 <div class="formula-box">
@@ -182,24 +182,19 @@
 <p><em>关于公司设立、五大特许权、区域总部、高管繁荣度、垄断与名贵商品的完整规则，已单设专章：<a href="ch11-companies.html"><strong>第十一章 · 公司、五大特许权、垄断与名贵商品</strong></a>。</em></p>
 </section><section id="credit-bankruptcy" class="mech-section"><h2>4.4 信用上限、金库上限、违约 (-5% 起步) 与破产机制</h2><span class="sec-en">Credit Limit, Gold Reserves, Default &amp; Bankruptcy</span>
 <ul>
-  <li><strong>国家信用上限（国债红线）</strong>：<code>信用上限 = £100,000 + 0.5 × 年GDP + 全国所有建筑当前现金储备之和</code>。<em>实用技巧：私有化把国营厂卖给金融区不仅给国库回血，建筑现金储备依然算入信用上限，因此“列强低息赤字→建厂→私有化回笼现金”是滚雪球最快引擎！</em></li>
-  <li><strong>金库上限</strong>：<code>max(£1,000, 0.2 × 年GDP)</code>，超额存金遭遇剧烈边际衰减，白白浪费国力。</li>
-  <li><strong>违约与破产</strong>：债务触及信用上限进入违约（Default），初始惩罚缩放为 <code>0.1</code>（满额 -50% 吞吐的 10%，即第一天起 <strong>-5 个百分点</strong>吞吐，随后 365 天线性恶化至满额 -50%）。宣告破产后，<strong>所有人群立刻 10% 激进化</strong>（持股人群每股再额外 +5%），负面修正需整整 <strong>10 年</strong>（<code>DECLARE_BANKRUPTCY_PENALTY_DURATION_YEARS = 10</code>）才衰减完毕。</li>
+  <li><strong>国家信用上限（国债红线）</strong>：<code>信用上限 = £100,000 + 0.5 × 年GDP + 全国所有建筑当前现金储备之和</code>。私有化把国营厂卖给金融区不仅为国库回笼现金，建筑现金储备依然全额计入信用上限，形成列强低息赤字建厂的滚动循环。</li>
+  <li><strong>金库上限</strong>：<code>max(£1,000, 0.2 × 年GDP)</code>，超额存金将遭遇剧烈边际衰减。</li>
+  <li><strong>违约与破产</strong>：债务触及信用上限进入违约（Default），初始惩罚缩放为 <code>0.1</code>（满额 -50% 吞吐的 10%，即第一天起 <strong>-5 个百分点</strong>吞吐，随后 365 天线性恶化至满额 -50%）。宣告破产后，<strong>所有人群立刻 10% 激进化</strong>（持股人群每股再额外 +5%），负面修正需整整 <strong>10 年</strong>才衰减完毕。</li>
 </ul>
 </section>
-<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">30% / 20% / 15%</div><h4>阶层再投资基准率</h4><p>资本家 30%、贵族/店主/教士 20%、工程/官僚 15%、技工/农 10%，先于个人分红扣除。</p></div><div class="redline-item"><div class="redline-val">25% + 法律</div><h4>政府分红效率与蒸发</h4><p>国营利润默认仅 25% 进国库（干预50%/计划65%），其余凭空蒸发销毁。</p></div><div class="redline-item"><div class="redline-val">£250 × 0.02 = 0.2折</div><h4>公司私有化折上折</h4><p>800点钢厂原价£20万，垄断+仅公司私有化后仅 £4,000（2% = 0.2折）。</p></div><div class="redline-item"><div class="redline-val">£526.67 / £35电</div><h4>建造部门临界点</h4><p>铁构£720→钢构£540→电弧焊£526.67；本地电价超过 £35 时钢构反超电弧焊。</p></div></div></section>
-<section id="discussion-box" class="discussion-card"><h2>利润流向、投资与公司实战要点</h2>
-<ul>
-  <li><strong>Q：为什么自由放任 (Laissez-Faire) 在中后期几乎碾压其他经济法？</strong><br>A：结合 4.1 瀑布流一目了然：① 强制私有化把 100% 工厂转入资本家（30% 最高再投资率）手里，彻底消灭国营 35%–75% 的政府分红蒸发；② 给资本家再投资效率巨额正加成（凭空印钱进投资池）；③ 额外公司槽 + 压低国债利率，完美支撑列强赤字建厂循环。</li>
-  <li><strong>Q：比例税/累进税提高分红税，会不会把投资池打残？</strong><br>A：<strong>不会直接削减投资池！</strong>因为投资池再投资是在利润发放给个人<strong>之前</strong>扣除的，分红税只对资本家/贵族扣完再投资后拿到手的那部分个人分红征收。</li>
-</ul>
-</section>
+<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">30% / 20% / 15%</div><h4>阶层再投资基准率</h4><p>资本家 30%、贵族/店主/教士 20%、工程/官僚 15%、技工/农 10%，先于个人分红扣除。</p></div><div class="redline-item"><div class="redline-val">25% + 法律</div><h4>政府分红效率与蒸发</h4><p>国营利润默认仅 25% 进国库（干预50%/计划65%），其余直接蒸发销毁。</p></div><div class="redline-item"><div class="redline-val">£250 × 0.02 = 0.2折</div><h4>公司私有化折上折</h4><p>800点钢厂原价£20万，垄断+仅公司私有化后仅 £4,000（2% = 0.2折）。</p></div><div class="redline-item"><div class="redline-val">£526.67 / £35电</div><h4>建造部门临界点</h4><p>铁构£720→钢构£540→电弧焊£526.67；本地电价超过 £35 时钢构反超电弧焊。</p></div></div></section>
+
 <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
   <strong style="font-size:13.5px">关联速查与实算工具：</strong>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="ch11-companies.html" class="btn-pill">第十一章：公司、特许权、垄断与名贵商品</a><a href="metrics.html#throughput" class="btn-pill">核心数值反查：建筑吞吐量与再投资来源</a><a href="econ-model.html" class="btn-pill">★ 1.15.3 61 建筑闭环模型与 41 名贵商品评级</a><a href="ledgers.html#buildings" class="btn-pill">122 种建筑与 450 PM 全表</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="ch11-companies.html" class="btn-pill">第十一章：公司、特许权、垄断与名贵商品</a><a href="metrics.html#throughput" class="btn-pill">核心数值反查：建筑吞吐量与再投资来源</a><a href="econ-model.html" class="btn-pill">61 建筑闭环模型与 41 名贵商品评级</a><a href="ledgers.html#buildings" class="btn-pill">122 种建筑与 450 PM 全表</a></div>
 </div>
 <nav class="ch-pager"><a href="ch03-market-trade.html" class="btn-pill">← 03 · 商品市场、MAPI、世界市场与海峡贸易</a><a href="ch05-politics-laws.html" class="btn-pill">05 · 利益集团、政治运动全周期、叛乱、立法与合法性 →</a></nav></div>
-        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#profit-flow">4.1 核心专题：建筑利润的完整去向（哪些进储备、哪些进分红、哪些进投资池与国库）</a><a href="#ownership-privatization">4.2 私有化/国有化造价、0.2 折公司垄断与建造部门四档成本表</a><a href="#building-throughput">4.3 建筑吞吐量总览（规模经济、公司加成与名贵投入 +20% 吞吐）</a><a href="#credit-bankruptcy">4.4 信用上限、金库上限、违约 (-5% 起步) 与破产机制</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#profit-flow">4.1 核心专题：建筑利润的完整去向（哪些进储备、哪些进分红、哪些进投资池与国库）</a><a href="#ownership-privatization">4.2 私有化/国有化造价、0.2 折公司垄断与建造部门四档成本表</a><a href="#building-throughput">4.3 建筑吞吐量总览（规模经济、公司加成与名贵投入 +20% 吞吐）</a><a href="#credit-bankruptcy">4.4 信用上限、金库上限、违约 (-5% 起步) 与破产机制</a><a href="#redlines-strip">本章关键红线</a></div></aside>
       </div>
     </main>
   </div>

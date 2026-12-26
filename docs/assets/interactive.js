@@ -601,7 +601,7 @@
 
       if (!ledgerCache[curTab.id]) {
         tbody.innerHTML = `<tr><td colspan="${curTab.cols.length}" style="text-align:center;padding:24px;color:var(--ink-muted)">正在加载分片数据…</td></tr>`;
-        await loadScriptOnce(`assets/ledgers/${curTab.id}.js?v=20261226b`);
+        await loadScriptOnce(`assets/ledgers/${curTab.id}.js?v=20261226c`);
       }
 
       const rawRows = ledgerCache[curTab.id] || [];
@@ -2070,9 +2070,206 @@
     });
   }
 
+  // ============================================================
+  // 9. ACHIEVEMENTS ROADMAP & TRACKER (achievements.html)
+  // ============================================================
+  function initAchievements() {
+    const data = window.__VIC3_ACHIEVEMENTS__;
+    const tbody = document.getElementById("ach-runs-tbody");
+    if (!data || !tbody) return;
+
+    const STORAGE_KEY = "vic3_ach_done_runs";
+    let doneSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) doneSet = new Set(saved.map(Number));
+    } catch (_) {}
+
+    function saveDone() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(doneSet)));
+      } catch (_) {}
+    }
+
+    const tabBtns = document.querySelectorAll("[data-ach-tab]");
+    const panels = document.querySelectorAll("[data-ach-panel]");
+    function switchTab(id) {
+      tabBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-ach-tab") === id));
+      panels.forEach((p) => { p.hidden = p.getAttribute("data-ach-panel") !== id; });
+    }
+    tabBtns.forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-ach-tab"))));
+
+    const progText = document.getElementById("ach-progress-text");
+    const barBase = document.getElementById("ach-bar-base");
+    const barNew = document.getElementById("ach-bar-new");
+    const resetBtn = document.getElementById("ach-reset-btn");
+
+    const searchEl = document.getElementById("ach-search");
+    const phaseSel = document.getElementById("ach-phase");
+    const diffSel = document.getElementById("ach-diff");
+    const flagSel = document.getElementById("ach-flag");
+    const countEl = document.getElementById("ach-count");
+
+    function updateProgress() {
+      let newAch = 0;
+      data.runs.forEach((r) => {
+        if (doneSet.has(r.num)) newAch += r.achievements.length;
+      });
+      const base = data.summary.unlocked;
+      const total = data.summary.total;
+      const cur = base + newAch;
+      const pct = ((cur / total) * 100).toFixed(1);
+      if (progText) {
+        progText.textContent = `总进度：${cur} / ${total}（${pct}%） · 路线图已完成 ${doneSet.size} / ${data.runs.length} 档（新收割 ${newAch} / ${data.summary.remaining} 项）`;
+      }
+      if (barBase) barBase.style.width = `${((base / total) * 100).toFixed(2)}%`;
+      if (barNew) barNew.style.width = `${((newAch / total) * 100).toFixed(2)}%`;
+    }
+
+    function renderRuns() {
+      const groups = expandGroups(searchEl?.value || "");
+      const ph = phaseSel?.value || "all";
+      const df = diffSel?.value || "all";
+      const fl = flagSel?.value || "all";
+
+      const list = data.runs.filter((r) => {
+        if (ph !== "all" && r.phase !== ph) return false;
+        if (df !== "all" && String(r.diff) !== df) return false;
+        if (fl === "todo" && doneSet.has(r.num)) return false;
+        if (fl === "done" && !doneSet.has(r.num)) return false;
+        if (fl === "tweak" && !r.has_tweak) return false;
+        if (fl === "sl" && !r.is_sl) return false;
+        if (!groups.length) return true;
+        const achHay = r.achievements.map((a) => `${a.name} ${a.id}`).join(" ");
+        const hay = `${r.order} ${r.country} ${r.country_note} ${r.phase_title} ${achHay} ${r.strategy}`.toLowerCase();
+        return groups.every((alts) => alts.some((a) => hay.includes(a)));
+      });
+
+      const shownAch = list.reduce((acc, r) => acc + r.achievements.length, 0);
+      if (countEl) countEl.textContent = `显示 ${list.length} / ${data.runs.length} 档（含 ${shownAch} 项成就）`;
+
+      tbody.innerHTML = list
+        .map((r) => {
+          const checked = doneSet.has(r.num);
+          const badges = [
+            r.is_sl ? `<span class="tag-pill event">💾 可 S/L 省档</span>` : "",
+            r.has_tweak ? `<span class="tag-pill je">🔧 含改条件建议</span>` : "",
+          ].filter(Boolean).join(" ");
+          const achHtml = r.achievements
+            .map((a, idx) => `<div style="margin-bottom:3px">${idx + 1}. <strong>${esc(a.name)}</strong>${a.tweak ? ' <span class="tag-pill je" style="padding:0 5px">🔧</span>' : ""}${a.id ? ` <code style="font-size:11px">${esc(a.id)}</code>` : ""}</div>`)
+            .join("");
+          return `<tr id="run-${r.num}" class="${checked ? "ach-row-done" : ""}">
+            <td style="text-align:center"><input type="checkbox" class="ach-check" data-run-num="${r.num}" ${checked ? "checked" : ""} aria-label="标记第 ${r.num} 档完成"></td>
+            <td style="font-family:var(--font-mono);font-weight:700">${esc(r.order)}<div style="font-size:10.5px;color:var(--ink-muted);font-weight:400">${esc(r.phase_title.replace(/：.*/, ""))}</div></td>
+            <td style="white-space:nowrap;color:#b06c1d;font-size:13px">${esc(r.stars)}</td>
+            <td><strong>${esc(r.country)}</strong>${r.country_note ? `<div style="font-size:11.5px;color:var(--ink-muted)">${esc(r.country_note)}</div>` : ""}${badges ? `<div style="margin-top:3px">${badges}</div>` : ""}</td>
+            <td style="white-space:nowrap">${esc(r.duration)}</td>
+            <td style="font-size:12.8px">${achHtml}</td>
+            <td style="font-size:12.8px;line-height:1.55">${esc(r.strategy)}</td>
+          </tr>`;
+        })
+        .join("");
+
+      tbody.querySelectorAll(".ach-check").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const n = parseInt(cb.getAttribute("data-run-num"), 10);
+          if (cb.checked) doneSet.add(n);
+          else doneSet.delete(n);
+          saveDone();
+          updateProgress();
+          const tr = cb.closest("tr");
+          if (tr) tr.classList.toggle("ach-row-done", cb.checked);
+        });
+      });
+    }
+
+    // Tab 2: DLC progress, S/L branches, findings
+    const dlcTbody = document.getElementById("ach-dlc-tbody");
+    if (dlcTbody) {
+      dlcTbody.innerHTML =
+        data.dlc_progress
+          .map((d) => `<tr>
+            <td><strong>${esc(d.dlc)}</strong></td>
+            <td><code style="font-size:11.5px">${esc(d.file)}</code></td>
+            <td class="num">${d.unlocked}</td>
+            <td class="num">${d.total}</td>
+            <td class="num"><strong>${d.remaining}</strong></td>
+            <td><span class="tag-pill ${d.remaining === 0 ? "ok" : ""}">${esc(d.status)}</span></td>
+          </tr>`)
+          .join("") +
+        `<tr style="font-weight:700;background:var(--surface-2)">
+          <td>合计</td><td>10 份成就文件</td><td class="num">${data.summary.unlocked}</td><td class="num">${data.summary.total}</td><td class="num">${data.summary.remaining}</td><td>覆盖率核验：88 / 88</td>
+        </tr>`;
+    }
+    const slTbody = document.getElementById("ach-sl-tbody");
+    if (slTbody) {
+      slTbody.innerHTML = data.sl_branches
+        .map((b) => `<tr><td><strong>${esc(b.country)}</strong></td><td>${esc(b.route_a)}</td><td>${esc(b.route_b)}</td><td style="font-size:12.8px">${esc(b.save_point)}</td></tr>`)
+        .join("");
+    }
+    const findList = document.getElementById("ach-findings-list");
+    if (findList) {
+      findList.innerHTML = data.script_findings.map((f) => `<li>${esc(f)}</li>`).join("");
+    }
+
+    // Tab 3: Mod tweaks
+    const twTbody = document.getElementById("ach-tweaks-tbody");
+    const twSearch = document.getElementById("ach-tw-search");
+    const twTier = document.getElementById("ach-tw-tier");
+    function renderTweaks() {
+      if (!twTbody) return;
+      const groups = expandGroups(twSearch?.value || "");
+      const tf = twTier?.value || "all";
+      const rows = data.tweaks.filter((t) => {
+        if (tf !== "all" && t.tier !== tf) return false;
+        if (!groups.length) return true;
+        const hay = `${t.name} ${t.id} ${t.file} ${t.reason} ${t.advice}`.toLowerCase();
+        return groups.every((alts) => alts.some((a) => hay.includes(a)));
+      });
+      twTbody.innerHTML = rows
+        .map((t) => `<tr>
+          <td class="num">${t.num}</td>
+          <td><span class="tag-pill ${t.tier.includes("强烈") ? "locked" : "je"}">${esc(t.tier.replace(/（.*/, ""))}</span></td>
+          <td><strong>${esc(t.name)}</strong><div style="font-size:11px;color:var(--ink-muted)"><code>${esc(t.id)}</code></div></td>
+          <td><code style="font-size:11.5px">${esc(t.file)}</code></td>
+          <td style="font-size:12.8px">${esc(t.reason)}</td>
+          <td style="font-size:12.8px">${esc(t.advice)}</td>
+        </tr>`)
+        .join("");
+    }
+
+    searchEl?.addEventListener("input", renderRuns);
+    phaseSel?.addEventListener("change", renderRuns);
+    diffSel?.addEventListener("change", renderRuns);
+    flagSel?.addEventListener("change", renderRuns);
+    twSearch?.addEventListener("input", renderTweaks);
+    twTier?.addEventListener("change", renderTweaks);
+    resetBtn?.addEventListener("click", () => {
+      if (!doneSet.size) return;
+      doneSet.clear();
+      saveDone();
+      updateProgress();
+      renderRuns();
+    });
+
+    updateProgress();
+    renderRuns();
+    renderTweaks();
+
+    const initHash = location.hash.replace(/^#/, "");
+    if (initHash.startsWith("run-")) {
+      const el = document.getElementById(initHash);
+      if (el) {
+        el.style.outline = "2px solid var(--accent-2)";
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      }
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const kind = document.body.getAttribute("data-page");
     if (kind === "metrics") initMetrics();
+    else if (kind === "achievements") initAchievements();
     else if (kind === "econ-model") initEconModel();
     else if (kind === "ledgers") initLedgers();
     else if (kind === "events") initEventsViewer();

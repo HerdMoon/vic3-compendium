@@ -25,7 +25,7 @@ from graph_data import GRAPH_BUNDLE
 from svg_diagrams import CHAPTER_DIAGRAMS, build_home_svg
 
 ALL_CHAPTERS = CHAPTERS_1_5 + CHAPTERS_6_10
-ASSET_VER = "v=20261226b"
+ASSET_VER = "v=20261226c"
 
 
 def load_json(name):
@@ -48,6 +48,7 @@ def build_sidebar(active_slug, stats):
         ("events.html", f"★ 事件/日志关联器 ({stats['events_total']:,})", "#9b2c3d"),
         ("treaty-calc.html", "★ 外交条约意愿模拟器 (36款)", "var(--p-diplomacy)"),
         ("pop-economy.html", "★ Pop/自耕农账本与消费包(1-99)", "var(--p-population)"),
+        ("achievements.html", "★ 全成就通关路线图 (47档/88项)", "#1d6b6e"),
         ("ledgers.html", "18 大核心数据速查表", "var(--p-economy)"),
         ("lab.html", "红线墙 / 4合1实算 / 排障台", "var(--p-politics)"),
         ("map.html", "交互概念因果星图 (24节点)", "var(--accent-2)"),
@@ -154,7 +155,7 @@ def wrap_tables(html_str):
     return re.sub(r'(<table class="data-table">.*?</table>)', r'<div class="table-wrap">\1</div>', html_str, flags=re.S)
 
 
-def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, events_jes, econ_model, metrics_data):
+def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, events_jes, econ_model, metrics_data, ach_data):
     # Prepare enriched ledger JS chunks
     ta_rows = []
     for a in treaty_articles:
@@ -199,10 +200,12 @@ def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, event
     write_js(os.path.join(ASSETS_DIR, "events-jes-data.js"), "window.__VIC3_EVENTS_JES__=", events_jes)
     write_js(os.path.join(ASSETS_DIR, "econ-model-data.js"), "window.__VIC3_ECON_MODEL__=", econ_model)
     write_js(os.path.join(ASSETS_DIR, "metrics-data.js"), "window.__VIC3_METRICS__=", metrics_data)
+    write_js(os.path.join(ASSETS_DIR, "achievements-data.js"), "window.__VIC3_ACHIEVEMENTS__=", ach_data)
 
     # Build Rich Global Ctrl+K Search Index with exact-row deep links & Chinese aliases
     search = [
         {"title": "★ 核心数值与修正来源反查器 (14 核心 + 763 全词条)", "sub": "一键反查贸易优势、MAPI、吞吐量、再投资、公司槽位、征税能力、合法性等全部法律/科技/原则/法令来源", "kind": "专属工具", "href": "metrics.html", "kw": "核心数值 修正 反查 贸易优势 MAPI 吞吐量 再投资 公司槽位 建造效率 征税能力 合法性 政治力量 恶名 自由渴望"},
+        {"title": "★ 全成就通关路线图 (47档 / 剩余88项成就)", "sub": "Steam 进度 64/152、47 档(5 处 S/L 省至 42 档)随机化排序、13 项建议改条件清单与本地进度打卡", "kind": "专属工具", "href": "achievements.html", "kw": "成就 全成就 路线图 47档 88个 S/L 修改条件 Steam 福特之城 黄金神威 印第安领地 克拉科夫"},
         {"title": "★ 1.15.3 建筑闭环产出与名贵商品评测 (鲲鹏鸭列昂惕夫模型)", "sub": "大经济理论、研讨会讨论精华、61 建筑闭环人均 + 8大资源(含铜) + 41大类/76种名贵商品双轨梯队", "kind": "专属工具", "href": "econ-model.html", "kw": "鲲鹏鸭 菜鸡仓鼠轮 大经济模型 建筑产出 闭环 人均GDP 名贵商品 威望商品 铜矿 电子厂 汽车 武器厂 烟草 牛消费"},
         {"title": "理论与研讨精华：大经济模型、生产方式五铁律与「牛消费」", "sub": "通解+特解、黄色炸药、丝绸削弱经济、FW电子厂/电话机、大战略游戏玩梗澄清与 1.15.3 四大巨变", "kind": "经济模型专题", "href": "econ-model.html#theory", "kw": "大经济模型 通解 特解 黄色炸药 丝绸削弱 电话机 电子厂 大战略游戏 牛消费 住友 金属矿业财团 电动卷烟机 离心分晶机 鲲鹏鸭 菜鸡仓鼠轮"},
         {"title": "双周期选型：前期百建回报、烧油 vs 省油电发、6-7槽终极公司骨架", "sub": "13消费组牛消费Δ矩阵 + 1836–1875建造力回报TOP7 + 柴油切电发灵敏度 + 1.15.3 生产方式铁律", "kind": "经济模型专题", "href": "econ-model.html#needs", "kw": "公司槽 选公司 烧油 省油 柴油发动机 电力发动机 建造力回报 商船 外贸流 住友 金属矿业财团 严禁事项"},
@@ -216,6 +219,10 @@ def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, event
     ]
     for m in metrics_data["flagships"]:
         search.append({"title": f"核心数值：{m['zh']}", "sub": f"{m['base']} · {m['total_sources']} 条来源反查", "kind": "核心数值", "href": f"metrics.html#{m['id']}", "kw": f"{m['id']} {m['en']} {m['formula']}"})
+    for r in ach_data["runs"]:
+        ach_names = "、".join(a["name"] for a in r["achievements"])
+        ach_ids = " ".join(a["id"] for a in r["achievements"])
+        search.append({"title": f"成就档 {r['order']} · {r['country']}", "sub": f"{r['stars']} · {ach_names[:70]}", "kind": "成就路线", "href": f"achievements.html#run-{r['num']}", "kw": f"成就 {ach_ids} {r['strategy'][:50]}"})
     for ch in ALL_CHAPTERS:
         search.append({"title": f"CH {ch['num']} · {ch['title']}", "sub": ch["subtitle"][:95], "kind": "深度章节", "href": ch["slug"], "kw": ch["en"]})
         for s in ch["sections"]:
@@ -342,6 +349,7 @@ def build_index(stats):
         ("⑥ 政治运动全周期与叛乱/影响阶层", "ch05-politics-laws.html#movements-civilwar"),
         ("⑦ 1.15.3 闭环建筑与名贵商品评级", "econ-model.html"),
         ("⑧ 193 国事件/日志/决议关联查看器", "events.html"),
+        ("⑨ 全成就 47 档随机化通关路线图", "achievements.html"),
         ("⚠ 版本甄别：破除 8 大老攻略误区", "ch10-culture-versions.html#version-audit"),
     ]
     hot_pills = "".join(f'<a href="{h}" class="btn-pill">{escape(q)}</a>' for q, h in hot_qs)
@@ -384,6 +392,10 @@ def build_index(stats):
   <a href="ledgers.html" class="card" style="border-top:4px solid var(--p-economy);text-decoration:none;color:inherit">
     <h3>★ 18 大全量精排速查表</h3>
     <p>36 条约、48 意识形态、76 名贵商品、122 建筑、450 PM、148 法律、179 科技、231 公司、69 原则与 1.15 舰船全表。</p>
+  </a>
+  <a href="achievements.html" class="card" style="border-top:4px solid #1d6b6e;text-decoration:none;color:inherit">
+    <h3>★ 全成就通关路线图</h3>
+    <p>基于 Steam 进度 64/152 规划剩余 88 项成就：47 档(5 处 S/L 省至 42 档)排序、13 项改条件清单与本地进度勾选。</p>
   </a>
 </div>
 
@@ -1134,6 +1146,131 @@ def build_metrics_page(stats, metrics_data):
         f.write(wrap_page("核心数值与修正来源反查", "Victoria 3 1.15.3 14项核心数值拆解与763项修正词条全量反查器", "metrics.html", "metrics", main_html, stats, scripts=("assets/metrics-data.js",)))
 
 
+def build_achievements_page(stats, ach_data):
+    s = ach_data["summary"]
+    main_html = f'''
+<section class="hero-banner">
+  <div class="eyebrow">ACHIEVEMENT ROADMAP &amp; CAMPAIGN TRACKER · VIC3 1.15.3</div>
+  <h1>全成就通关路线图（剩余 {s["remaining"]} 项 · {s["runs_full"]} 档 / S/L {s["runs_sl"]} 档）</h1>
+  <p class="subtitle">基于本地 Steam 成就进度（<strong>{s["unlocked"]} / {s["total"]}</strong>，完成率 42.1%）与 10 份官方成就脚本交叉核验（0 遗漏、0 重复）。按“前期轻松爽局为主、后期逐步抬升难度、辅以加权随机扰动”编排全部 <strong>{s["runs_full"]} 档</strong>顺序，附 <strong>5 处天然中后期 S/L 分叉点</strong>与 <strong>{s["tweaks_strong"] + s["tweaks_optional"]} 项看脸/坐牢成就修改建议</strong>，支持勾选打卡并自动保存在本地浏览器。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">当前基准：{s["unlocked"]} / {s["total"]} 已解锁</span>
+    <span class="meta-chip">剩余覆盖：{s["remaining"]} / {s["remaining"]} 成就</span>
+    <span class="meta-chip">全独立 {s["runs_full"]} 档 · 5 处 S/L 省至 {s["runs_sl"]} 档</span>
+    <span class="meta-chip">建议改条件：{s["tweaks_strong"]} 项强烈 + {s["tweaks_optional"]} 项可选</span>
+  </div>
+</section>
+
+<div class="card" style="margin-bottom:16px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+    <strong id="ach-progress-text" style="font-size:14.5px">正在加载本地打卡进度…</strong>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span style="font-size:12px;color:var(--ink-muted)">勾选状态自动保存在本地浏览器 localStorage</span>
+      <button type="button" class="btn-pill" id="ach-reset-btn">清空本地勾选</button>
+    </div>
+  </div>
+  <div class="bar-track" style="height:16px">
+    <div id="ach-bar-base" class="bar-seg" style="background:var(--accent-2);width:42.1%" title="既有已解锁 64 项"></div>
+    <div id="ach-bar-new" class="bar-seg" style="background:#1a7a4c;width:0%" title="本路线图新完成"></div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button type="button" class="tab-btn active" data-ach-tab="roadmap">① 47 档随机化游玩顺序表（含本地打卡）</button>
+  <button type="button" class="tab-btn" data-ach-tab="progress">② DLC 进度总览、5 处 S/L 分叉与脚本避坑</button>
+  <button type="button" class="tab-btn" data-ach-tab="tweaks">③ 建议修改条件清单（{s["tweaks_strong"] + s["tweaks_optional"]} 项）</button>
+</div>
+
+<div id="ach-panel-roadmap" data-ach-panel="roadmap">
+  <div class="filter-bar">
+    <input id="ach-search" class="input-ctrl" type="search" placeholder="搜索国家、Tag、成就中文名、成就 ID 或策略关键词（如 日本、福特、黄金神威、RUS、克拉科夫）…">
+    <select id="ach-phase" class="select-ctrl">
+      <option value="all">全部四阶段 (47 档 / 88 成就)</option>
+      <option value="p1">第一阶段 #01~#14 · 暖手与高产爽局 (33 项)</option>
+      <option value="p2">第二阶段 #15~#28 · 全球百花齐放 (31 项)</option>
+      <option value="p3">第三阶段 #29~#38 · 区域霸权与扩张 (13 项)</option>
+      <option value="p4">第四阶段 #39~#47 · 终极硬核殿堂 (11 项)</option>
+    </select>
+    <select id="ach-diff" class="select-ctrl">
+      <option value="all">全部难度</option>
+      <option value="1">★☆☆☆☆ (1 星)</option>
+      <option value="2">★★☆☆☆ (2 星)</option>
+      <option value="3">★★★☆☆ (3 星)</option>
+      <option value="4">★★★★☆ (4 星)</option>
+      <option value="5">★★★★★ (5 星)</option>
+    </select>
+    <select id="ach-flag" class="select-ctrl">
+      <option value="all">全部筛选</option>
+      <option value="todo">仅看未完成档</option>
+      <option value="done">仅看已完成档</option>
+      <option value="tweak">含建议改条件成就 (🔧)</option>
+      <option value="sl">可前序 S/L 省档 (💾)</option>
+    </select>
+    <span id="ach-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
+  </div>
+  <div class="table-wrap"><table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:52px">完成</th>
+        <th style="width:62px">顺位</th>
+        <th style="width:92px">难度</th>
+        <th style="width:170px">国家 / 路线</th>
+        <th style="width:66px">时长</th>
+        <th style="width:270px">本档打包成就（中文名 + ID）</th>
+        <th>实操策略与避坑提示</th>
+      </tr>
+    </thead>
+    <tbody id="ach-runs-tbody"></tbody>
+  </table></div>
+</div>
+
+<div id="ach-panel-progress" data-ach-panel="progress" hidden>
+  <section class="mech-section">
+    <h2>10 份成就脚本进度总览（64 / 152）</h2>
+    <span class="sec-en">Per-DLC Unlock Progress Verified Against Local Steam Cache</span>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>DLC / 版本包</th><th>成就脚本文件</th><th>已解锁</th><th>总数</th><th>剩余未解锁</th><th>状态</th></tr></thead>
+      <tbody id="ach-dlc-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="mech-section">
+    <h2>5 处天然路线分叉 S/L 点（47 档省至 42 档）</h2>
+    <span class="sec-en">5 Natural Mid/Late-Game Branch Saves Saving 5 Full Campaigns</span>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>国家</th><th>先玩路线（A 档）</th><th>后玩路线（B 档）</th><th>推荐分叉存档节点</th></tr></thead>
+      <tbody id="ach-sl-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="mech-section">
+    <h2>关键脚本核验与避坑发现</h2>
+    <span class="sec-en">Verified Script Edge Cases &amp; Shortcuts</span>
+    <ol id="ach-findings-list" style="line-height:1.8"></ol>
+  </section>
+</div>
+
+<div id="ach-panel-tweaks" data-ach-panel="tweaks" hidden>
+  <div class="callout tip" style="margin-bottom:14px">
+    <strong>说明</strong>：Victoria 3 允许在开启本地微调 Mod 的状态下正常解锁 Steam 成就。可新建本地 Mod 覆盖 <code>common/achievements/&lt;对应文件&gt;.txt</code>，微调下方成就的触发块，保留核心玩法体验、仅删去纯看脸随机或长时间挂机条件。
+  </div>
+  <div class="filter-bar">
+    <input id="ach-tw-search" class="input-ctrl" type="search" placeholder="搜索成就名称、ID 或脚本文件名…">
+    <select id="ach-tw-tier" class="select-ctrl">
+      <option value="all">全部建议修改项 (13 项)</option>
+      <option value="强烈建议（第一梯队）">第一梯队：强烈建议修改 (9 项)</option>
+      <option value="可选修改（第二梯队）">第二梯队：嫌繁琐可选修改 (4 项)</option>
+    </select>
+  </div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th style="width:48px">#</th><th style="width:120px">梯队</th><th style="width:170px">成就名与 ID</th><th style="width:190px">所属脚本文件</th><th>痛点原因（实查脚本）</th><th>建议改法</th></tr></thead>
+    <tbody id="ach-tweaks-tbody"></tbody>
+  </table></div>
+</div>'''
+    with open(os.path.join(DOCS_DIR, "achievements.html"), "w", encoding="utf-8") as f:
+        f.write(wrap_page("全成就通关路线图", "Victoria 3 1.15.3 剩余 88 项 Steam 成就 47 档随机化通关顺序表与 13 项改条件清单", "achievements.html", "achievements", main_html, stats, scripts=("assets/achievements-data.js",)))
+
+
 def main():
     treaty_articles = load_json("treaty_articles.json")
     pop_econ = load_json("pop_economy.json")
@@ -1143,6 +1280,7 @@ def main():
     events_jes = load_json("events_jes.json")
     econ_model = load_json("econ_model.json")
     metrics_data = load_json("metrics.json")
+    ach_data = load_json("achievements_roadmap.json")
 
     stats = {
         "jes": len(events_jes["jes"]),
@@ -1156,9 +1294,10 @@ def main():
         "total_links": metrics_data["stats"]["total_links"],
     }
 
-    compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, events_jes, econ_model, metrics_data)
+    compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, events_jes, econ_model, metrics_data, ach_data)
     build_index(stats)
     build_metrics_page(stats, metrics_data)
+    build_achievements_page(stats, ach_data)
     build_econ_model_page(stats)
     build_chapters(stats)
     build_ledgers_page(stats)
@@ -1171,7 +1310,7 @@ def main():
 
     with open(os.path.join(DOCS_DIR, ".nojekyll"), "w", encoding="utf-8") as f:
         f.write("")
-    print(f"SITE BUILD COMPLETE -> {DOCS_DIR} ({len(ALL_CHAPTERS)} chapters + 9 interactive hub pages)")
+    print(f"SITE BUILD COMPLETE -> {DOCS_DIR} ({len(ALL_CHAPTERS)} chapters + 10 interactive hub pages)")
 
 
 if __name__ == "__main__":

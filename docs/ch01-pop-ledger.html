@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>人口结构、自耕农账本、需求包与收支全拆解 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
   <meta name="description" content="逐项推导游戏内普通雇工与自耕农(Peasants)收支账本的每一行数字：工资、分红、受抚养人口年薪（dependent_wage/52）、自给产出、消费包 1–99、替代权重/痴迷/禁忌/名贵商品、五类税基、粮食安全与财富 102%/98% 红线。">
-  <link rel="stylesheet" href="assets/styles.css?v=20261226b">
-  <script defer src="assets/search-index.js?v=20261226b"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261226c">
+  <script defer src="assets/search-index.js?v=20261226c"></script>
   
-  <script defer src="assets/app.js?v=20261226b"></script>
-  <script defer src="assets/interactive.js?v=20261226b"></script>
+  <script defer src="assets/app.js?v=20261226c"></script>
+  <script defer src="assets/interactive.js?v=20261226c"></script>
 </head>
 <body data-page="chapter">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -39,7 +39,7 @@
   </div>
   <div class="nav-group">
     <div class="nav-caption">枢纽与交互工具</div>
-    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="metrics.html" class="nav-link"><span class="nav-dot" style="background:#b52b3b"></span><span>★ 核心数值与修正来源反查</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="metrics.html" class="nav-link"><span class="nav-dot" style="background:#b52b3b"></span><span>★ 核心数值与修正来源反查</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="achievements.html" class="nav-link"><span class="nav-dot" style="background:#1d6b6e"></span><span>★ 全成就通关路线图 (47档/88项)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
   </div>
   <div class="nav-group">
     <div class="nav-caption">六大支柱 · 十一章深度精讲</div>
@@ -84,7 +84,7 @@
   </div>
 </figure>
 <section id="pop-composition" class="mech-section"><h2>1.1 人口切分：劳动力与受抚养人口</h2><span class="sec-en">Workforce vs Dependents Split</span>
-<p>在《维多利亚 3》(1.15.3) 中，任意一个独立人群（Pop，由 <strong>州 × 建筑 × 职业 × 文化 × 宗教</strong> 唯一确定）按经济角色切分为两部分：<strong>劳动力（W）</strong> 与 <strong>受抚养人口（D）</strong>，总人数 <code>P = W + D</code>。</p>
+<p>在《维多利亚 3》中，任意一个独立人群（Pop，由 <strong>州 × 建筑 × 职业 × 文化 × 宗教</strong> 唯一确定）按经济角色切分为两部分：<strong>劳动力（W）</strong> 与 <strong>受抚养人口（D）</strong>，总人数 <code>P = W + D</code>。</p>
 <ul>
   <li><strong>基准劳动力占比</strong>：默认 <code>25%</code>（即 25% 劳动力 + 75% 受抚养人口）。例外：<strong>贵族</strong>为 <code>20%</code>，<strong>奴隶</strong>为 <code>50%</code>。</li>
   <li><strong>妇女权利法目标占比（在基准之上叠加）</strong>：
@@ -106,7 +106,7 @@
 
 <div class="table-wrap"><table class="data-table">
   <thead>
-    <tr><th style="width:17%">账本收入项</th><th style="width:28%">精确公式（该 Pop 每周 £）</th><th>符号定义与 1.15.3 常数口径</th></tr>
+    <tr><th style="width:17%">账本收入项</th><th style="width:28%">精确公式（该 Pop 每周 £）</th><th>符号定义与常数口径</th></tr>
   </thead>
   <tbody>
     <tr>
@@ -161,11 +161,11 @@
   在工业早期工资偏低时直接从「童工」切「强制初等教育」，该家庭免税现金流立刻减少 <code>£8.65 / 周 (-9.9%)</code>，往往导致底层 SoL 立刻跌 1 级。
 </div>
 </section><section id="pop-taxes" class="mech-section"><h2>1.3 五类税收如何影响人口收入与支出</h2><span class="sec-en">How All 5 Tax Types Affect Pop Income, Expenses &amp; Expected SoL</span>
-<p>税收直接从 Pop 每周账本扣除，分为<strong>定额人头/土地税</strong>、<strong>比例收入/分红税</strong>与<strong>嵌入式消费税</strong>三大形态。下表统一按单个 Pop 群体每周 £ 列出扣税公式与 1.15.3 五大税法精确税率：</p>
+<p>税收直接从 Pop 每周账本扣除，分为<strong>定额人头/土地税</strong>、<strong>比例收入/分红税</strong>与<strong>嵌入式消费税</strong>三大形态。下表统一按单个 Pop 群体每周 £ 列出扣税公式与五大税法精确税率：</p>
 
 <div class="table-wrap"><table class="data-table">
   <thead>
-    <tr><th>税种</th><th>每周扣税公式（单个 Pop £/周）</th><th>纳税对象</th><th>1.15.3 税法数值（极低 → 极高五档）</th></tr>
+    <tr><th>税种</th><th>每周扣税公式（单个 Pop £/周）</th><th>纳税对象</th><th>五大税法数值（极低 → 极高五档）</th></tr>
   </thead>
   <tbody>
     <tr>
@@ -184,7 +184,7 @@
       <td><strong>③ 所得税</strong></td>
       <td><code>T<sub>inc</sub> = I<sub>wage</sub> × τ<sub>inc</sub></code></td>
       <td>所有领工资的劳动力</td>
-      <td>人头税制 <code>5%–15%</code>；比例税制 <code>10%–30%</code>；累进税制 <code>10%–20%</code>。<strong>仅征工资，免征受抚养收入、分红与自给产出！</strong></td>
+      <td>人头税制 <code>5%–15%</code>；比例税制 <code>10%–30%</code>；累进税制 <code>10%–20%</code>。<strong>仅征工资，免征受抚养收入、分红与自给产出。</strong></td>
     </tr>
     <tr>
       <td><strong>④ 分红税</strong></td>
@@ -203,7 +203,7 @@
 
 <ul>
   <li><strong>税级对预期生活水平的额外惩罚（隐形激进源）</strong>：除直接抽走现金外，五档全国税级还会直接改动各阶层预期 SoL（极低 <code>-1/-2/-3</code>、低 <code>-0.5/-1/-1.5</code>、中 <code>0</code>、高 <code>+1.5/+2.5/+3.5</code>、极高 <code>+3/+5/+7</code>，依次对应下/中/上层）并缩放政府合法性（<code>+10 / +5 / 0 / -10 / -20</code>）。</li>
-  <li><strong>未征收税款 vs 税收浪费（不会帮百姓省钱！）</strong>：州征税能力不足（每 1 点征税能力覆盖 <code>10,000</code> 人）或动乱导致的税收浪费，均只减少国库实收，<strong>Pop 账本依然按 100% 税率全额扣款</strong>，差额直接蒸发销毁。</li>
+  <li><strong>未征收税款 vs 税收浪费（不会帮百姓省钱）</strong>：州征税能力不足（每 1 点征税能力覆盖 <code>10,000</code> 人）或动乱导致的税收浪费，均只减少国库实收，<strong>Pop 账本依然按 100% 税率全额扣款</strong>，差额直接蒸发销毁。全部征税能力与税收效率修正来源见 <a href="metrics.html#tax_capacity"><strong>核心数值反查器 → 征税能力</strong></a>。</li>
 </ul>
 </section><section id="subsistence-vs-wage" class="mech-section"><h2>1.4 自耕农家庭 vs 普通雇工家庭核心账本对比</h2><span class="sec-en">Subsistence Peasants vs Wage Laborers Household Comparison</span>
 <p>自耕农与普通工厂雇工的经济表现差异，集中体现为三点：<strong>① 自耕农 95% 生活需求靠每名劳动力每年 £4（农奴 £3）的非货币自给产出满足，市场消费仅为常人的 5%，抗物价波动极强；② 脱离土地税制后几乎不贡献税收与工业品市场需求；③ 庄园持有自给农会将其再投资效率最高腰斩 -50%，因此工业化中后期必须拆光自给农。</strong></p>
@@ -263,7 +263,7 @@
   <li><strong>Wealth 1–99 基准消费包</strong>：<code>00_buy_packages.txt</code> 定义了每 <code>1.0</code> 份消费单位在各财富等级下每个需求组 <code>N</code> 的基准英镑预算 <code>B<sub>N</sub>(w)</code>（如 <code>wealth_10</code> 总额 <strong>£355</strong>，<code>wealth_11</code> <strong>£392</strong>，<code>wealth_20</code> <strong>£921</strong>；全表见 <a href="pop-economy.html">消费包 1–99 矩阵</a>）。Pop 在需求组 <code>N</code> 的周基准预算为：<code>E<sub>N</sub> = U × B<sub>N</sub>(w) × c<sub>pop</sub></code>（<code>c<sub>pop</sub></code> 自耕农为 0.05，其余为 1.0）。</li>
 </ul>
 
-<h4>2) 需求组内部「商品替代」四步完整公式（1.15.3 源码逻辑）</h4>
+<h4>2) 需求组内部「商品替代」四步完整公式</h4>
 <p>先明确两个极易混淆的口径：① 替代权重依据的是本国所属<strong>「共同市场（Market）」层级的卖单总量 <code>S<sub>g</sub></code></strong>（并非单州本地卖单）；② 公式里的<strong>基准价 <code>P<sub>g,base</sub></code> 是商品固定的基础定价</strong>（如谷物 £20、鱼 £20、肉 £30，见 <a href="ledgers.html#goods">54 商品表</a>），<strong>不是</strong>实时波动的市场价。</p>
 
 <div class="formula-box">
@@ -286,7 +286,7 @@
 
 <h4>3) 文化痴迷、宗教禁忌与名贵商品的精确作用（含“预算匀出”机制）</h4>
 <div class="table-wrap"><table class="data-table">
-  <thead><tr><th>机制</th><th>对消费包各需求组预算 <code>E<sub>N</sub></code> 的影响</th><th>对组内替代乘数 <code>μ<sub>g</sub></code> 与份额的影响</th><th>其他 1.15.3 常数</th></tr></thead>
+  <thead><tr><th>机制</th><th>对消费包各需求组预算 <code>E<sub>N</sub></code> 的影响</th><th>对组内替代乘数 <code>μ<sub>g</sub></code> 与份额的影响</th><th>其他核心常数</th></tr></thead>
   <tbody>
     <tr>
       <td><strong>文化痴迷</strong></td>
@@ -319,7 +319,7 @@
   <li><code>E<sub>strata</sub></code>（<strong>阶层基础预期</strong>）：下层 <code>5</code>、中层 <code>10</code>、上层 <code>15</code>。</li>
   <li><code>5 × L<sub>lit</sub> × k<sub>sub</sub></code>（<strong>识字率抬升项</strong>）：识字率 <code>L<sub>lit</sub> ∈ [0, 1]</code> 每满 100% 固定抬高 <code>+5</code> 预期 SoL；但<strong>自耕农享有 <code>k<sub>sub</sub> = 0.25</code> 折减</strong>（满识字最多仅 +1.25，因此自耕农远比工厂工人安贫乐道）。</li>
   <li><code>Δ<sub>tax</sub></code>（<strong>税级修正</strong>）：极低税 <code>-1 / -2 / -3</code>，高税 <code>+1.5 / +2.5 / +3.5</code>，极高税 <code>+3 / +5 / +7</code>（下/中/上层）。</li>
-  <li><code>m<sub>state</sub></code>（<strong>州修正</strong>）：已整合州 <code>1.0</code>，<strong>未整合州 <code>0.67</code>（-33%）</strong>。当实际 SoL 低于预期 SoL 时，Pop 每月按差值持续转化为激进分子（<code>0.3%/月 × 差值</code>），同时在工作满意度中扣分（<code>3 × (SoL - E<sub>SoL</sub>)</code>）。</li>
+  <li><code>m<sub>state</sub></code>（<strong>州修正</strong>）：已整合州 <code>1.0</code>，<strong>未整合州 <code>0.67</code>（-33%）</strong>。当实际 SoL 低于预期 SoL 时，Pop 每月按差值持续转化为激进分子（<code>0.3%/月 × 差值</code>），同时在工作满意度中扣分（<code>3 × (SoL - E<sub>SoL</sub>)</code>）。全部预期生活水平与激进/效忠修正来源见 <a href="metrics.html#expected_sol_radicals"><strong>核心数值反查器 → 预期生活水平</strong></a>。</li>
 </ul>
 
 <h4>2) 识字率增长、科研上限与生育惩罚</h4>
@@ -334,7 +334,7 @@
   月新增某职业资质人数 = 0.0003 × W × 职业资质潜力分 × ( 1 + 接纳度资质修正 + 州法令修正 )
 </div>
 <ul>
-  <li><strong>公民权法接纳度资质惩罚（1.15.3 源码实锤）</strong>：低接纳度文化的资质增速惩罚由公民权法统一施加——<strong>暴力对抗 <code>-50%</code>、文化抹除 <code>-30%</code>、公开歧视 <code>-10%</code></strong>（二等公民与完全接纳 <code>0%</code>）。</li>
+  <li><strong>公民权法接纳度资质惩罚</strong>：低接纳度文化的资质增速惩罚由公民权法统一施加——<strong>暴力对抗 <code>-50%</code>、文化抹除 <code>-30%</code>、公开歧视 <code>-10%</code></strong>（二等公民与完全接纳 <code>0%</code>）。全部教育获取与职业资质修正来源见 <a href="metrics.html#literacy_education"><strong>核心数值反查器 → 教育与资质</strong></a>。</li>
   <li><strong>各职业差异化门槛</strong>：例如工程师要求非农奴且识字率 &gt; 20%（技工 ×5、职员 ×4 飞速晋升），军官要求高接纳度或现役军人晋升——完整分职业资格矩阵与 10% 比例锁详见 <a href="ch02-wages-hiring.html#hiring-engine">第二章 2.3</a>。</li>
 </ul>
 </section><section id="wealth-sol-growth" class="mech-section"><h2>1.7 财富升降红线 (102%/98%)、粮食安全饥荒与人口增长曲线</h2><span class="sec-en">Wealth Progression, Food Security, Famine &amp; Demographic Curve</span>
@@ -358,7 +358,7 @@
 
 <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
   <strong style="font-size:13.5px">关联速查与实算工具：</strong>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="pop-economy.html" class="btn-pill">Pop &amp; 自耕农账本对比实算器</a><a href="econ-model.html" class="btn-pill">1.15.3 需求替代与名贵商品评级</a><a href="ledgers.html#pop_types" class="btn-pill">15 大职业收支参数全表</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="pop-economy.html" class="btn-pill">Pop &amp; 自耕农账本对比实算器</a><a href="metrics.html#tax_capacity" class="btn-pill">核心数值反查：征税能力 / 教育资质 / 预期SoL</a><a href="econ-model.html" class="btn-pill">需求替代与名贵商品评级</a><a href="ledgers.html#pop_types" class="btn-pill">15 大职业收支参数全表</a></div>
 </div>
 <nav class="ch-pager"><a href="index.html" class="btn-pill">← 返回总览首页</a><a href="ch02-wages-hiring.html" class="btn-pill">02 · 工资定价、职业资格、雇佣闭环与炼钢算例 →</a></nav></div>
         <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#pop-composition">1.1 人口切分：劳动力与受抚养人口</a><a href="#pop-income-ledger">1.2 Pop 每周收入账本逐项公式（统一基准：单个 Pop 群体每周 £）</a><a href="#pop-taxes">1.3 五类税收如何影响人口收入与支出</a><a href="#subsistence-vs-wage">1.4 自耕农家庭 vs 普通雇工家庭核心账本对比</a><a href="#pop-needs-prestige">1.5 消费单位、需求包组成与商品替代完整数学公式</a><a href="#literacy-qualifications">1.6 识字率、预期生活水平、职业资质与人口晋升</a><a href="#wealth-sol-growth">1.7 财富升降红线 (102%/98%)、粮食安全饥荒与人口增长曲线</a><a href="#redlines-strip">本章关键红线</a></div></aside>
