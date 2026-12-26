@@ -601,7 +601,7 @@
 
       if (!ledgerCache[curTab.id]) {
         tbody.innerHTML = `<tr><td colspan="${curTab.cols.length}" style="text-align:center;padding:24px;color:var(--ink-muted)">正在加载分片数据…</td></tr>`;
-        await loadScriptOnce(`assets/ledgers/${curTab.id}.js`);
+        await loadScriptOnce(`assets/ledgers/${curTab.id}.js?v=20261226b`);
       }
 
       const rawRows = ledgerCache[curTab.id] || [];

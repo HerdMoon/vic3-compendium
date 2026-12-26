@@ -60,7 +60,19 @@ for tid in tab_ids:
     lp = os.path.join(DOCS_DIR, "assets", "ledgers", f"{tid}.js")
     if not os.path.exists(lp):
         errors.append(f"Missing ledger JS chunk for tab: {tid}")
-print(f"Verified {len(tab_ids)} ledger tabs & JS chunks.")
+        continue
+    raw = open(lp, encoding="utf-8").read().strip()
+    prefix = f'window.__VIC3_LEDGER_REGISTER__("{tid}",'
+    if not (raw.startswith(prefix) and raw.endswith(");")):
+        errors.append(f"Malformed JS wrapper in {tid}.js (missing closing );)")
+    else:
+        try:
+            payload = json.loads(raw[len(prefix):-2])
+            if not isinstance(payload, list) or len(payload) == 0:
+                errors.append(f"Empty ledger payload in {tid}.js")
+        except Exception as ex:
+            errors.append(f"Invalid JSON payload in {tid}.js: {ex}")
+print(f"Verified {len(tab_ids)} ledger tabs & JS chunks (wrapper + JSON payload).")
 
 # Verify events_jes cross-link stats for top countries
 ej = json.load(open(os.path.join(DATA_DIR, "events_jes.json"), encoding="utf-8"))

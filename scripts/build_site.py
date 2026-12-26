@@ -25,7 +25,7 @@ from graph_data import GRAPH_BUNDLE
 from svg_diagrams import CHAPTER_DIAGRAMS, build_home_svg
 
 ALL_CHAPTERS = CHAPTERS_1_5 + CHAPTERS_6_10
-ASSET_VER = "v=20261226a"
+ASSET_VER = "v=20261226b"
 
 
 def load_json(name):
@@ -33,11 +33,11 @@ def load_json(name):
         return json.load(f)
 
 
-def write_js(path, prefix, obj):
+def write_js(path, prefix, obj, suffix=";\n"):
     with open(path, "w", encoding="utf-8") as f:
         f.write(prefix)
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
-        f.write(";\n")
+        f.write(suffix)
 
 
 def build_sidebar(active_slug, stats):
@@ -167,7 +167,7 @@ def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, event
             "cap_lbl": cap_s,
             "factors_brief": brief[:120] + ("…" if len(brief) > 120 else ""),
         })
-    write_js(os.path.join(LEDGERS_JS_DIR, "treaty_articles.js"), 'window.__VIC3_LEDGER_REGISTER__("treaty_articles",', ta_rows)
+    write_js(os.path.join(LEDGERS_JS_DIR, "treaty_articles.js"), 'window.__VIC3_LEDGER_REGISTER__("treaty_articles",', ta_rows, ");\n")
 
     ci_rows = []
     for c in ideo_igs["character_ideologies"]:
@@ -177,10 +177,10 @@ def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, event
             "req_techs_s": "、".join(c["req_techs"]) or "无",
             "stances": (c["stances"][:140] + "…") if len(c["stances"]) > 140 else (c["stances"] or "无特殊法律立场"),
         })
-    write_js(os.path.join(LEDGERS_JS_DIR, "character_ideologies.js"), 'window.__VIC3_LEDGER_REGISTER__("character_ideologies",', ci_rows)
+    write_js(os.path.join(LEDGERS_JS_DIR, "character_ideologies.js"), 'window.__VIC3_LEDGER_REGISTER__("character_ideologies",', ci_rows, ");\n")
 
     pt_rows = [{**p, "paid_lbl": "私营发薪" if p["paid_private_wage"] else "纯分红/无薪"} for p in pop_econ["pop_types"]]
-    write_js(os.path.join(LEDGERS_JS_DIR, "pop_types.js"), 'window.__VIC3_LEDGER_REGISTER__("pop_types",', pt_rows)
+    write_js(os.path.join(LEDGERS_JS_DIR, "pop_types.js"), 'window.__VIC3_LEDGER_REGISTER__("pop_types",', pt_rows, ");\n")
 
     ig_rows = [{
         "id": g["id"], "zh": g["zh"], "en": g["en"],
@@ -188,10 +188,10 @@ def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, event
         "char_ideos_s": "、".join(g["character_ideologies"]),
         "traits_s": "、".join(g["traits"]),
     } for g in ideo_igs["interest_groups"]]
-    write_js(os.path.join(LEDGERS_JS_DIR, "interest_groups.js"), 'window.__VIC3_LEDGER_REGISTER__("interest_groups",', ig_rows)
+    write_js(os.path.join(LEDGERS_JS_DIR, "interest_groups.js"), 'window.__VIC3_LEDGER_REGISTER__("interest_groups",', ig_rows, ");\n")
 
     for k, rows in ledgers.items():
-        write_js(os.path.join(LEDGERS_JS_DIR, f"{k}.js"), f'window.__VIC3_LEDGER_REGISTER__("{k}",', rows)
+        write_js(os.path.join(LEDGERS_JS_DIR, f"{k}.js"), f'window.__VIC3_LEDGER_REGISTER__("{k}",', rows, ");\n")
 
     write_js(os.path.join(ASSETS_DIR, "pop-economy-data.js"), "window.__VIC3_POP_ECONOMY__=", pop_econ)
     write_js(os.path.join(ASSETS_DIR, "glossary-data.js"), "window.__VIC3_GLOSSARY__=", glossary)
