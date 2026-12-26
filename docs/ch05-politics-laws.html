@@ -83,14 +83,35 @@
     </svg>
   </div>
 </figure>
-<section id="ig-thresholds" class="mech-section"><h2>5.1 利益集团滞回红线、满意度模型与合法性五档全表</h2><span class="sec-en">IG Clout Hysteresis, Approval Math &amp; 5-Tier Legitimacy Table</span>
+<section id="ig-thresholds" class="mech-section"><h2>5.1 人群政治参与、政治力量、IG 滞回线与合法性五档全表</h2><span class="sec-en">Pop Political Engagement, Political Strength, IG Hysteresis &amp; Legitimacy</span>
+<h4 id="pop-political-power">1) 人群的「政治参与度」与「政治力量」完整计算</h4>
+<p>并非所有人口都能影响国家政治：一个 Pop 中只有<strong>「政治活跃 (Politically Active)」</strong>的那部分成员才会把自己的政治力量投给利益集团，其余成员归为<strong>「政治不活跃 (Politically Inactive)」</strong>（不产生任何 IG 影响力）。</p>
+<div class="formula-box">
+  ① 政治参与率：<code>E<sub>pol</sub> = clamp( ( e<sub>base</sub> + e<sub>lit</sub> × L<sub>lit</sub> ) × m<sub>eng</sub>, 0, 1 )</code><br>
+  ② 财富政治力量：<code>PS<sub>wealth</sub> = 活跃人数 × f<sub>PS</sub>(w) × ( 1 + m<sub>state</sub> + m<sub>acc</sub> + m<sub>other</sub> )</code><br>
+  ③ 利益集团影响力：<code>Clout<sub>IG</sub> = ( Σ PS<sub>wealth→IG</sub> + PS<sub>votes→IG</sub> ) / 全国总政治力量</code>
+</div>
+<ul>
+  <li><strong>各职业政治参与参数（<code>e<sub>base</sub> + e<sub>lit</sub> × 识字率</code>，1.15.3 源码）</strong>：
+    <ul>
+      <li><strong>资本家 / 贵族 / 学者 / 军官</strong>：<code>0.70 + 0.30 × L<sub>lit</sub></code>（即便 0% 识字也有 70% 参与政治，天生的政治精英）；</li>
+      <li><strong>工程师</strong>：<code>0.50 + 1.00 × L<sub>lit</sub></code>（50% 识字即 100% 全员参政）；<strong>官僚 / 教士</strong>：<code>0.50 + 0.50 × L<sub>lit</sub></code>；</li>
+      <li><strong>农民</strong>：<code>0.40 + 0.40 × L<sub>lit</sub></code>；<strong>店主</strong>：<code>0.30 + 0.60 × L<sub>lit</sub></code>；<strong>技工</strong>：<code>0.25 + 0.60 × L<sub>lit</sub></code>；</li>
+      <li><strong>职员 / 军人</strong>：<code>0.20 + 0.60 × L<sub>lit</sub></code>；<strong>劳工</strong>：<code>0.10 + 0.70 × L<sub>lit</sub></code>；<strong>自耕农</strong>：<strong><code>0.10 + 0.50 × L<sub>lit</sub></code></strong>（0% 识字仅 10% 参政，90% 政治冷漠！）。</li>
+    </ul>
+    外部乘数 <code>m<sub>eng</sub></code>：<strong>轻度饥饿 +25% / 重度饥饿 +75%</strong>；研究<strong>「政治鼓动」科技 ×1.5</strong>（瞬间唤醒全国底层参政！）。
+  </li>
+  <li><strong>财富基数与地域/接纳修正</strong>：<code>f<sub>PS</sub>(w)</code> 按财富等级 <code>w</code> 查 <code>00_buy_packages.txt</code>（如 Wealth 10 仅 <code>1.5</code>、Wealth 20 达 <code>18</code>、Wealth 30 飙升，富豪单人政治力量是穷人的数十倍）；<strong>首都州 <code>+25%</code></strong>，<strong>未整合州 <code>-50%</code></strong>；公民权法对低接纳度文化扣减政治力量（如民族至上 <code>-40% / -30% / -20% / -10% / +20%</code>）；有选举法时再叠加各政党按选票获得的<strong>选票政治力量 <code>PS<sub>votes</sub></code></strong>。</li>
+</ul>
+
+<h4>2) 利益集团强权 / 边缘滞回红线与满意度区间</h4>
 <ul>
   <li><strong>强权集团 (Powerful)</strong>：影响力 <code>&gt; 20%</code> 晋升强权，跌破 <code>18%</code> 失去强权（2% 滞回）。强权集团特质效果 <strong>翻倍 (+100%)</strong>，但强权在野固定 <code>-1</code> 满意度。</li>
   <li><strong>边缘化集团 (Marginalized)</strong>：不在阁且影响力 <code>&lt; 4%</code> 跌入边缘，升破 <code>5%</code> 解除边缘（特质减半 -50%、无法入阁）。例外：在有选举制的国家，若受 <code>≥ 3%</code> 人口支持可加入政党脱边缘（跌破 <code>2%</code> 失去此豁免）。</li>
   <li><strong>满意度区间 [-20, +20]</strong>：现行法律总评锁在 <code>[-5, +5]</code>；效忠/激进满 100% 分别为 <code>+15 / -15</code>；刚改法记忆持续 <strong>60 个月</strong>（普通 ±5 / 立场差≥2 ±10 / ≥3 ±20）；特质档位 <code>+5 开心 / +10 效忠 / -5 不满 / -10 愤怒</code>（2 点粘性防横跳）。</li>
 </ul>
 
-<h4>政府合法性 (Legitimacy) 五档全表（1.15.3 实机档位）</h4>
+<h4>3) 政府合法性 (Legitimacy) 五档全表（1.15.3 实机档位）</h4>
 <div class="table-wrap"><table class="data-table">
   <thead><tr><th>合法性区间</th><th>档位名称</th><th>立法与激进/效忠核心效果</th></tr></thead>
   <tbody>
@@ -174,7 +195,7 @@
   <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="ledgers.html#political_movements" class="btn-pill">41 政治运动与对应人物意识形态全表</a><a href="ledgers.html#laws" class="btn-pill">148 条法律与机构修正全表</a><a href="ch06-character-ideology.html" class="btn-pill">人物意识形态生成概率详解</a></div>
 </div>
 <nav class="ch-pager"><a href="ch04-buildings-finance.html" class="btn-pill">← 04 · 建筑利润去向、所有权、公司、建造与财政</a><a href="ch06-character-ideology.html" class="btn-pill">06 · 人物系统与意识形态几率机制全解 →</a></nav></div>
-        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#ig-thresholds">5.1 利益集团滞回红线、满意度模型与合法性五档全表</a><a href="#movements-civilwar">5.2 核心专题：政治运动全生命周期（产生 → 发展 → 影响阶层与 IG → 演变为叛乱）</a><a href="#law-enactment">5.3 立法三阶段检定、四类结果精确区分与条约立法承诺</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#ig-thresholds">5.1 人群政治参与、政治力量、IG 滞回线与合法性五档全表</a><a href="#movements-civilwar">5.2 核心专题：政治运动全生命周期（产生 → 发展 → 影响阶层与 IG → 演变为叛乱）</a><a href="#law-enactment">5.3 立法三阶段检定、四类结果精确区分与条约立法承诺</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
       </div>
     </main>
   </div>

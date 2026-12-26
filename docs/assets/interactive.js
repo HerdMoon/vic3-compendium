@@ -1116,7 +1116,7 @@
         const depShare = totalIncome > 0 ? (depIncome / totalIncome) * 100 : 0;
         const peasantNote =
           p.id === "peasants"
-            ? `<div style="margin-top:6px;padding:6px 8px;background:rgba(29,107,110,0.08);border-radius:6px;font-size:12px"><strong>自耕农机制提示：</strong>自耕农市场消费倍率仅 <code>5%</code>（95% 生活需求由自给农建筑 <code>building_subsistence_output_add = 4/3</code> 内部抵扣），且仅缴土地税、识字率预期 SoL 仅 ×0.25。</div>`
+            ? `<div style="margin-top:6px;padding:6px 8px;background:rgba(29,107,110,0.08);border-radius:6px;font-size:12px"><strong>自耕农机制提示：</strong>自耕农市场消费倍率仅 <code>5%</code>；另有每名劳动力每年 <strong>£4（农奴/劳役 £3，本周折算 £${((W * 4) / 52).toFixed(2)}）</strong>的非货币自给实物产出（不归属建筑营收、免征所得税），且仅缴土地税、识字率预期 SoL 仅 ×0.25。</div>`
             : "";
 
         outEl.innerHTML = `

@@ -151,7 +151,7 @@
 <p>工厂利润爆表却招不到人，100% 由以下四条源码硬规则控制：</p>
 <ol>
   <li><strong>动态周雇佣速率（1% → 10%）</strong>：每周最少招满编的 <code>1%</code>，最多 <code>10%</code>。招人成功则下周上限 +1%，失败则 -1% 并触发 <code>4 周冷却</code>（除非期间加薪或调率）。</li>
-  <li><strong>职业比例锁（Employment Proportionality = 10% / 30%）</strong>：<code>EMPLOYMENT_PROPORTIONALITY_LIMIT = 0.1</code>！若工程师雇佣率是 <code>20%</code>，而劳工已达 <code>30%</code>，二者之差达到 10%，<strong>工厂立刻停招劳工直到工程师补齐</strong>；若比例差扩大到 <code>30%</code>，多出的职业甚至会被强制解雇！只有自耕农豁免。</li>
+  <li><strong>职业比例锁（10% / 30%）与自耕农豁免</strong>：不同职业的雇佣率差值达到 <code>10%</code> 时，工厂立刻停招领先职业（如工程师雇佣率 20%、劳工达 30% 即停招劳工）；差值达 <code>30%</code> 时甚至强制解雇多余职业。<strong>自耕农例外</strong>：自给农建筑享有两项特权——① <strong>始终允许吸纳失业者</strong>（不受常规建筑利润率 ≥15% 扩招红线限制），② <strong>豁免 10% 职业比例锁</strong>（农地里多少自耕农都能直接进出，不会互相卡死）。</li>
   <li><strong>在职挖人门槛（+10% 涨薪）</strong>：从失业或自耕农抽人几乎无阻力；但从<strong>其他在职建筑挖人</strong>，新岗位预计综合收入（工资 + <code>2.0×</code> 预估分红）必须比原岗位高出至少 <code>+10%</code>！</li>
   <li><strong>职业资格（Qualifications）精确条件矩阵（破除「全职业统一 ×0.1 文化惩罚」误解）</strong>：不同高阶职业在 <code>common/pop_types/*.txt</code> 中的门槛各不相同，并非一刀切：
     <div class="table-wrap"><table class="data-table">

@@ -266,11 +266,18 @@ def build_chapters(stats):
             toc_links.append(f'<a href="#{s["id"]}">{escape(s["title"])}</a>')
             secs_html.append(f'<section id="{s["id"]}" class="mech-section"><h2>{escape(s["title"])}</h2><span class="sec-en">{escape(s["en"])}</span>{wrap_tables(s["html"])}</section>')
         toc_links.append('<a href="#redlines-strip">本章关键红线</a>')
-        toc_links.append('<a href="#discussion-box">实战排障专栏</a>')
+        has_disc = bool(ch.get("discussion") and ch["discussion"].get("html"))
+        if has_disc:
+            toc_links.append('<a href="#discussion-box">实战排障专栏</a>')
 
         redlines_html = "".join(
             f'<div class="redline-item"><div class="redline-val">{escape(v)}</div><h4>{escape(t)}</h4><p>{escape(d)}</p></div>'
             for v, t, d in ch["redlines"]
+        )
+        disc_html = (
+            f'<section id="discussion-box" class="discussion-card"><h2>{escape(ch["discussion"]["title"])}</h2>{ch["discussion"]["html"]}</section>'
+            if has_disc
+            else ""
         )
         qlinks = "".join(f'<a href="{href}" class="btn-pill">{escape(lbl)}</a>' for lbl, href in ch["quick_links"])
         prev_ch = ALL_CHAPTERS[i - 1] if i > 0 else None
@@ -296,7 +303,7 @@ def build_chapters(stats):
 {svg_html}
 {"".join(secs_html)}
 <section id="redlines-strip"><div class="redline-strip">{redlines_html}</div></section>
-<section id="discussion-box" class="discussion-card"><h2>{escape(ch["discussion"]["title"])}</h2>{ch["discussion"]["html"]}</section>
+{disc_html}
 <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
   <strong style="font-size:13.5px">关联速查与实算工具：</strong>
   <div style="display:flex;flex-wrap:wrap;gap:8px">{qlinks}</div>
