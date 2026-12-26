@@ -671,7 +671,7 @@ CHAPTERS_1_5 = [
 <h4>4) 海峡不满与外交催化剂</h4>
 <ul>
   <li><strong>海峡依赖度</strong>：当某国经由该海峡的国际贸易货值达到其年 GDP 的 <code>25%</code> 时，依赖度计为满额 <code>100</code>。依赖度达到 <code>≥ 5</code> 即开始产生<strong>海峡不满 (Strait Grievance)</strong>，每日持续削减双方关系直至对应档位下限：低费 <code>20</code>、中费 <code>0</code>、高费 <code>-20</code>、禁止军事通行 <code>0</code>、完全关闭 <code>-50</code>。</li>
-  <li><strong>外交催化剂 (<a href="glossary.html?q=concept_diplomatic_catalyst">Diplomatic Catalyst</a>)</strong>：外交催化剂是引擎用来通知 AI 国家<strong>重算外交态度、调整战略目标或催生游说团</strong>的触发事件。一旦控制国完全关闭海峡，对高依赖国家会立刻触发<strong>「海峡关闭」外交催化剂</strong>，驱动 AI 转向敌对态度、以 <code>10%</code>（若封锁方国际地位更高则提高至 <code>20%</code>）概率催生反对封锁方的政治游说团，并可能借助 <a href="ch07-treaties.html#naval-threat">海军威胁</a> 发起强迫重开海峡的条约博弈。</li>
+  <li><strong>外交诱因（<a href="glossary.html?q=concept_diplomatic_catalyst">官方词条</a>，亦称外交催化剂）</strong>：外交诱因是引擎用来通知 AI 国家<strong>重算外交态度、调整战略目标或催生游说团</strong>的触发事件（详见 <a href="ch07-treaties.html#relations-attitudes">第七章 7.2</a>）。一旦控制国完全关闭海峡，对高依赖国家会立刻触发<strong>「海峡关闭」外交诱因</strong>，驱动 AI 转向敌对态度、以 <code>10%</code>（若封锁方国际地位更高则提高至 <code>20%</code>）概率催生反对封锁方的政治游说团，并可能借助 <a href="ch07-treaties.html#naval-threat">海军威胁</a> 发起强迫重开海峡的条约博弈。</li>
 </ul>
 
 <h4>5) 海盗劫掠机制</h4>
