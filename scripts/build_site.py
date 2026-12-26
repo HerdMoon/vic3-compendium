@@ -200,7 +200,9 @@ def compile_assets(treaty_articles, pop_econ, ideo_igs, ledgers, glossary, event
 
     # Build Rich Global Ctrl+K Search Index with exact-row deep links & Chinese aliases
     search = [
-        {"title": "★ 1.15.3 建筑闭环产出与名贵商品评测 (鲲鹏鸭列昂惕夫模型)", "sub": "61 建筑闭环人均 + 8大稀缺资源(含铜) + 41大类/76种名贵商品双轨梯队", "kind": "专属工具", "href": "econ-model.html", "kw": "鲲鹏鸭 菜鸡仓鼠轮 大经济模型 建筑产出 闭环 人均GDP 名贵商品 威望商品 铜矿 电子厂 汽车 武器厂 烟草 牛消费"},
+        {"title": "★ 1.15.3 建筑闭环产出与名贵商品评测 (鲲鹏鸭列昂惕夫模型)", "sub": "大经济理论、研讨会讨论精华、61 建筑闭环人均 + 8大资源(含铜) + 41大类/76种名贵商品双轨梯队", "kind": "专属工具", "href": "econ-model.html", "kw": "鲲鹏鸭 菜鸡仓鼠轮 大经济模型 建筑产出 闭环 人均GDP 名贵商品 威望商品 铜矿 电子厂 汽车 武器厂 烟草 牛消费"},
+        {"title": "理论与研讨精华：大经济模型、生产方式五铁律与「牛消费」", "sub": "通解+特解、黄色炸药、丝绸削弱经济、FW电子厂/电话机、大战略游戏玩梗澄清与 1.15.3 四大巨变", "kind": "经济模型专题", "href": "econ-model.html#theory", "kw": "大经济模型 通解 特解 黄色炸药 丝绸削弱 电话机 电子厂 大战略游戏 牛消费 住友 金属矿业财团 电动卷烟机 离心分晶机 鲲鹏鸭 菜鸡仓鼠轮"},
+        {"title": "双周期选型：前期百建回报、烧油 vs 省油电发、6-7槽终极公司骨架", "sub": "13消费组牛消费Δ矩阵 + 1836–1875建造力回报TOP7 + 柴油切电发灵敏度 + 1.15.3 生产方式铁律", "kind": "经济模型专题", "href": "econ-model.html#needs", "kw": "公司槽 选公司 烧油 省油 柴油发动机 电力发动机 建造力回报 商船 外贸流 住友 金属矿业财团 严禁事项"},
         {"title": "★ 国家事件与日志关联查看器 (449日志 / 2,407事件)", "sub": "按 193 个国家检索日志/事件/决议及双向触发链与条件引用", "kind": "专属工具", "href": "events.html", "kw": "事件 日志 决议 国家 关联 明治 鸦片 太平天国 法国 美国 俄国 义和团"},
         {"title": "★ 外交条约意愿模拟器 (1.15.3 全公式)", "sub": "实时演练草案校验、互斥检查、15年资金基数增量、50年断崖、续签与海军威胁", "kind": "专属工具", "href": "treaty-calc.html", "kw": "条约 意愿 接受度 续签 恶名 义务 海军威胁 公平度 杠杆"},
         {"title": "★ Pop / 自耕农收支账本实算器 & 消费包 1–99 矩阵", "sub": "精确对比自耕农与普通雇工家庭账本、受扶养/受抚养收入、需求包替代与 102%/98% 升降", "kind": "专属工具", "href": "pop-economy.html", "kw": "人口 收支 账本 自耕农 受抚养 受扶养 消费包 需求包 税收 wealth_10 wealth_20 sol 工资"},
@@ -406,42 +408,132 @@ def build_econ_model_page(stats):
     main_html = '''
 <section class="hero-banner">
   <div class="eyebrow">LEONTIEF CLOSED-LOOP ECONOMIC MODEL &amp; PRESTIGE GOODS · VIC3 1.15.3</div>
-  <h1>1.15.3 全产业建筑闭环模型（从夯到拉）与 41 类名贵商品深度评级</h1>
-  <p class="subtitle">基于 B 站 <strong>鲲鹏鸭 &amp; 菜鸡仓鼠轮</strong> 的《大经济模型》《全产业建筑从夯到拉》《生产方式详解》《名贵商品 上/中/下》核心建模思想，直采本地 <strong>Victoria 3 1.15.3 (Ivan-Chai)</strong> 全部建筑/PM/商品/需求包源码重算：引入 <strong>Leontief 闭环投入产出矩阵</strong>（把电、铁、煤、钢、工具、引擎、橡胶、油与 <strong>1.15.3 新增铜/有色金属链</strong> 的上游建造力与人力全部打包折算），并对 41 类（76 种具体变体）名贵商品进行<strong>工业吞吐链 vs 消费 SoL 链</strong>双轨实评。</p>
+  <h1>1.15.3 大经济模型讨论、全产业闭环评级与 41 类名贵商品重评</h1>
+  <p class="subtitle">完整还原 B 站 UP 主 <strong>鲲鹏鸭</strong>（<code>BV1JigWzGE5C</code>《大经济模型》、<code>BV1MH9FB2Eqj</code>《全产业建筑从夯到拉》、<code>BV1ZpKazEEHC</code>《公司》、<code>BV1syJZzTEMu</code>《名贵商品》）与 <strong>菜鸡仓鼠轮 / 新书店老板 / Strickland__</strong> 联合录制的 6 期《V3研讨会》核心讨论（资源篇/农业篇/工业篇/名贵上中下），并以本地 <strong>Victoria 3 1.15.3 (Ivan-Chai)</strong> 源码为唯一真值，用列昂惕夫投入产出矩阵完成 <strong>61 建筑链 + 41 类 (76 种) 名贵商品 + 13 消费组「牛消费」</strong> 全量重构。</p>
   <div class="hero-meta-row">
-    <span class="meta-chip">61 条核心产业链闭环重算</span>
-    <span class="meta-chip">3 套实机情境：后期满电满化 / 无油替代 / 基准对照</span>
-    <span class="meta-chip">41 类（76 种）名贵商品 T0–T4 评级</span>
-    <span class="meta-chip">13 类消费需求包替代权重矩阵</span>
+    <span class="meta-chip">10 期视频建模思想与研讨共识全收录</span>
+    <span class="meta-chip">1.15.3 四大结构性巨变（含新增铜矿）</span>
+    <span class="meta-chip">61 产业建筑三模式闭环榜单</span>
+    <span class="meta-chip">41 类（76 种）名贵商品与 13 组牛消费矩阵</span>
   </div>
 </section>
 
-<div class="card" style="margin-bottom:18px">
-  <h3 style="margin:0 0 8px">方法论速览：为什么不能只看面板“人均年产值 / 利润”？</h3>
-  <div class="two-col" style="margin-bottom:0">
-    <div>
-      <p style="margin:0 0 6px;font-size:13.5px"><strong>1. 建造力与人力双约束的 Leontief 闭环（生产端）</strong>：面板上发电厂/汽车厂利润高，往往是因为你没把给它配套造的煤矿、钢厂、工具厂、油井与铁路的<strong>建造点（CP）与雇员</strong>算进分母。设建筑净产出向量为 <code>A</code>，解线性方程组得到每 1 单位终端商品实际吞噬的<strong>闭环总建造点</strong>与<strong>闭环总人力</strong>，进而算得<strong>闭环建力附加值（£/100CP·周）</strong>与<strong>闭环人均产出（£/万人·周）</strong>。</p>
-      <p style="margin:0;font-size:13.5px"><strong>2. 1.15.3 关键版本变化</strong>：旧 1.7–1.9 视频里不存在 <code>copper</code>（铜/有色金属）与独立舰船建造体系；1.15.3 电气、电话、收音机、精密工具与高端军工链引入铜约束，部分高能耗重工与军工的闭环资源瓶颈发生迁移。</p>
-    </div>
-    <div>
-      <p style="margin:0 0 6px;font-size:13.5px"><strong>3. 消费品不能只看供给侧，必须叠加需求包替代与价格弹性</strong>：食品、衣物、家具、酒、咖啡、茶、瓷器等消费品通过 <code>00_pop_needs.txt</code> 相互竞争份额——同一需求组内谁权重高、无上限卡死、且能在低→中→高 SoL 持续放量，谁就不怕产能过剩。</p>
-      <p style="margin:0;font-size:13.5px"><strong>4. 名贵商品（Prestige Goods）双轨价值机制</strong>：① <strong>工业投入轨</strong>：投入品按基准价占比最高提供 <code>+20% 吞吐</code>（无视规模上限，直接放大整条下游链利润与公司繁荣度）；② <strong>消费与外贸轨</strong>：需求包购买权重 <code>×1.5 (+50%)</code>、痴迷生成率最高 <code>×5</code>、出口贸易优势 <code>+100</code>、消费 SoL 最高 <code>+0.2</code>（线性缩放 <code>0.4×</code>）。</p>
-    </div>
-  </div>
-</div>
-
 <div class="tab-bar">
-  <button type="button" class="tab-btn active" data-econ-tab="buildings">① 61 产业建筑闭环评级（从夯到拉）</button>
-  <button type="button" class="tab-btn" data-econ-tab="prestige">② 41 类 (76 种) 名贵商品双轨评级</button>
-  <button type="button" class="tab-btn" data-econ-tab="needs">③ 消费需求替代矩阵 &amp; 1.15.3 公司选型</button>
+  <button type="button" class="tab-btn active" data-econ-tab="theory">① 理论、研讨会讨论与 1.15.3 巨变</button>
+  <button type="button" class="tab-btn" data-econ-tab="buildings">② 61 产业建筑闭环评级（从夯到拉）</button>
+  <button type="button" class="tab-btn" data-econ-tab="prestige">③ 41 类 (76 种) 名贵商品双轨评级</button>
+  <button type="button" class="tab-btn" data-econ-tab="needs">④ 牛消费矩阵、双周期与公司选型</button>
 </div>
 
-<div id="buildings" data-econ-panel="buildings">
+<div id="theory" data-econ-panel="theory">
+  <section class="mech-section">
+    <h2>一、还原鲲鹏鸭 &amp; 菜鸡仓鼠轮的核心理论与研讨会共识</h2>
+    <span class="sec-en">Macro Engineering Economics: General vs Particular Solution &amp; Seminar Takeaways</span>
+    <p>两位 UP 主及其研讨团队的经济学体系，本质上是把 Victoria 3 从“看单个工厂表面利润的微观直觉”升级为<strong>「全产业链闭环 + 消费结构博弈 + 全局瓶颈约束」的宏观工程建模</strong>。</p>
+
+    <div class="two-col" style="margin-bottom:14px">
+      <div class="card">
+        <h3>1.1 「大经济模型」哲学：通解 + 特解（BV1JigWzGE5C）</h3>
+        <ul style="font-size:13.5px;line-height:1.7">
+          <li><strong>两大理想化边界条件</strong>：① <strong>全产业链完备</strong>（资源约束趋近球长配置，覆盖从矿山/农场到终端工业完整上下游）；② <strong>完全内循环 + 平衡市场</strong>（对外贸易收敛为 <code>0</code>，市场内只有自己，所有商品按基准价 <code>0%</code> 供需出清）。</li>
+          <li><strong>方法论意义</strong>：超大型经济体直接服从大经济模型的<strong>通解</strong>；小型、缺油/缺胶或外向贸易型经济体则表示为<strong>「大经济模型通解 + 额外约束条件（特解）」</strong>。</li>
+          <li>只有先排除国际贸易套利与价格失真，才能测出每个产业真实的绝对效率，进而反推<strong>对外贸易该出口什么、进口什么，公司槽位该保哪条硬瓶颈</strong>。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>1.2 名贵商品双轨机制与「牛消费」理论（名贵上/中/下）</h3>
+        <blockquote style="margin:6px 0 10px;padding:8px 12px;border-left:3px solid var(--accent-2);background:rgba(155,44,61,0.05);font-size:13px">
+          “基于完全平衡市场下，由于消费结构问题，每个消费组都会有高效和低效的消费品，而名贵可以把低效的消费<strong>‘牛’（劫持/替代）</strong>给高效的部分从而间接改变生产端，生产端生产更高质量商品 = 更高人均 GDP。产业与产业间的差距比本子和大清的差距都大。” —— 鲲鹏鸭
+        </blockquote>
+        <ul style="font-size:13px;line-height:1.65">
+          <li><strong>轨一（投入品名贵）</strong>：给下游消费该商品的建筑提供独立乘区外最高 <strong><code>+20%</code> 吞吐加成</strong>（军工对应战斗力加成）。</li>
+          <li><strong>轨二（消费品名贵）</strong>：不改变消费组总预算，但提高本商品替代权重并令文化痴迷触发率变 <strong><code>×5 (500%)</code></strong>：
+            <br>• <strong>正向牛消费（好名贵）</strong>：自身闭环人均远高于同组竞品（加工食品、轻武器、汽车、瓷器、玻璃、烟草）；
+            <br>• <strong>负向牛消费（“从我家里出去”）</strong>：自身低效或狂吃铜/胶/铅（电话、无线电、丝绸、艺术品、香蕉、棉花织物、普通家具、肉）——开了反而拉低全国人均 GDP 上限！
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn" style="margin-bottom:14px">
+      <strong>特别澄清（《从夯到拉详解名贵商品（上）》BV1nHbk6FENp 玩梗说明）：</strong><br>
+      视频中排在“唯一真神”位置的图标是 P 社彩蛋名贵艺术品 <strong><code>大战略游戏</code> (<code>prestige_good_grand_strategy_games</code>)</strong>，属于四位 UP 主开场整活致敬，<strong>并非真正的第一名贵</strong>（艺术品在休闲组 <code>Δ = -35.2</code>，实战属于拉完了 T4）；他们公认且经 1.15.3 实测验证的真正 T0「夯」档是 <strong>发动机、工具、玻璃、钢、炸药</strong> 五大工业巨头！
+    </div>
+
+    <h3>1.3 《生产方式详解（资源/农业/工业）》三期研讨会五条铁律</h3>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th style="width:18%">研讨专题</th><th>核心观点与社区实测结论（已结合 1.15.3 核验）</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>① 闭环人均铁律</strong></td>
+          <td><strong>绝不能只看单建筑利润或面板直接人均！</strong>若下游工厂绑着大量低效农业/橡胶人力，拉通产业链后人均 GDP 会被拖垮；反之若上游全是高产矿山，闭环人均反而极高。</td>
+        </tr>
+        <tr>
+          <td><strong>② 八大稀缺资源瓶</strong></td>
+          <td>在闭环人均旁必须并列看<strong>硫、煤、铁、铅、木、胶、油 + 1.15.3 新增「铜」</strong>每万闭环人口占用级数。<strong>关键洞见</strong>：橡胶园本身闭环仅 <code>31.8</code>，但橡胶/油/铅/铜是后期硬天花板——给它们开公司堆吞吐，本质不是赚采矿钱，而是<strong>解封下游汽车/工具/骨瓷的产能上限</strong>！</td>
+        </tr>
+        <tr>
+          <td><strong>③ 资源篇精华</strong><br><span style="font-size:11px;color:var(--ink-muted)">BV1KMMW6eEc4</span></td>
+          <td>• <strong>黄色炸药无死亡率</strong>（相比硝化甘油高死亡率，黄炸是质变必开，无脑拉满矿山产出）；<br>• <strong>渔业码头</strong>开满蒸汽拖网+冷藏/速冻极强（不占耕地、造价低、闭环 <code>56.8</code> 完爆农田牧场）；<br>• <strong>油井</strong>内燃机井架优先拉满（闭环 <code>105.3</code> 全游第一）；<strong>伐木营地</strong>电锯+链锯高效且前期造价神，软硬木按净需求配比避免砸盘。</td>
+        </tr>
+        <tr>
+          <td><strong>④ 农业篇精华</strong><br><span style="font-size:11px;color:var(--ink-muted)">BV19RNL6EEKj</span></td>
+          <td>• <strong>「丝绸削弱了我们的经济」</strong>：天然丝绸满配闭环仅 <code>43.3</code>，远低于合成尼龙（<code>61.6</code>），更致命的是在消费组抢瓷器/高档家具消费；<br>• <strong>主粮与种植园分化</strong>：旱地农场有压燃拖拉机把人力压到 <code>2,500</code>（黑麦烈酒 <code>47.6</code>），而<strong>水稻农场 <code>10,000</code> 坑位且无拖拉机</strong>，人均仅 <code>28.4</code> 垫底；棉花 <code>6,000</code> 人只产廉价织物（<code>30.4</code>），典型吸人黑洞；<strong>烟草 (69.5) 与鸦片 (60.5)</strong> 是农业唯二高产之光。</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 工业篇精华</strong><br><span style="font-size:11px;color:var(--ink-muted)">BV1j4Nx6EEjR</span></td>
+          <td>• <strong>「FW 电子厂」与电话机死刑判决</strong>：在通讯消费组中，<strong>1 单位电话 (£70) 等价替代 2.33 单位运力 (£30×2.33)</strong>，铁路运力闭环人均高达 <code>75.0</code>，而电话机仅 <code>46.0</code> 还狂吃 <code>0.54</code> 橡胶 + 1.15 新增 <code>0.17</code> 铜！<strong>结论：电话机能不造就不造，只供行政/军需底线！</strong><br>• <strong>艺术学院 (36.8) 与城镇中心 (21.7)</strong> 是高富人群 GDP 的头号漏水口；家具/纺织/玻璃的奢侈品线与食品厂真空包装是中后期必切转化器。</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="mech-section">
+    <h2>二、四维统一数学模型与 1.15.3 四大结构性巨变</h2>
+    <span class="sec-en">4D Leontief Math &amp; 4 Major Structural Changes in Victoria 3 1.15.3 (vs 1.9–1.13)</span>
+    <div class="formula-box">
+      ① 列昂惕夫闭环求解：<code>x = M<sup>-1</sup> u<sub>k</sub></code> ｜ 闭环总人力 <code>L<sub>chain</sub> = L<sub>k</sub> + Σ x<sub>j</sub> L<sub>j</sub></code> ｜ 闭环人均年产值 <code>GDP<sub>cl</sub> = 52 × (p<sup>T</sup> y<sub>k</sub>) / L<sub>chain</sub></code><br>
+      ② 前中期建力回报：<code>ROI<sub>100C</sub> = 52 × (p<sup>T</sup> y<sub>k</sub> - p<sup>T</sup> u<sub>k</sub>) / (C<sub>k</sub> / 100)</code><br>
+      ③ 名贵工业吞吐杠杆：<code>Δτ<sub>down</sub> = (p<sub>g</sub> u<sub>down,g</sub> / Σ p<sub>i</sub> u<sub>down,i</sub>) × 20%</code>（<code>PRESTIGE_GOODS_INPUT_THROUGHPUT_BONUS = 0.2</code>）<br>
+      ④ 名贵消费牛消费净值：<code>Δ<sub>hijack</sub>(g, N) = GDP<sub>cl</sub>(g) - 组内其余竞品按权重加权平均 GDP<sub>cl</sub></code>
+    </div>
+
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th style="width:20%">1.15.3 结构性巨变</th><th>相对 1.9 / 1.13 视频时期的精确源码变化与战略后果</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>巨变 ①：第 8 大资源「铜」全面渗入，且无名贵铜！</strong></td>
+          <td>新增 <strong>铜矿 (<code>building_copper_mine</code>，造价 400，满配 90 铜，闭环 <code>72.72</code>)</strong>。发电厂(4–5铜)、电力发动机(10铜)、电话(15铜)、弹药(5–10铜)、全部工业流水线/自动织机/自动面包房(1–2铜)、电焊建造部门(5铜)全部强制耗铜！<strong>致命战略爆点：1.15.3 全游戏没有任何一种「名贵铜」！</strong>因此同时覆盖铜矿的公司——如 <strong><code>金属矿业财团</code>（铁+铅+铜三矿合一）</strong>、<strong><code>住友</code>（铜+钢+化肥+精炼钢）</strong>、<code>布罗肯希尔矿业</code>——身价暴涨！</td>
+        </tr>
+        <tr>
+          <td><strong>巨变 ②：电子厂由吃铅改为「铜+胶+50电」三重黑洞</strong></td>
+          <td>电话改为 <code>20铁+20胶+15铜+15工具 → 60电话</code>，无线电追加 <code>50电+500人</code>；闭环人均仍仅 <code>45.98</code>（纯电话）与 <code>51.71</code>（无线电），<strong>依然稳坐全游戏第一工业毒瘤！</strong></td>
+        </tr>
+        <tr>
+          <td><strong>巨变 ③：种植园 PM 重做，烟草登神、糖料翻身</strong></td>
+          <td><strong>烟草种植园</strong>满配（自动灌溉+电动卷烟机+工厂收音机+铁路）仅 4,000 人产 70 烟草，闭环人均飙至 <strong><code>69.50</code></strong>（百建年净值 <code>£55,380</code>），一举超越炼钢厂与高档家具；<strong>糖料种植园</strong>新增离心分晶机 (-2000人, +30糖) 升至 <code>46.89</code>（百建 <code>£46,020</code>）摘掉垃圾帽；<strong>咖啡</strong>升至 <code>47.29</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>巨变 ④：消费名贵权重降至 ×1.5 &amp; 76 种名贵扩编</strong></td>
+          <td><code>DEFAULT_PRESTIGE_GOODS_DEMAND_INCREASE = 0.5</code>：消费名贵替代权重加成从 1.9.2 的 <code>+100% (×2)</code> 调为 <strong><code>+50% (×1.5)</code></strong>（痴迷仍为 <code>×5</code>），<strong>投入品名贵的统治力进一步压倒纯消费名贵</strong>！同时军用造船厂移除（阿姆斯特朗船脱离民用链），名贵扩充至 41 大类 / 76 种，新增 <strong>西科斯基飞机、万字酱油、合作社黄油、和纸、俄罗斯铁、萨摩瓷器</strong>。</td>
+        </tr>
+      </tbody>
+    </table></div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <button type="button" class="btn-pill primary" data-econ-jump="buildings">查看 Tab ②：61 产业建筑完整闭环榜单 →</button>
+      <button type="button" class="btn-pill" data-econ-jump="prestige">查看 Tab ③：41 类 (76 种) 名贵商品评级 →</button>
+      <button type="button" class="btn-pill" data-econ-jump="needs">查看 Tab ④：13 组牛消费矩阵 &amp; 烧油/选公司策略 →</button>
+    </div>
+  </section>
+</div>
+
+<div id="buildings" data-econ-panel="buildings" hidden>
   <div class="filter-bar">
     <select id="em-mode" class="select-ctrl">
-      <option value="late_kpy" selected>模式：后期满电满化（全自动/石油链）</option>
-      <option value="oilfree">模式：后期无油替代（缺油大国实操）</option>
-      <option value="base_1x">模式：早中期基准 PM（1× 基础对照）</option>
+      <option value="late_kpy" selected>模式：后期满电满化（工农电铁 2.45× / 资源 2.15×）</option>
+      <option value="oilfree">模式：后期无油替代（电力发动机+燃煤电厂+电力机车）</option>
+      <option value="base_1x">模式：纯基准 1.0× 零加成对照</option>
     </select>
     <select id="em-tier" class="select-ctrl">
       <option value="all">全部评级 (61 建筑链)</option>
@@ -449,10 +541,10 @@ def build_econ_model_page(stats):
       <option value="顶级 (T1)">T1 · 顶级（核心支柱）</option>
       <option value="人上人 (T2)">T2 · 人上人（强力优选）</option>
       <option value="NPC (T3)">T3 · NPC（中规中矩）</option>
-      <option value="拉完了 (T4)">T4 · 拉完了（谨慎/仅刚需）</option>
+      <option value="拉完了 (T4)">T4 · 拉完了（严控/尽量进口）</option>
       <option value="资源建筑">资源建筑（上游母体）</option>
     </select>
-    <input id="em-search" class="input-ctrl" type="search" placeholder="搜索建筑、商品、PM 或资源关键词（如 钢、油、铜、汽车、工具、丝绸）…">
+    <input id="em-search" class="input-ctrl" type="search" placeholder="搜索建筑、商品、PM 或资源关键词（如 钢、油、铜、汽车、工具、丝绸、电子）…">
     <span id="em-b-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
   </div>
   <div class="table-wrap"><table class="data-table">
@@ -463,7 +555,7 @@ def build_econ_model_page(stats):
         <th class="sortable" data-em-sort="tier">评级</th>
         <th class="sortable" data-em-sort="cl_val">闭环人均GDP(£/人·年)</th>
         <th class="sortable" data-em-sort="direct_gdp">直接人均GDP</th>
-        <th class="sortable" data-em-sort="roi_100c">建力年回报(£/100CP)</th>
+        <th class="sortable" data-em-sort="roi_100c">百建年净值(£/100CP)</th>
         <th class="sortable" data-em-sort="cost_c">单级建点</th>
         <th class="sortable" data-em-sort="wf">单级雇员</th>
         <th>每万人关键矿产耗用（油/铁/煤/铅/硫/胶/木/1.15铜）</th>
@@ -478,11 +570,11 @@ def build_econ_model_page(stats):
   <div class="filter-bar">
     <select id="em-p-tier" class="select-ctrl">
       <option value="all">全部评级 (41 类 / 76 变体)</option>
-      <option value="夯 (T0)">T0 · 夯（必争神格）</option>
+      <option value="夯 (T0)">T0 · 夯（必争五大神格）</option>
       <option value="顶级 (T1)">T1 · 顶级（强力核心）</option>
-      <option value="人上人 (T2)">T2 · 人上人（优质专精）</option>
-      <option value="NPC (T3)">T3 · NPC（特定流派）</option>
-      <option value="拉完了 (T4)">T4 · 拉完了（警惕倒牛/毒王）</option>
+      <option value="人上人 (T2)">T2 · 人上人（功能/局部王牌）</option>
+      <option value="NPC (T3)">T3 · NPC（白板/顺带产出）</option>
+      <option value="拉完了 (T4)">T4 · 拉完了（负面倒牛，“从我家里出去”）</option>
     </select>
     <select id="em-p-track" class="select-ctrl">
       <option value="all">全部价值轨道</option>
@@ -490,7 +582,7 @@ def build_econ_model_page(stats):
       <option value="consumer">消费替代链 (Δ 净拉升/倒牛)</option>
       <option value="both">工业 + 消费双轨兼备</option>
     </select>
-    <input id="em-p-search" class="input-ctrl" type="search" placeholder="搜索名贵商品类别、公司名或变体（如 工具、钢、引擎、克虏伯、住友、万字、飞机、电话）…">
+    <input id="em-p-search" class="input-ctrl" type="search" placeholder="搜索名贵商品类别、公司名或变体（如 引擎、工具、钢、住友、波希米亚、西科斯基、电话）…">
     <span id="em-p-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
   </div>
   <div class="table-wrap"><table class="data-table">
@@ -502,7 +594,7 @@ def build_econ_model_page(stats):
         <th class="sortable" data-ep-sort="down_count">下游工业覆盖</th>
         <th>消费替代 Δ / 主要工业增益</th>
         <th class="sortable" data-ep-sort="vcount">1.15变体</th>
-        <th>1.15.3 实评与演变（点击展开全部变体与公司）</th>
+        <th>1.15.3 深度实评（点击展开全部变体、公司与版本演变）</th>
       </tr>
     </thead>
     <tbody id="em-p-tbody"></tbody>
@@ -510,43 +602,65 @@ def build_econ_model_page(stats):
 </div>
 
 <div id="needs" data-econ-panel="needs" hidden>
-  <div class="two-col" style="margin-bottom:18px">
-    <div class="card">
-      <h3>1.15.3 建筑与公司选型五大实战结论</h3>
-      <ul style="font-size:13.5px;line-height:1.7">
-        <li><strong>① 工业上游名贵商品 &gt; 消费端名贵商品（滚雪球期）</strong>：引擎、工具、玻璃、钢、炸药的 <code>+20% 吞吐</code> 直接放大全国下游工厂并突破规模上限；尤其 1.15.3 住友（铜矿+精炼钢）堪称版本之子。</li>
-        <li><strong>② 消费端名贵商品是双刃剑（正牛 vs 倒牛）</strong>：在可替代需求组里，名贵商品凭 <code>×1.5</code> 权重抢份额——如果该商品本身闭环人均远高于同组竞品（如玻璃、瓷器、轻武器、汽车、烟草、加工食品），则产生巨额正向 Δ；反之（电话、无线电、丝绸、艺术品、水果、布料、普通家具）会把高产消费“倒牛”回低效产业！</li>
-        <li><strong>③ 建力回报与闭环人均必须分阶段看</strong>：前期缺建造力优先看<strong>建力年回报 (£/100CP·年)</strong>；后期缺人力全面转向<strong>闭环人均 GDP</strong>最高的武器/玻璃瓷器/汽车/机械工具/烟草/食品厂。</li>
-        <li><strong>④ 1.15.3 缺油 &amp; 缺铜大国避坑</strong>：切换到「后期无油替代」模式可见燃油发电、化肥/橡胶与高能耗链条变化；同时 1.15.3 新增<strong>铜矿</strong>成为电话、收音机、发电与精密工业的新硬瓶颈。</li>
-        <li><strong>⑤ 配套阅读</strong>：想进一步弄清“建筑赚到的钱怎么进储备/分红/投资池”与“自耕农/消费包怎么算”，请直达 <a href="ch04-buildings-finance.html#profit-flow">Ch04 建筑利润全链路</a> 与 <a href="ch01-pop-ledger.html#pop-needs-prestige">Ch01 需求包与名贵商品机制</a>。</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>名贵商品核心数值锚点（1.15.3 源码实锤）</h3>
-      <table class="data-table">
-        <thead><tr><th>机制维度</th><th>1.15.3 精确常数</th><th>实战意义</th></tr></thead>
-        <tbody>
-          <tr><td>工业投入吞吐加成</td><td>最高 <code>+20%</code></td><td>按投入品中名贵商品基准价占比线性缩放（<code>PRESTIGE_GOODS_INPUT_THROUGHPUT_BONUS = 0.2</code>）。</td></tr>
-          <tr><td>消费包替代权重</td><td><code>×1.5 (+50%)</code></td><td>同需求组内天然比普通商品多抢 50% 购买份额，高产正牛、低产倒牛！</td></tr>
-          <tr><td>消费 SoL 提升</td><td>最高 <code>+0.2</code>（缩放 <code>0.4×</code>）</td><td>消费包 50% 为名贵商品即吃满 +0.2 SoL，属于锦上添花而非主价值来源。</td></tr>
-          <tr><td>文化痴迷生成率</td><td>最高 <code>×5.0</code> (1 + 4.0)</td><td><code>OBSESSION_SPAWN_CHANCE_PRESTIGE_GOODS_MULT = 4.0</code>，极易把本国/全球喂出对应痴迷！</td></tr>
-          <tr><td>出口贸易优势</td><td>最高 <code>+100</code></td><td>1.15 世界市场出口溢价极强；商船为名贵商品时贸易优势更享整体 <code>×1.25</code>！</td></tr>
-          <tr><td>激活与失活条件</td><td>公司繁荣 <code>100 / 75</code></td><td>必须公司繁荣度满 100 才产出，跌破 75 停产；优先选易满繁荣的工业/资源大公司。</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
   <section class="mech-section">
-    <h2>13 类可替代人口需求包与竞争结构表（正牛 vs 倒牛 Δ）</h2>
-    <span class="sec-en">Pop Need Substitution Groups &amp; Closed-Loop GDP Delta (1.15.3)</span>
+    <h2>13 类可替代人口需求包「牛消费」实证矩阵（1.15.3 实测）</h2>
+    <span class="sec-en">Pop Need Substitution Groups &amp; Closed-Loop GDP Delta (Positive vs Negative Hijack)</span>
     <div class="table-wrap"><table class="data-table">
-      <thead><tr><th>需求组</th><th>最优正牛商品 (Δ)</th><th>最差倒牛商品 (Δ)</th><th>组内竞争商品明细（闭环人均 / 权重 / 上限 / Δ）</th></tr></thead>
+      <thead><tr><th>需求组</th><th>最强正牛商品 (Δ)</th><th>最毒负牛商品 (严禁开名贵!)</th><th>组内竞争商品明细（闭环人均 / 权重 / 上限 / Δ）</th></tr></thead>
       <tbody id="em-n-tbody"></tbody>
     </table></div>
   </section>
+
+  <section class="mech-section">
+    <h2>双周期核心策略、烧油 vs 省油灵敏度 &amp; 1.15.3 终极公司骨架</h2>
+    <span class="sec-en">Early Construction ROI vs Late Oil/Copper Sensitivity &amp; 6–7 Slot Company Blueprint</span>
+    <div class="two-col" style="margin-bottom:16px">
+      <div class="card">
+        <h3>① 前期（1836–1875，缺建造力）看「百建年净值」</h3>
+        <ul style="font-size:13.5px;line-height:1.7">
+          <li><strong>二级科技 1.0× 百建造力回报 TOP 7</strong>：<strong>烟草种植园 (<code>35,360</code>)</strong>、<strong>鸦片种植园 (<code>26,000</code>)</strong>、<strong>伐木营地·锯木厂 (<code>26,000</code>)</strong>、棉花种植园 (<code>23,400</code>)、糖料种植园 (<code>19,500</code>)、造船厂·蒸汽船 (<code>18,633</code>)、渔业码头 (<code>18,200</code>)。</li>
+          <li><strong>轻重工业建力性价比</strong>：硫矿 (<code>16,900</code>)、武器厂 (<code>16,467</code>)、玻璃厂 (<code>16,467</code>)、纺织厂 (<code>15,600</code>)、钢工具 (<code>13,867</code>) 表现极佳；</li>
+          <li><strong>前期避坑</strong>：炼钢 (<code>7,800</code>)、动力机械 (<code>5,850</code>)、化肥 (<code>5,200</code>) 造价 <code>800</code> 极贵，前期只建满足建材与产业链平衡的底线，切忌盲目猛堆！</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>② 后期（1895+）「烧油 vs 省油（电发）」灵敏度实测</h3>
+        <ul style="font-size:13.5px;line-height:1.7">
+          <li>将动力机械厂从 <strong>柴油发动机</strong> 切为 <strong>电力发动机</strong> 后：
+            <br>• <strong>油井占用骤降</strong>：汽车厂耗油 <code>0.36 → 0.26 (-28%)</code>、铁路电力机车 <code>0.18 → 0.06 (-67%)</code>、燃煤电厂 <code>0.21 → 0.09 (-57%)</code>；
+            <br>• <strong>真实代价</strong>：全经济闭环人均下降 <strong><code>2.0 ~ 5.0</code> 点</strong>（汽车 <code>86.81 → 82.41</code>），且<strong>铜矿消耗直接翻倍</strong>（汽车铜耗 <code>0.03 → 0.07</code>，电发本身铜耗 <code>0.19</code>）！
+          </li>
+          <li><strong>路线结论</strong>：<strong>石油富国</strong>（美/俄/大清吃南洋/委内瑞拉）无脑「柴油发动机 + 燃油发电 + 内燃机车」冲极限人均 <code>85–95</code>；<strong>缺油国</strong>走「电力发动机 + 燃煤发电 + 电力机车」，但务必提前抢铜矿与煤矿！</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>③ 1.15.3 终极公司槽骨架（大经济通解 vs 外贸小国特解）</h3>
+        <ul style="font-size:13.5px;line-height:1.7">
+          <li><strong>大经济模型（高人口 / 球长 / 极限人均 GDP）6–7 槽骨架</strong>：
+            <br>• <strong>必选 4 投入支柱</strong>：<strong>发动机</strong>（给油井/橡胶园各 +13.3%） + <strong>钢</strong>（强推 <strong><code>住友</code></strong> 兼管铜矿！） + <strong>工具</strong>（覆盖 35 建筑） + <strong>玻璃</strong>（波希米亚水晶，投入+家用双神）或 <strong>炸药</strong>（全 6 矿通用）；
+            <br>• <strong>必选 2–3 消费/资源核弹</strong>：<strong>加工食品</strong>（万字酱油/合作社黄油，中底层双食品正牛） + <strong>轻武器 / 汽车</strong>（高富休闲/自由流动正牛） + <strong><code>金属矿业财团</code></strong>（铁+铅+铜三矿合一，专门破解 1.15.3 无名贵铜瓶颈！）。
+          </li>
+          <li><strong>外向型小国 / 贸易流特解</strong>：优先抢 <strong><code>商船</code>（白星班轮，贸易中心唯一投入吃满 +20% 吞吐！）</strong> + 任意高附加值正牛出口名贵（烟草/加工食品/骨瓷/轻武器/汽车），利用 <code>+100</code> 国际贸易优势把棉花/水稻/橡胶/丝绸外包给 AI，本国人口 100% 塞进闭环人均 <code>75–97</code> 顶级工业！</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>④ 1.15.3 生产方式铁律速记与严禁事项</h3>
+        <ul style="font-size:13.5px;line-height:1.7">
+          <li><strong>全矿山（含铜矿）</strong>：无脑<strong>黄色炸药</strong>（零死亡率）+ 铁路；油富开柴油泵，油荒留冷凝泵。</li>
+          <li><strong>轻工与食品</strong>：家具/纺织/玻璃中后期必切高档/骨瓷产线；食品厂必开真空包装+自动化面包房，把低效谷物/肉/水果转化为高产加工食品。</li>
+          <li><strong>名贵常数锚点</strong>：工业投入最高 <code>+20% 吞吐</code>；消费替代权重 <code>×1.5 (+50%)</code>；痴迷生成 <code>×5.0</code>；SoL 最高 <code>+0.2</code>；出口贸易优势 <code>+100</code>（商船名贵整体 <code>×1.25</code>）。</li>
+          <li><strong>☠ 严禁事项</strong>：切勿大建<strong>电子厂（电话/无线电）</strong>、<strong>艺术学院</strong>、<strong>丝绸/棉花/香蕉种植园</strong>，也<strong>绝不要为它们开启名贵商品</strong>！</li>
+          <li><strong>配套阅读</strong>：<a href="ch04-buildings-finance.html#profit-flow">Ch04 建筑利润全链路</a> · <a href="ch01-pop-ledger.html#pop-needs-prestige">Ch01 需求包与名贵商品</a> · <a href="ledgers.html#prestige_goods">76 名贵商品速查表</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </div>'''
     with open(os.path.join(DOCS_DIR, "econ-model.html"), "w", encoding="utf-8") as f:
-        f.write(wrap_page("1.15.3建筑与名贵商品评估", "Victoria 3 1.15.3 Leontief 闭环建筑从夯到拉评级与 41 类名贵商品双轨评估", "econ-model.html", "econ-model", main_html, stats, scripts=("assets/econ-model-data.js",)))
+        f.write(wrap_page("1.15.3大经济模型与名贵评测", "Victoria 3 1.15.3 鲲鹏鸭/研讨会大经济理论、61 建筑闭环从夯到拉与 41 类名贵商品深度重评", "econ-model.html", "econ-model", main_html, stats, scripts=("assets/econ-model-data.js",)))
 
 
 def build_ledgers_page(stats):

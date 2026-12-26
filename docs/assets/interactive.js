@@ -51,12 +51,22 @@
     if (!data) return;
 
     function activateTab(tgt, pushHash = true) {
-      const valid = ["buildings", "prestige", "needs"].includes(tgt) ? tgt : "buildings";
+      const valid = ["theory", "buildings", "prestige", "needs"].includes(tgt) ? tgt : "theory";
       document.querySelectorAll("[data-econ-tab]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-econ-tab") === valid));
       document.querySelectorAll("[data-econ-panel]").forEach((p) => (p.hidden = p.getAttribute("data-econ-panel") !== valid));
       if (pushHash) history.replaceState(null, "", "#" + valid);
     }
     document.querySelectorAll("[data-econ-tab]").forEach((b) => b.addEventListener("click", () => activateTab(b.getAttribute("data-econ-tab"))));
+    document.querySelectorAll("[data-econ-jump]").forEach((b) =>
+      b.addEventListener("click", () => {
+        activateTab(b.getAttribute("data-econ-jump"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      })
+    );
+    window.addEventListener("hashchange", () => {
+      const h = location.hash.replace(/^#/, "");
+      if (h) activateTab(h, false);
+    });
     const initH = location.hash.replace(/^#/, "");
     if (initH) activateTab(initH, false);
 
