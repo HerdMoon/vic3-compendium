@@ -21,6 +21,33 @@
   }
   window.vic3EscapeHtml = escapeHtml;
 
+  const SEARCH_ALIASES = [
+    ["受抚养", ["受抚养", "受扶养", "dependents"]],
+    ["受扶养", ["受扶养", "受抚养", "dependents"]],
+    ["杠杆", ["杠杆", "影响", "leverage"]],
+    ["接受度", ["接受度", "接纳", "接纳度", "acceptance"]],
+    ["威望商品", ["威望商品", "名贵商品", "prestige"]],
+    ["名贵商品", ["名贵商品", "威望商品", "prestige"]],
+    ["招不到人", ["招不到人", "雇佣", "比例锁", "资格"]],
+    ["自耕农", ["自耕农", "自给农", "peasants", "subsistence"]],
+    ["奢侈", ["奢侈", "高档"]],
+    ["交通", ["交通", "自由流动", "运力"]],
+  ];
+
+  function expandTermGroups(raw) {
+    const cleaned = String(raw || "").trim().toLowerCase();
+    if (!cleaned) return [];
+    return cleaned.split(/\s+/).map((t) => {
+      for (const [k, alts] of SEARCH_ALIASES) {
+        if (t === k || t.includes(k)) {
+          return Array.from(new Set([t, ...alts.map((a) => t.replace(k, a))]));
+        }
+      }
+      return [t];
+    });
+  }
+  window.vic3ExpandTermGroups = expandTermGroups;
+
   document.addEventListener("DOMContentLoaded", () => {
     syncThemeLabel();
 
@@ -80,16 +107,22 @@
     const input = document.getElementById("cmd-input");
     const resultsEl = document.getElementById("cmd-results");
     let selectedIdx = 0;
+    let lastFocus = null;
 
     function openCmd() {
       if (!modal) return;
+      lastFocus = document.activeElement;
       modal.classList.add("open");
       input.value = "";
       renderCmdResults("");
       setTimeout(() => input.focus(), 20);
     }
     function closeCmd() {
-      if (modal) modal.classList.remove("open");
+      if (!modal || !modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      if (lastFocus && typeof lastFocus.focus === "function") {
+        setTimeout(() => lastFocus.focus(), 10);
+      }
     }
 
     document.querySelectorAll("[data-open-search]").forEach((b) => b.addEventListener("click", openCmd));
@@ -117,28 +150,31 @@
       const q = qRaw.trim().toLowerCase();
       let hits;
       if (!q) {
-        hits = items.slice(0, 14);
+        hits = items.slice(0, 16);
       } else {
-        const terms = q.split(/\s+/);
+        const groups = expandTermGroups(q);
         hits = items
           .map((it) => {
-            const hay = (it.title + " " + (it.sub || "") + " " + (it.kw || "")).toLowerCase();
-            if (!terms.every((t) => hay.includes(t))) return null;
+            const titleL = (it.title || "").toLowerCase();
+            const kwL = (it.kw || "").toLowerCase();
+            const hay = titleL + " " + (it.sub || "").toLowerCase() + " " + kwL;
+            if (!groups.every((alts) => alts.some((a) => hay.includes(a)))) return null;
             let score = 0;
-            if (it.title.toLowerCase().startsWith(q)) score += 30;
-            if (it.title.toLowerCase().includes(q)) score += 15;
+            if (titleL === q || kwL.split(/\s+/).includes(q)) score += 60;
+            else if (titleL.startsWith(q)) score += 32;
+            else if (titleL.includes(q)) score += 16;
             if (it.kind === "深度章节" || it.kind === "专属工具") score += 12;
-            if (it.kind === "条约条款" || it.kind === "人物意识形态") score += 9;
+            if (it.kind === "条约条款" || it.kind === "人物意识形态" || it.kind === "名贵商品" || it.kind === "闭环建筑") score += 9;
             return { it, score };
           })
           .filter(Boolean)
           .sort((a, b) => b.score - a.score)
-          .slice(0, 28)
+          .slice(0, 32)
           .map((x) => x.it);
       }
       selectedIdx = 0;
       if (!hits.length) {
-        resultsEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-muted)">未找到匹配项 —— 可尝试输入「受抚养」「工资」「意识形态」「条约」「续签」「明治」「鸦片」「1000」等关键词</div>`;
+        resultsEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-muted)">未找到匹配项 —— 可尝试输入「自耕农」「受抚养」「利润」「名贵商品」「政治运动」「工程师」「wealth_10」「明治」「条约」等关键词</div>`;
         return;
       }
       resultsEl.innerHTML = hits

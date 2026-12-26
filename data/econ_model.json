@@ -1,0 +1,3149 @@
+{
+  "meta": {
+    "version": "1.15.3 (Ivan-Chai)",
+    "sources": [
+      "鲲鹏鸭 BV1JigWzGE5C《大经济模型》 / BV1MH9FB2Eqj《全产业建筑从夯到拉》 / BV1ZpKazEEHC《公司》 / BV1syJZzTEMu《1.98名贵》",
+      "菜鸡仓鼠轮 × 鲲鹏鸭《V3研讨会》生产方式详解(资源/农业/工业) & 名贵商品(上/中/下)",
+      "Victoria 3 1.15.3 本地脚本直采与列昂惕夫投入产出矩阵全量重算"
+    ],
+    "defines_1153": {
+      "PRESTIGE_GOODS_INPUT_THROUGHPUT_BONUS": 0.2,
+      "DEFAULT_PRESTIGE_GOODS_DEMAND_INCREASE": 0.5,
+      "OBSESSION_SPAWN_CHANCE_PRESTIGE_GOODS_MULT": 4.0,
+      "PRESTIGE_GOOD_SOL_MAX_BONUS": 0.2,
+      "TRADE_CENTER_ADVANTAGE_MARKET_PRESTIGE_GOOD_FACTOR": 100
+    }
+  },
+  "buildings": [
+    {
+      "label": "油井 (内燃机+罐车)",
+      "bid": "building_oil_rig",
+      "main_good": "oil",
+      "tier": "资源建筑",
+      "cost_c": 400,
+      "wf": 3000,
+      "cl_gdp": 105.26,
+      "cl_gdp_1x": 47.77,
+      "cl_gdp_oilfree": 98.81,
+      "direct_gdp": 115.53,
+      "roi_100c": 40300,
+      "res": {
+        "sulfur": 0.007,
+        "coal": 0.068,
+        "iron": 0.119,
+        "lead": 0.0,
+        "copper": 0.011,
+        "wood": 0.001,
+        "rubber": 0.01,
+        "oil": 2.501
+      },
+      "oil_of": 2.248,
+      "copper_of": 0.057
+    },
+    {
+      "label": "硫矿 (柴油+黄炸+铁路)",
+      "bid": "building_sulfur_mine",
+      "main_good": "sulfur",
+      "tier": "资源建筑",
+      "cost_c": 400,
+      "wf": 3250,
+      "cl_gdp": 101.01,
+      "cl_gdp_1x": 45.62,
+      "cl_gdp_oilfree": 99.51,
+      "direct_gdp": 115.93,
+      "roi_100c": 43810,
+      "res": {
+        "sulfur": 1.884,
+        "coal": 0.132,
+        "iron": 0.109,
+        "lead": 0.0,
+        "copper": 0.012,
+        "wood": 0.013,
+        "rubber": 0.075,
+        "oil": 0.172
+      },
+      "oil_of": 0.145,
+      "copper_of": 0.023
+    },
+    {
+      "label": "武器厂 (栓动步枪+流水线)",
+      "bid": "building_arms_industry",
+      "main_good": "small_arms",
+      "tier": "夯 (T0)",
+      "cost_c": 600,
+      "wf": 2500,
+      "cl_gdp": 97.45,
+      "cl_gdp_1x": 41.93,
+      "cl_gdp_oilfree": 95.61,
+      "direct_gdp": 145.24,
+      "roi_100c": 24700,
+      "res": {
+        "sulfur": 0.022,
+        "coal": 0.189,
+        "iron": 0.35,
+        "lead": 0.0,
+        "copper": 0.042,
+        "wood": 0.294,
+        "rubber": 0.111,
+        "oil": 0.341
+      },
+      "oil_of": 0.304,
+      "copper_of": 0.056
+    },
+    {
+      "label": "发电厂·燃油发电",
+      "bid": "building_power_plant",
+      "main_good": "electricity",
+      "tier": "顶级 (T1)",
+      "cost_c": 400,
+      "wf": 1000,
+      "cl_gdp": 94.61,
+      "cl_gdp_1x": 40.95,
+      "cl_gdp_oilfree": 85.39,
+      "direct_gdp": 101.92,
+      "roi_100c": 10400,
+      "res": {
+        "sulfur": 0.018,
+        "coal": 0.099,
+        "iron": 0.18,
+        "lead": 0.0,
+        "copper": 0.21,
+        "wood": 0.003,
+        "rubber": 0.023,
+        "oil": 0.96
+      },
+      "oil_of": 0.707,
+      "copper_of": 0.264
+    },
+    {
+      "label": "港口 (现代港口·商船)",
+      "bid": "building_port",
+      "main_good": "merchant_marine",
+      "tier": "顶级 (T1)",
+      "cost_c": 400,
+      "wf": 1000,
+      "cl_gdp": 89.76,
+      "cl_gdp_1x": 37.87,
+      "cl_gdp_oilfree": 87.33,
+      "direct_gdp": 95.55,
+      "roi_100c": 9750,
+      "res": {
+        "sulfur": 0.009,
+        "coal": 0.089,
+        "iron": 0.129,
+        "lead": 0.0,
+        "copper": 0.016,
+        "wood": 0.001,
+        "rubber": 0.011,
+        "oil": 0.609
+      },
+      "oil_of": 0.548,
+      "copper_of": 0.036
+    },
+    {
+      "label": "玻璃厂·骨瓷+玻璃",
+      "bid": "building_glassworks",
+      "main_good": "porcelain",
+      "tier": "夯 (T0)",
+      "cost_c": 600,
+      "wf": 3000,
+      "cl_gdp": 88.76,
+      "cl_gdp_1x": 38.07,
+      "cl_gdp_oilfree": 86.78,
+      "direct_gdp": 106.17,
+      "roi_100c": 21667,
+      "res": {
+        "sulfur": 0.075,
+        "coal": 0.061,
+        "iron": 0.081,
+        "lead": 0.499,
+        "copper": 0.007,
+        "wood": 0.004,
+        "rubber": 0.033,
+        "oil": 0.477
+      },
+      "oil_of": 0.43,
+      "copper_of": 0.024
+    },
+    {
+      "label": "火炮铸造厂 (后坐式+流水线)",
+      "bid": "building_artillery_foundry",
+      "main_good": "artillery",
+      "tier": "顶级 (T1)",
+      "cost_c": 600,
+      "wf": 2750,
+      "cl_gdp": 87.83,
+      "cl_gdp_1x": 37.72,
+      "cl_gdp_oilfree": 86.27,
+      "direct_gdp": 118.13,
+      "roi_100c": 22100,
+      "res": {
+        "sulfur": 0.029,
+        "coal": 0.244,
+        "iron": 0.495,
+        "lead": 0.0,
+        "copper": 0.041,
+        "wood": 0.005,
+        "rubber": 0.101,
+        "oil": 0.304
+      },
+      "oil_of": 0.269,
+      "copper_of": 0.053
+    },
+    {
+      "label": "铁路·内燃机车+钢客车",
+      "bid": "building_railway",
+      "main_good": "transportation",
+      "tier": "顶级 (T1)",
+      "cost_c": 800,
+      "wf": 1200,
+      "cl_gdp": 86.98,
+      "cl_gdp_1x": 36.85,
+      "cl_gdp_oilfree": 81.33,
+      "direct_gdp": 91.3,
+      "roi_100c": 5590,
+      "res": {
+        "sulfur": 0.017,
+        "coal": 0.137,
+        "iron": 0.296,
+        "lead": 0.0,
+        "copper": 0.014,
+        "wood": 0.003,
+        "rubber": 0.021,
+        "oil": 0.457
+      },
+      "oil_of": 0.321,
+      "copper_of": 0.062
+    },
+    {
+      "label": "汽车 (大规模+流水线)",
+      "bid": "building_automotive_industry",
+      "main_good": "automobiles",
+      "tier": "夯 (T0)",
+      "cost_c": 800,
+      "wf": 3500,
+      "cl_gdp": 86.81,
+      "cl_gdp_1x": 37.19,
+      "cl_gdp_oilfree": 82.41,
+      "direct_gdp": 111.02,
+      "roi_100c": 19825,
+      "res": {
+        "sulfur": 0.008,
+        "coal": 0.073,
+        "iron": 0.101,
+        "lead": 0.0,
+        "copper": 0.032,
+        "wood": 0.001,
+        "rubber": 0.413,
+        "oil": 0.362
+      },
+      "oil_of": 0.26,
+      "copper_of": 0.069
+    },
+    {
+      "label": "动力机械厂·柴油发动机",
+      "bid": "building_motor_industry",
+      "main_good": "engines",
+      "tier": "夯 (T0)",
+      "cost_c": 800,
+      "wf": 3000,
+      "cl_gdp": 83.72,
+      "cl_gdp_1x": 36.27,
+      "cl_gdp_oilfree": 81.61,
+      "direct_gdp": 91.3,
+      "roi_100c": 13975,
+      "res": {
+        "sulfur": 0.027,
+        "coal": 0.228,
+        "iron": 0.47,
+        "lead": 0.0,
+        "copper": 0.034,
+        "wood": 0.005,
+        "rubber": 0.041,
+        "oil": 0.68
+      },
+      "oil_of": 0.622,
+      "copper_of": 0.052
+    },
+    {
+      "label": "玻璃厂·纯玻璃(塑料+吹瓶机)",
+      "bid": "building_glassworks",
+      "main_good": "glass",
+      "tier": "夯 (T0)",
+      "cost_c": 600,
+      "wf": 2500,
+      "cl_gdp": 83.19,
+      "cl_gdp_1x": 35.97,
+      "cl_gdp_oilfree": 80.95,
+      "direct_gdp": 81.54,
+      "roi_100c": 13867,
+      "res": {
+        "sulfur": 0.029,
+        "coal": 0.07,
+        "iron": 0.084,
+        "lead": 0.62,
+        "copper": 0.008,
+        "wood": 0.005,
+        "rubber": 0.038,
+        "oil": 0.578
+      },
+      "oil_of": 0.519,
+      "copper_of": 0.028
+    },
+    {
+      "label": "金矿 (柴油+黄炸+铁路)",
+      "bid": "building_gold_mine",
+      "main_good": "gold",
+      "tier": "资源建筑",
+      "cost_c": 400,
+      "wf": 3250,
+      "cl_gdp": 80.81,
+      "cl_gdp_1x": 36.5,
+      "cl_gdp_oilfree": 79.61,
+      "direct_gdp": 81.53,
+      "roi_100c": 30810,
+      "res": {
+        "sulfur": 0.077,
+        "coal": 0.132,
+        "iron": 0.109,
+        "lead": 0.0,
+        "copper": 0.012,
+        "wood": 0.013,
+        "rubber": 0.075,
+        "oil": 0.172
+      },
+      "oil_of": 0.145,
+      "copper_of": 0.023
+    },
+    {
+      "label": "炸药厂 (氯碱法)",
+      "bid": "building_explosives_factory",
+      "main_good": "explosives",
+      "tier": "顶级 (T1)",
+      "cost_c": 800,
+      "wf": 4000,
+      "cl_gdp": 78.01,
+      "cl_gdp_1x": 33.24,
+      "cl_gdp_oilfree": 76.99,
+      "direct_gdp": 79.62,
+      "roi_100c": 16250,
+      "res": {
+        "sulfur": 0.532,
+        "coal": 0.131,
+        "iron": 0.137,
+        "lead": 0.0,
+        "copper": 0.023,
+        "wood": 0.089,
+        "rubber": 0.034,
+        "oil": 0.134
+      },
+      "oil_of": 0.111,
+      "copper_of": 0.033
+    },
+    {
+      "label": "工艺装备工坊·机械钢工具",
+      "bid": "building_tooling_workshop",
+      "main_good": "tools",
+      "tier": "夯 (T0)",
+      "cost_c": 600,
+      "wf": 2000,
+      "cl_gdp": 77.95,
+      "cl_gdp_1x": 33.91,
+      "cl_gdp_oilfree": 76.48,
+      "direct_gdp": 124.22,
+      "roi_100c": 16900,
+      "res": {
+        "sulfur": 0.025,
+        "coal": 0.209,
+        "iron": 0.414,
+        "lead": 0.0,
+        "copper": 0.039,
+        "wood": 0.004,
+        "rubber": 0.425,
+        "oil": 0.229
+      },
+      "oil_of": 0.194,
+      "copper_of": 0.053
+    },
+    {
+      "label": "铁路·电力机车+钢客车",
+      "bid": "building_railway",
+      "main_good": "transportation",
+      "tier": "人上人 (T2)",
+      "cost_c": 800,
+      "wf": 1200,
+      "cl_gdp": 74.96,
+      "cl_gdp_1x": 31.6,
+      "cl_gdp_oilfree": 70.06,
+      "direct_gdp": 75.38,
+      "roi_100c": 4615,
+      "res": {
+        "sulfur": 0.021,
+        "coal": 0.232,
+        "iron": 0.291,
+        "lead": 0.0,
+        "copper": 0.046,
+        "wood": 0.004,
+        "rubber": 0.026,
+        "oil": 0.183
+      },
+      "oil_of": 0.064,
+      "copper_of": 0.092
+    },
+    {
+      "label": "汽车+飞机 (含飞机产线)",
+      "bid": "building_automotive_industry",
+      "main_good": "aeroplanes",
+      "tier": "顶级 (T1)",
+      "cost_c": 800,
+      "wf": 3750,
+      "cl_gdp": 74.06,
+      "cl_gdp_1x": 31.69,
+      "cl_gdp_oilfree": 70.57,
+      "direct_gdp": 88.67,
+      "roi_100c": 16965,
+      "res": {
+        "sulfur": 0.007,
+        "coal": 0.07,
+        "iron": 0.096,
+        "lead": 0.0,
+        "copper": 0.03,
+        "wood": 0.112,
+        "rubber": 0.37,
+        "oil": 0.332
+      },
+      "oil_of": 0.239,
+      "copper_of": 0.064
+    },
+    {
+      "label": "汽车+坦克 (含坦克产线)",
+      "bid": "building_automotive_industry",
+      "main_good": "tanks",
+      "tier": "顶级 (T1)",
+      "cost_c": 800,
+      "wf": 3750,
+      "cl_gdp": 72.73,
+      "cl_gdp_1x": 31.15,
+      "cl_gdp_oilfree": 69.29,
+      "direct_gdp": 81.54,
+      "roi_100c": 15600,
+      "res": {
+        "sulfur": 0.01,
+        "coal": 0.092,
+        "iron": 0.15,
+        "lead": 0.0,
+        "copper": 0.031,
+        "wood": 0.002,
+        "rubber": 0.379,
+        "oil": 0.338
+      },
+      "oil_of": 0.244,
+      "copper_of": 0.066
+    },
+    {
+      "label": "铁矿 (柴油+黄炸+铁路)",
+      "bid": "building_iron_mine",
+      "main_good": "iron",
+      "tier": "资源建筑",
+      "cost_c": 400,
+      "wf": 3250,
+      "cl_gdp": 72.72,
+      "cl_gdp_1x": 32.85,
+      "cl_gdp_oilfree": 71.65,
+      "direct_gdp": 67.77,
+      "roi_100c": 25610,
+      "res": {
+        "sulfur": 0.077,
+        "coal": 0.132,
+        "iron": 1.916,
+        "lead": 0.0,
+        "copper": 0.012,
+        "wood": 0.013,
+        "rubber": 0.075,
+        "oil": 0.172
+      },
+      "oil_of": 0.145,
+      "copper_of": 0.023
+    },
+    {
+      "label": "铅矿 (柴油+黄炸+铁路)",
+      "bid": "building_lead_mine",
+      "main_good": "lead",
+      "tier": "资源建筑",
+      "cost_c": 400,
+      "wf": 3250,
+      "cl_gdp": 72.72,
+      "cl_gdp_1x": 32.85,
+      "cl_gdp_oilfree": 71.65,
+      "direct_gdp": 67.77,
+      "roi_100c": 25610,
+      "res": {
+        "sulfur": 0.077,
+        "coal": 0.132,
+        "iron": 0.109,
+        "lead": 1.807,
+        "copper": 0.012,
+        "wood": 0.013,
+        "rubber": 0.075,
+        "oil": 0.172
+      },
+      "oil_of": 0.145,
+      "copper_of": 0.023
+    },
+    {
+      "label": "铜矿 (柴油+黄炸+铁路) [1.15新]",
+      "bid": "building_copper_mine",
+      "main_good": "copper",
+      "tier": "资源建筑",
+      "cost_c": 400,
+      "wf": 3250,
+      "cl_gdp": 72.72,
+      "cl_gdp_1x": 32.85,
+      "cl_gdp_oilfree": 71.65,
+      "direct_gdp": 67.77,
+      "roi_100c": 25610,
+      "res": {
+        "sulfur": 0.077,
+        "coal": 0.132,
+        "iron": 0.109,
+        "lead": 0.0,
+        "copper": 1.819,
+        "wood": 0.013,
+        "rubber": 0.075,
+        "oil": 0.172
+      },
+      "oil_of": 0.145,
+      "copper_of": 1.804
+    },
+    {
+      "label": "发电厂·燃煤发电",
+      "bid": "building_power_plant",
+      "main_good": "electricity",
+      "tier": "人上人 (T2)",
+      "cost_c": 400,
+      "wf": 1000,
+      "cl_gdp": 72.29,
+      "cl_gdp_1x": 31.12,
+      "cl_gdp_oilfree": 67.57,
+      "direct_gdp": 67.52,
+      "roi_100c": 6890,
+      "res": {
+        "sulfur": 0.038,
+        "coal": 0.659,
+        "iron": 0.143,
+        "lead": 0.0,
+        "copper": 0.204,
+        "wood": 0.006,
+        "rubber": 0.04,
+        "oil": 0.212
+      },
+      "oil_of": 0.092,
+      "copper_of": 0.24
+    },
+    {
+      "label": "肥料厂 (固氮法)",
+      "bid": "building_chemical_plant",
+      "main_good": "fertilizer",
+      "tier": "人上人 (T2)",
+      "cost_c": 800,
+      "wf": 5000,
+      "cl_gdp": 72.16,
+      "cl_gdp_1x": 31.04,
+      "cl_gdp_oilfree": 71.27,
+      "direct_gdp": 50.96,
+      "roi_100c": 13000,
+      "res": {
+        "sulfur": 0.465,
+        "coal": 0.064,
+        "iron": 0.417,
+        "lead": 0.0,
+        "copper": 0.006,
+        "wood": 0.006,
+        "rubber": 0.034,
+        "oil": 0.304
+      },
+      "oil_of": 0.28,
+      "copper_of": 0.016
+    },
+    {
+      "label": "煤矿 (柴油+黄炸+铁路)",
+      "bid": "building_coal_mine",
+      "main_good": "coal",
+      "tier": "资源建筑",
+      "cost_c": 400,
+      "wf": 3250,
+      "cl_gdp": 70.3,
+      "cl_gdp_1x": 31.75,
+      "cl_gdp_oilfree": 69.26,
+      "direct_gdp": 63.64,
+      "roi_100c": 24050,
+      "res": {
+        "sulfur": 0.077,
+        "coal": 1.939,
+        "iron": 0.109,
+        "lead": 0.0,
+        "copper": 0.012,
+        "wood": 0.013,
+        "rubber": 0.075,
+        "oil": 0.172
+      },
+      "oil_of": 0.145,
+      "copper_of": 0.023
+    },
+    {
+      "label": "烟草种植园 (电动卷烟+收音机)",
+      "bid": "building_tobacco_plantation",
+      "main_good": "tobacco",
+      "tier": "顶级 (T1)",
+      "cost_c": 200,
+      "wf": 4000,
+      "cl_gdp": 69.5,
+      "cl_gdp_1x": 28.72,
+      "cl_gdp_oilfree": 67.23,
+      "direct_gdp": 67.84,
+      "roi_100c": 55380,
+      "res": {
+        "sulfur": 0.007,
+        "coal": 0.058,
+        "iron": 0.119,
+        "lead": 0.0,
+        "copper": 0.016,
+        "wood": 0.001,
+        "rubber": 0.019,
+        "oil": 0.083
+      },
+      "oil_of": 0.027,
+      "copper_of": 0.04
+    },
+    {
+      "label": "造船厂 (电焊蒸汽船)",
+      "bid": "building_shipyard",
+      "main_good": "steamers",
+      "tier": "人上人 (T2)",
+      "cost_c": 600,
+      "wf": 5000,
+      "cl_gdp": 69.14,
+      "cl_gdp_1x": 29.16,
+      "cl_gdp_oilfree": 66.3,
+      "direct_gdp": 66.25,
+      "roi_100c": 22533,
+      "res": {
+        "sulfur": 0.023,
+        "coal": 0.243,
+        "iron": 0.335,
+        "lead": 0.0,
+        "copper": 0.043,
+        "wood": 0.004,
+        "rubber": 0.027,
+        "oil": 0.131
+      },
+      "oil_of": 0.059,
+      "copper_of": 0.072
+    },
+    {
+      "label": "工艺装备工坊·钢工具(无橡胶)",
+      "bid": "building_tooling_workshop",
+      "main_good": "tools",
+      "tier": "人上人 (T2)",
+      "cost_c": 600,
+      "wf": 2000,
+      "cl_gdp": 69.07,
+      "cl_gdp_1x": 29.8,
+      "cl_gdp_oilfree": 67.79,
+      "direct_gdp": 66.89,
+      "roi_100c": 9100,
+      "res": {
+        "sulfur": 0.023,
+        "coal": 0.2,
+        "iron": 0.358,
+        "lead": 0.0,
+        "copper": 0.047,
+        "wood": 0.583,
+        "rubber": 0.039,
+        "oil": 0.283
+      },
+      "oil_of": 0.247,
+      "copper_of": 0.06
+    },
+    {
+      "label": "炼钢厂 (电弧炉+旋转阀)",
+      "bid": "building_steel_mill",
+      "main_good": "steel",
+      "tier": "人上人 (T2)",
+      "cost_c": 800,
+      "wf": 3000,
+      "cl_gdp": 67.79,
+      "cl_gdp_1x": 29.75,
+      "cl_gdp_oilfree": 66.59,
+      "direct_gdp": 50.96,
+      "roi_100c": 7800,
+      "res": {
+        "sulfur": 0.055,
+        "coal": 0.444,
+        "iron": 0.995,
+        "lead": 0.0,
+        "copper": 0.032,
+        "wood": 0.009,
+        "rubber": 0.063,
+        "oil": 0.141
+      },
+      "oil_of": 0.11,
+      "copper_of": 0.045
+    },
+    {
+      "label": "弹药厂 (可爆弹+流水线)",
+      "bid": "building_munition_plant",
+      "main_good": "ammunition",
+      "tier": "NPC (T3)",
+      "cost_c": 800,
+      "wf": 2500,
+      "cl_gdp": 65.85,
+      "cl_gdp_1x": 28.18,
+      "cl_gdp_oilfree": 64.99,
+      "direct_gdp": 38.22,
+      "roi_100c": 4875,
+      "res": {
+        "sulfur": 0.221,
+        "coal": 0.11,
+        "iron": 0.099,
+        "lead": 0.291,
+        "copper": 0.179,
+        "wood": 0.037,
+        "rubber": 0.046,
+        "oil": 0.176
+      },
+      "oil_of": 0.153,
+      "copper_of": 0.187
+    },
+    {
+      "label": "家具厂·高档家具(精密+流水线)",
+      "bid": "building_furniture_manufactory",
+      "main_good": "luxury_furniture",
+      "tier": "顶级 (T1)",
+      "cost_c": 600,
+      "wf": 3500,
+      "cl_gdp": 65.58,
+      "cl_gdp_1x": 28.08,
+      "cl_gdp_oilfree": 64.51,
+      "direct_gdp": 69.16,
+      "roi_100c": 16467,
+      "res": {
+        "sulfur": 0.009,
+        "coal": 0.091,
+        "iron": 0.117,
+        "lead": 0.0,
+        "copper": 0.034,
+        "wood": 0.89,
+        "rubber": 0.095,
+        "oil": 0.177
+      },
+      "oil_of": 0.147,
+      "copper_of": 0.046
+    },
+    {
+      "label": "动力机械厂·电力发动机",
+      "bid": "building_motor_industry",
+      "main_good": "engines",
+      "tier": "人上人 (T2)",
+      "cost_c": 800,
+      "wf": 3000,
+      "cl_gdp": 65.37,
+      "cl_gdp_1x": 28.02,
+      "cl_gdp_oilfree": 64.05,
+      "direct_gdp": 53.08,
+      "roi_100c": 8125,
+      "res": {
+        "sulfur": 0.035,
+        "coal": 0.29,
+        "iron": 0.444,
+        "lead": 0.0,
+        "copper": 0.193,
+        "wood": 0.006,
+        "rubber": 0.049,
+        "oil": 0.172
+      },
+      "oil_of": 0.136,
+      "copper_of": 0.204
+    },
+    {
+      "label": "纺织厂·高档衣物(弹性+自动)",
+      "bid": "building_textile_mill",
+      "main_good": "luxury_clothes",
+      "tier": "人上人 (T2)",
+      "cost_c": 600,
+      "wf": 3500,
+      "cl_gdp": 62.46,
+      "cl_gdp_1x": 26.41,
+      "cl_gdp_oilfree": 61.46,
+      "direct_gdp": 72.8,
+      "roi_100c": 17333,
+      "res": {
+        "sulfur": 0.103,
+        "coal": 0.088,
+        "iron": 0.079,
+        "lead": 0.0,
+        "copper": 0.062,
+        "wood": 0.105,
+        "rubber": 0.259,
+        "oil": 0.079
+      },
+      "oil_of": 0.051,
+      "copper_of": 0.073
+    },
+    {
+      "label": "化学合成厂·尼龙(染料+丝绸)",
+      "bid": "building_synthetics_plant",
+      "main_good": "silk",
+      "tier": "人上人 (T2)",
+      "cost_c": 800,
+      "wf": 5000,
+      "cl_gdp": 61.64,
+      "cl_gdp_1x": 25.92,
+      "cl_gdp_oilfree": 61.28,
+      "direct_gdp": 48.41,
+      "roi_100c": 12350,
+      "res": {
+        "sulfur": 0.377,
+        "coal": 0.038,
+        "iron": 0.103,
+        "lead": 0.0,
+        "copper": 0.004,
+        "wood": 0.141,
+        "rubber": 0.022,
+        "oil": 0.095
+      },
+      "oil_of": 0.084,
+      "copper_of": 0.009
+    },
+    {
+      "label": "伐木营地·纯软木(电锯+链锯)",
+      "bid": "building_logging_camp",
+      "main_good": "wood",
+      "tier": "资源建筑",
+      "cost_c": 200,
+      "wf": 2250,
+      "cl_gdp": 61.03,
+      "cl_gdp_1x": 27.59,
+      "cl_gdp_oilfree": 59.6,
+      "direct_gdp": 49.19,
+      "roi_100c": 25740,
+      "res": {
+        "sulfur": 0.009,
+        "coal": 0.105,
+        "iron": 0.118,
+        "lead": 0.0,
+        "copper": 0.025,
+        "wood": 2.731,
+        "rubber": 0.073,
+        "oil": 0.198
+      },
+      "oil_of": 0.155,
+      "copper_of": 0.042
+    },
+    {
+      "label": "伐木营地·专注硬木",
+      "bid": "building_logging_camp",
+      "main_good": "hardwood",
+      "tier": "资源建筑",
+      "cost_c": 200,
+      "wf": 2250,
+      "cl_gdp": 61.03,
+      "cl_gdp_1x": 27.59,
+      "cl_gdp_oilfree": 59.6,
+      "direct_gdp": 49.19,
+      "roi_100c": 25740,
+      "res": {
+        "sulfur": 0.009,
+        "coal": 0.105,
+        "iron": 0.118,
+        "lead": 0.0,
+        "copper": 0.025,
+        "wood": 2.731,
+        "rubber": 0.073,
+        "oil": 0.198
+      },
+      "oil_of": 0.155,
+      "copper_of": 0.042
+    },
+    {
+      "label": "家具厂·纯家具(机械+流水线)",
+      "bid": "building_furniture_manufactory",
+      "main_good": "furniture",
+      "tier": "NPC (T3)",
+      "cost_c": 600,
+      "wf": 2500,
+      "cl_gdp": 60.77,
+      "cl_gdp_1x": 25.96,
+      "cl_gdp_oilfree": 59.71,
+      "direct_gdp": 58.6,
+      "roi_100c": 9967,
+      "res": {
+        "sulfur": 0.009,
+        "coal": 0.091,
+        "iron": 0.106,
+        "lead": 0.0,
+        "copper": 0.04,
+        "wood": 0.825,
+        "rubber": 0.081,
+        "oil": 0.194
+      },
+      "oil_of": 0.162,
+      "copper_of": 0.052
+    },
+    {
+      "label": "鸦片种植园 (自动灌溉+铁路)",
+      "bid": "building_opium_plantation",
+      "main_good": "opium",
+      "tier": "人上人 (T2)",
+      "cost_c": 200,
+      "wf": 3500,
+      "cl_gdp": 60.5,
+      "cl_gdp_1x": 24.9,
+      "cl_gdp_oilfree": 58.31,
+      "direct_gdp": 56.42,
+      "roi_100c": 40300,
+      "res": {
+        "sulfur": 0.004,
+        "coal": 0.039,
+        "iron": 0.069,
+        "lead": 0.0,
+        "copper": 0.006,
+        "wood": 0.001,
+        "rubber": 0.006,
+        "oil": 0.085
+      },
+      "oil_of": 0.023,
+      "copper_of": 0.034
+    },
+    {
+      "label": "捕鲸站 (蒸汽捕鲸+速冻)",
+      "bid": "building_whaling_station",
+      "main_good": "oil",
+      "tier": "资源建筑",
+      "cost_c": 200,
+      "wf": 2000,
+      "cl_gdp": 58.94,
+      "cl_gdp_1x": 26.5,
+      "cl_gdp_oilfree": 57.82,
+      "direct_gdp": 45.84,
+      "roi_100c": 21320,
+      "res": {
+        "sulfur": 0.026,
+        "coal": 0.54,
+        "iron": 0.103,
+        "lead": 0.0,
+        "copper": 0.052,
+        "wood": 0.004,
+        "rubber": 0.027,
+        "oil": 0.088
+      },
+      "oil_of": 0.055,
+      "copper_of": 0.066
+    },
+    {
+      "label": "渔业码头 (蒸汽拖网+速冻)",
+      "bid": "building_fishing_wharf",
+      "main_good": "fish",
+      "tier": "资源建筑",
+      "cost_c": 200,
+      "wf": 2000,
+      "cl_gdp": 56.83,
+      "cl_gdp_1x": 25.55,
+      "cl_gdp_oilfree": 55.73,
+      "direct_gdp": 43.04,
+      "roi_100c": 20020,
+      "res": {
+        "sulfur": 0.023,
+        "coal": 0.455,
+        "iron": 0.103,
+        "lead": 0.0,
+        "copper": 0.055,
+        "wood": 0.004,
+        "rubber": 0.024,
+        "oil": 0.083
+      },
+      "oil_of": 0.049,
+      "copper_of": 0.068
+    },
+    {
+      "label": "造纸厂 (漂白+旋转阀)",
+      "bid": "building_paper_mill",
+      "main_good": "paper",
+      "tier": "人上人 (T2)",
+      "cost_c": 600,
+      "wf": 3000,
+      "cl_gdp": 56.75,
+      "cl_gdp_1x": 24.17,
+      "cl_gdp_oilfree": 56.26,
+      "direct_gdp": 42.47,
+      "roi_100c": 8667,
+      "res": {
+        "sulfur": 0.243,
+        "coal": 0.204,
+        "iron": 0.076,
+        "lead": 0.0,
+        "copper": 0.009,
+        "wood": 0.511,
+        "rubber": 0.05,
+        "oil": 0.091
+      },
+      "oil_of": 0.076,
+      "copper_of": 0.016
+    },
+    {
+      "label": "食品厂·加工食品+烈酒(蒸馏)",
+      "bid": "building_food_industry",
+      "main_good": "liquor",
+      "tier": "顶级 (T1)",
+      "cost_c": 600,
+      "wf": 4100,
+      "cl_gdp": 55.35,
+      "cl_gdp_1x": 23.18,
+      "cl_gdp_oilfree": 54.52,
+      "direct_gdp": 59.97,
+      "roi_100c": 16727,
+      "res": {
+        "sulfur": 0.03,
+        "coal": 0.114,
+        "iron": 0.146,
+        "lead": 0.012,
+        "copper": 0.059,
+        "wood": 0.002,
+        "rubber": 0.021,
+        "oil": 0.124
+      },
+      "oil_of": 0.097,
+      "copper_of": 0.07
+    },
+    {
+      "label": "食品厂·纯加工食品(真空包装)",
+      "bid": "building_food_industry",
+      "main_good": "groceries",
+      "tier": "顶级 (T1)",
+      "cost_c": 600,
+      "wf": 3200,
+      "cl_gdp": 54.45,
+      "cl_gdp_1x": 22.84,
+      "cl_gdp_oilfree": 53.72,
+      "direct_gdp": 56.93,
+      "roi_100c": 12393,
+      "res": {
+        "sulfur": 0.034,
+        "coal": 0.126,
+        "iron": 0.174,
+        "lead": 0.0,
+        "copper": 0.025,
+        "wood": 0.002,
+        "rubber": 0.023,
+        "oil": 0.129
+      },
+      "oil_of": 0.105,
+      "copper_of": 0.034
+    },
+    {
+      "label": "葡萄园 (自动灌溉+铁路)",
+      "bid": "building_vineyard",
+      "main_good": "wine",
+      "tier": "NPC (T3)",
+      "cost_c": 200,
+      "wf": 4000,
+      "cl_gdp": 54.08,
+      "cl_gdp_1x": 22.24,
+      "cl_gdp_oilfree": 52.33,
+      "direct_gdp": 49.37,
+      "roi_100c": 40300,
+      "res": {
+        "sulfur": 0.004,
+        "coal": 0.035,
+        "iron": 0.061,
+        "lead": 0.0,
+        "copper": 0.006,
+        "wood": 0.001,
+        "rubber": 0.005,
+        "oil": 0.076
+      },
+      "oil_of": 0.02,
+      "copper_of": 0.03
+    },
+    {
+      "label": "化学合成厂·纯染料",
+      "bid": "building_synthetics_plant",
+      "main_good": "dye",
+      "tier": "人上人 (T2)",
+      "cost_c": 800,
+      "wf": 5000,
+      "cl_gdp": 51.93,
+      "cl_gdp_1x": 21.76,
+      "cl_gdp_oilfree": 51.68,
+      "direct_gdp": 33.12,
+      "roi_100c": 8450,
+      "res": {
+        "sulfur": 0.397,
+        "coal": 0.034,
+        "iron": 0.102,
+        "lead": 0.0,
+        "copper": 0.003,
+        "wood": 0.003,
+        "rubber": 0.019,
+        "oil": 0.089
+      },
+      "oil_of": 0.081,
+      "copper_of": 0.007
+    },
+    {
+      "label": "电子厂·无线电+电话",
+      "bid": "building_electrics_industry",
+      "main_good": "radios",
+      "tier": "拉完了 (T4)",
+      "cost_c": 800,
+      "wf": 5500,
+      "cl_gdp": 51.71,
+      "cl_gdp_1x": 22.32,
+      "cl_gdp_oilfree": 50.62,
+      "direct_gdp": 39.38,
+      "roi_100c": 11050,
+      "res": {
+        "sulfur": 0.022,
+        "coal": 0.159,
+        "iron": 0.252,
+        "lead": 0.0,
+        "copper": 0.17,
+        "wood": 0.004,
+        "rubber": 0.434,
+        "oil": 0.094
+      },
+      "oil_of": 0.057,
+      "copper_of": 0.183
+    },
+    {
+      "label": "黑麦农场·马铃薯烈酒",
+      "bid": "building_rye_farm",
+      "main_good": "grain",
+      "tier": "NPC (T3)",
+      "cost_c": 200,
+      "wf": 2500,
+      "cl_gdp": 47.56,
+      "cl_gdp_1x": 19.73,
+      "cl_gdp_oilfree": 46.96,
+      "direct_gdp": 36.18,
+      "roi_100c": 18460,
+      "res": {
+        "sulfur": 0.107,
+        "coal": 0.022,
+        "iron": 0.111,
+        "lead": 0.0,
+        "copper": 0.003,
+        "wood": 0.001,
+        "rubber": 0.009,
+        "oil": 0.157
+      },
+      "oil_of": 0.134,
+      "copper_of": 0.012
+    },
+    {
+      "label": "咖啡种植园 (机械湿法+干燥机)",
+      "bid": "building_coffee_plantation",
+      "main_good": "coffee",
+      "tier": "NPC (T3)",
+      "cost_c": 200,
+      "wf": 5500,
+      "cl_gdp": 47.29,
+      "cl_gdp_1x": 19.5,
+      "cl_gdp_oilfree": 46.14,
+      "direct_gdp": 40.07,
+      "roi_100c": 44980,
+      "res": {
+        "sulfur": 0.005,
+        "coal": 0.041,
+        "iron": 0.075,
+        "lead": 0.0,
+        "copper": 0.007,
+        "wood": 0.001,
+        "rubber": 0.037,
+        "oil": 0.071
+      },
+      "oil_of": 0.029,
+      "copper_of": 0.025
+    },
+    {
+      "label": "糖料种植园 (离心分晶+铁路)",
+      "bid": "building_sugar_plantation",
+      "main_good": "sugar",
+      "tier": "NPC (T3)",
+      "cost_c": 200,
+      "wf": 5500,
+      "cl_gdp": 46.89,
+      "cl_gdp_1x": 19.32,
+      "cl_gdp_oilfree": 45.57,
+      "direct_gdp": 41.0,
+      "roi_100c": 46020,
+      "res": {
+        "sulfur": 0.006,
+        "coal": 0.093,
+        "iron": 0.054,
+        "lead": 0.0,
+        "copper": 0.005,
+        "wood": 0.001,
+        "rubber": 0.007,
+        "oil": 0.07
+      },
+      "oil_of": 0.022,
+      "copper_of": 0.026
+    },
+    {
+      "label": "纺织厂·纯衣物(电动+自动织机)",
+      "bid": "building_textile_mill",
+      "main_good": "clothes",
+      "tier": "NPC (T3)",
+      "cost_c": 600,
+      "wf": 2500,
+      "cl_gdp": 46.31,
+      "cl_gdp_1x": 19.24,
+      "cl_gdp_oilfree": 45.45,
+      "direct_gdp": 50.96,
+      "roi_100c": 8667,
+      "res": {
+        "sulfur": 0.075,
+        "coal": 0.093,
+        "iron": 0.077,
+        "lead": 0.0,
+        "copper": 0.068,
+        "wood": 0.002,
+        "rubber": 0.037,
+        "oil": 0.076
+      },
+      "oil_of": 0.044,
+      "copper_of": 0.08
+    },
+    {
+      "label": "畜牧场 (集约羊毛+冷藏列车)",
+      "bid": "building_livestock_ranch",
+      "main_good": "meat",
+      "tier": "NPC (T3)",
+      "cost_c": 200,
+      "wf": 3000,
+      "cl_gdp": 46.12,
+      "cl_gdp_1x": 19.13,
+      "cl_gdp_oilfree": 45.79,
+      "direct_gdp": 39.07,
+      "roi_100c": 23920,
+      "res": {
+        "sulfur": 0.028,
+        "coal": 0.15,
+        "iron": 0.091,
+        "lead": 0.0,
+        "copper": 0.009,
+        "wood": 0.002,
+        "rubber": 0.038,
+        "oil": 0.064
+      },
+      "oil_of": 0.052,
+      "copper_of": 0.015
+    },
+    {
+      "label": "电子厂·纯电话",
+      "bid": "building_electrics_industry",
+      "main_good": "telephones",
+      "tier": "拉完了 (T4)",
+      "cost_c": 800,
+      "wf": 5000,
+      "cl_gdp": 45.98,
+      "cl_gdp_1x": 19.9,
+      "cl_gdp_oilfree": 45.45,
+      "direct_gdp": 35.67,
+      "roi_100c": 9100,
+      "res": {
+        "sulfur": 0.019,
+        "coal": 0.052,
+        "iron": 0.288,
+        "lead": 0.0,
+        "copper": 0.17,
+        "wood": 0.003,
+        "rubber": 0.542,
+        "oil": 0.071
+      },
+      "oil_of": 0.051,
+      "copper_of": 0.177
+    },
+    {
+      "label": "小麦农场·甜菜副产",
+      "bid": "building_wheat_farm",
+      "main_good": "grain",
+      "tier": "NPC (T3)",
+      "cost_c": 200,
+      "wf": 2500,
+      "cl_gdp": 44.63,
+      "cl_gdp_1x": 18.51,
+      "cl_gdp_oilfree": 44.07,
+      "direct_gdp": 32.1,
+      "roi_100c": 16380,
+      "res": {
+        "sulfur": 0.107,
+        "coal": 0.022,
+        "iron": 0.111,
+        "lead": 0.0,
+        "copper": 0.003,
+        "wood": 0.001,
+        "rubber": 0.009,
+        "oil": 0.157
+      },
+      "oil_of": 0.134,
+      "copper_of": 0.012
+    },
+    {
+      "label": "小麦农场 (化肥+压燃拖拉机)",
+      "bid": "building_wheat_farm",
+      "main_good": "grain",
+      "tier": "NPC (T3)",
+      "cost_c": 200,
+      "wf": 2500,
+      "cl_gdp": 43.9,
+      "cl_gdp_1x": 18.21,
+      "cl_gdp_oilfree": 43.35,
+      "direct_gdp": 31.09,
+      "roi_100c": 15860,
+      "res": {
+        "sulfur": 0.107,
+        "coal": 0.022,
+        "iron": 0.111,
+        "lead": 0.0,
+        "copper": 0.003,
+        "wood": 0.001,
+        "rubber": 0.009,
+        "oil": 0.157
+      },
+      "oil_of": 0.134,
+      "copper_of": 0.012
+    },
+    {
+      "label": "丝绸种植园 (自动灌溉+铁路)",
+      "bid": "building_silk_plantation",
+      "main_good": "silk",
+      "tier": "拉完了 (T4)",
+      "cost_c": 200,
+      "wf": 4000,
+      "cl_gdp": 43.26,
+      "cl_gdp_1x": 17.79,
+      "cl_gdp_oilfree": 41.86,
+      "direct_gdp": 36.63,
+      "roi_100c": 29900,
+      "res": {
+        "sulfur": 0.004,
+        "coal": 0.035,
+        "iron": 0.061,
+        "lead": 0.0,
+        "copper": 0.006,
+        "wood": 0.001,
+        "rubber": 0.005,
+        "oil": 0.076
+      },
+      "oil_of": 0.02,
+      "copper_of": 0.03
+    },
+    {
+      "label": "茶叶种植园 (自动灌溉+铁路)",
+      "bid": "building_tea_plantation",
+      "main_good": "tea",
+      "tier": "拉完了 (T4)",
+      "cost_c": 200,
+      "wf": 5000,
+      "cl_gdp": 39.67,
+      "cl_gdp_1x": 16.28,
+      "cl_gdp_oilfree": 38.77,
+      "direct_gdp": 34.65,
+      "roi_100c": 35360,
+      "res": {
+        "sulfur": 0.003,
+        "coal": 0.025,
+        "iron": 0.044,
+        "lead": 0.0,
+        "copper": 0.004,
+        "wood": 0.0,
+        "rubber": 0.004,
+        "oil": 0.053
+      },
+      "oil_of": 0.014,
+      "copper_of": 0.021
+    },
+    {
+      "label": "染料种植园 (自动灌溉+铁路)",
+      "bid": "building_dye_plantation",
+      "main_good": "dye",
+      "tier": "拉完了 (T4)",
+      "cost_c": 200,
+      "wf": 5500,
+      "cl_gdp": 36.92,
+      "cl_gdp_1x": 15.15,
+      "cl_gdp_oilfree": 36.0,
+      "direct_gdp": 31.27,
+      "roi_100c": 35100,
+      "res": {
+        "sulfur": 0.003,
+        "coal": 0.026,
+        "iron": 0.046,
+        "lead": 0.0,
+        "copper": 0.004,
+        "wood": 0.0,
+        "rubber": 0.004,
+        "oil": 0.058
+      },
+      "oil_of": 0.015,
+      "copper_of": 0.023
+    },
+    {
+      "label": "艺术学院 (电影艺术)",
+      "bid": "building_art_academy",
+      "main_good": "fine_art",
+      "tier": "拉完了 (T4)",
+      "cost_c": 400,
+      "wf": 5000,
+      "cl_gdp": 36.78,
+      "cl_gdp_1x": 15.22,
+      "cl_gdp_oilfree": 36.57,
+      "direct_gdp": 25.48,
+      "roi_100c": 13000,
+      "res": {
+        "sulfur": 0.039,
+        "coal": 0.075,
+        "iron": 0.056,
+        "lead": 0.0,
+        "copper": 0.013,
+        "wood": 0.075,
+        "rubber": 0.049,
+        "oil": 0.043
+      },
+      "oil_of": 0.033,
+      "copper_of": 0.017
+    },
+    {
+      "label": "香蕉种植园 (自动灌溉+铁路)",
+      "bid": "building_banana_plantation",
+      "main_good": "fruit",
+      "tier": "拉完了 (T4)",
+      "cost_c": 200,
+      "wf": 4000,
+      "cl_gdp": 32.45,
+      "cl_gdp_1x": 13.34,
+      "cl_gdp_oilfree": 31.4,
+      "direct_gdp": 23.89,
+      "roi_100c": 19500,
+      "res": {
+        "sulfur": 0.004,
+        "coal": 0.035,
+        "iron": 0.061,
+        "lead": 0.0,
+        "copper": 0.006,
+        "wood": 0.001,
+        "rubber": 0.005,
+        "oil": 0.076
+      },
+      "oil_of": 0.02,
+      "copper_of": 0.03
+    },
+    {
+      "label": "橡胶种植园 (自动灌溉+铁路)",
+      "bid": "building_rubber_plantation",
+      "main_good": "rubber",
+      "tier": "资源建筑",
+      "cost_c": 200,
+      "wf": 5000,
+      "cl_gdp": 31.8,
+      "cl_gdp_1x": 14.66,
+      "cl_gdp_oilfree": 31.04,
+      "direct_gdp": 25.71,
+      "roi_100c": 29900,
+      "res": {
+        "sulfur": 0.003,
+        "coal": 0.025,
+        "iron": 0.045,
+        "lead": 0.0,
+        "copper": 0.004,
+        "wood": 0.0,
+        "rubber": 1.782,
+        "oil": 0.056
+      },
+      "oil_of": 0.015,
+      "copper_of": 0.022
+    },
+    {
+      "label": "棉花种植园 (自动灌溉+铁路)",
+      "bid": "building_cotton_plantation",
+      "main_good": "fabric",
+      "tier": "拉完了 (T4)",
+      "cost_c": 200,
+      "wf": 6000,
+      "cl_gdp": 30.37,
+      "cl_gdp_1x": 12.46,
+      "cl_gdp_oilfree": 29.67,
+      "direct_gdp": 24.42,
+      "roi_100c": 29900,
+      "res": {
+        "sulfur": 0.003,
+        "coal": 0.024,
+        "iron": 0.043,
+        "lead": 0.0,
+        "copper": 0.004,
+        "wood": 0.0,
+        "rubber": 0.004,
+        "oil": 0.053
+      },
+      "oil_of": 0.014,
+      "copper_of": 0.021
+    },
+    {
+      "label": "水稻农场 (化肥+蒸汽脱粒)",
+      "bid": "building_rice_farm",
+      "main_good": "grain",
+      "tier": "拉完了 (T4)",
+      "cost_c": 200,
+      "wf": 7000,
+      "cl_gdp": 28.44,
+      "cl_gdp_1x": 11.75,
+      "cl_gdp_oilfree": 28.36,
+      "direct_gdp": 16.02,
+      "roi_100c": 22880,
+      "res": {
+        "sulfur": 0.084,
+        "coal": 0.041,
+        "iron": 0.087,
+        "lead": 0.0,
+        "copper": 0.002,
+        "wood": 0.001,
+        "rubber": 0.019,
+        "oil": 0.063
+      },
+      "oil_of": 0.058,
+      "copper_of": 0.005
+    },
+    {
+      "label": "城镇中心 (拱廊+电灯+机动车)",
+      "bid": "building_urban_center",
+      "main_good": "services",
+      "tier": "拉完了 (T4)",
+      "cost_c": 0,
+      "wf": 5100,
+      "cl_gdp": 21.7,
+      "cl_gdp_1x": 13.12,
+      "cl_gdp_oilfree": 21.63,
+      "direct_gdp": 17.13,
+      "roi_100c": 0,
+      "res": {
+        "sulfur": 0.003,
+        "coal": 0.025,
+        "iron": 0.018,
+        "lead": 0.009,
+        "copper": 0.021,
+        "wood": 0.0,
+        "rubber": 0.01,
+        "oil": 0.023
+      },
+      "oil_of": 0.017,
+      "copper_of": 0.024
+    }
+  ],
+  "prestige_goods": [
+    {
+      "base_good": "engines",
+      "zh": "发动机",
+      "category": "industrial",
+      "price": 60,
+      "tier": "夯 (T0)",
+      "cl_gdp": 83.72,
+      "down_count": 33,
+      "top_down": [
+        "油井 (内燃机+罐车) (+13.3%)",
+        "橡胶种植园 (自动灌溉+铁路) (+13.3%)",
+        "鸦片种植园 (自动灌溉+铁路) (+13.3%)",
+        "葡萄园 (自动灌溉+铁路) (+13.3%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "希肖发动机",
+        "布吕恩型引擎",
+        "厄利孔引擎"
+      ],
+      "companies": [
+        "厄利孔机械制造厂",
+        "布吕恩第一机械制造公司",
+        "席绍船厂"
+      ],
+      "reason": "全游戏覆盖最广(33建筑)，直给油井+13.3%、橡胶园+13.3%、铁路+13~15%吞吐，解封硬上限第一神格。",
+      "trend": "夯 → 夯"
+    },
+    {
+      "base_good": "glass",
+      "zh": "玻璃",
+      "category": "industrial",
+      "price": 40,
+      "tier": "夯 (T0)",
+      "cl_gdp": 83.19,
+      "down_count": 4,
+      "top_down": [
+        "钢框建造部门 (+5.9%)",
+        "城镇中心 (拱廊+电灯+机动车) (+4.1%)",
+        "电焊建造部门 (+4.0%)",
+        "食品厂·加工食品+烈酒(蒸馏) (+0.8%)"
+      ],
+      "hijack": [
+        "家用物品 +23.8"
+      ],
+      "variants": [
+        "波希米亚水晶"
+      ],
+      "companies": [
+        "路德维希·莫泽和泽内玻璃厂"
+      ],
+      "reason": "唯一投入+消费双料神格：钢框建造+5.9%、电焊+4.0%，家用物品组Δ=+23.8狂牛家具与纸张。",
+      "trend": "夯 → 夯"
+    },
+    {
+      "base_good": "explosives",
+      "zh": "炸药",
+      "category": "industrial",
+      "price": 50,
+      "tier": "夯 (T0)",
+      "cl_gdp": 78.01,
+      "down_count": 9,
+      "top_down": [
+        "弹药厂 (可爆弹+流水线) (+10.7%)",
+        "煤矿 (柴油+黄炸+铁路) (+6.6%)",
+        "金矿 (柴油+黄炸+铁路) (+6.1%)",
+        "硫矿 (柴油+黄炸+铁路) (+6.1%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "高级炸药"
+      ],
+      "companies": [
+        "先进弹药集团"
+      ],
+      "reason": "自身闭环78.0且零铅零胶，直给含1.15新增铜矿在内的全部6大矿山+6.6%~8%吞吐与建造加成。",
+      "trend": "夯 → 夯"
+    },
+    {
+      "base_good": "tools",
+      "zh": "工具",
+      "category": "industrial",
+      "price": 40,
+      "tier": "夯 (T0)",
+      "cl_gdp": 77.95,
+      "down_count": 35,
+      "top_down": [
+        "咖啡种植园 (机械湿法+干燥机) (+8.3%)",
+        "艺术学院 (电影艺术) (+8.0%)",
+        "煤矿 (柴油+黄炸+铁路) (+8.0%)",
+        "伐木营地·纯软木(电锯+链锯) (+7.9%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "菲斯卡工具",
+        "精密工具"
+      ],
+      "companies": [
+        "匈牙利王家钢铁机械厂",
+        "库帕斯",
+        "约翰·科克里尔股份有限公司",
+        "菲斯卡斯股份有限公司",
+        "金属制品集团",
+        "马西-哈里斯有限公司"
+      ],
+      "reason": "覆盖35种建筑（全游戏第一），从铁框一路用到电焊与全六大矿山，全周期万能母机。",
+      "trend": "夯 → 夯"
+    },
+    {
+      "base_good": "steel",
+      "zh": "钢",
+      "category": "industrial",
+      "price": 50,
+      "tier": "夯 (T0)",
+      "cl_gdp": 67.79,
+      "down_count": 13,
+      "top_down": [
+        "工艺装备工坊·机械钢工具 (+12.2%)",
+        "动力机械厂·电力发动机 (+11.3%)",
+        "火炮铸造厂 (后坐式+流水线) (+10.7%)",
+        "造船厂 (电焊蒸汽船) (+10.0%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "谢菲尔德钢",
+        "精炼钢"
+      ],
+      "companies": [
+        "伊尔瓦",
+        "伊帕内马铸造厂",
+        "住友",
+        "利尔波普-劳-勒文施泰因",
+        "博尔科-沃恩公司",
+        "卡内基钢铁公司"
+      ],
+      "reason": "钢框建造+9.3%、电焊+7.2%、工具+12.2%、电发+11.3%；1.15住友兼管铜矿+精炼钢堪称版本之子。",
+      "trend": "夯 → 夯"
+    },
+    {
+      "base_good": "oil",
+      "zh": "油",
+      "category": "industrial",
+      "price": 40,
+      "tier": "顶级 (T1)",
+      "cl_gdp": 105.26,
+      "down_count": 31,
+      "top_down": [
+        "港口 (现代港口·商船) (+10.7%)",
+        "发电厂·燃油发电 (+10.0%)",
+        "动力机械厂·柴油发动机 (+8.7%)",
+        "玻璃厂·纯玻璃(塑料+吹瓶机) (+8.3%)"
+      ],
+      "hijack": [
+        "加热供暖 +36.8"
+      ],
+      "variants": [
+        "巴库石油"
+      ],
+      "companies": [
+        "诺贝尔兄弟公司"
+      ],
+      "reason": "闭环人均105.3全游戏第一，覆盖31种后期建筑且供暖Δ=+36.8；仅受巴库地域与公司槽竞争限制。",
+      "trend": "顶级 → 顶级"
+    },
+    {
+      "base_good": "small_arms",
+      "zh": "轻武器",
+      "category": "military",
+      "price": 60,
+      "tier": "顶级 (T1)",
+      "cl_gdp": 97.45,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "休闲 +42.6"
+      ],
+      "variants": [
+        "柯尔特左轮手枪",
+        "圣艾蒂安步枪",
+        "强力轻武器"
+      ],
+      "companies": [
+        "伊热夫斯克兵工厂",
+        "兵器集团",
+        "国家武器厂",
+        "圣艾蒂安武器制造厂",
+        "奥地利军械公司",
+        "扎斯塔瓦武器公司"
+      ],
+      "reason": "1.15非资源闭环人均第一(97.5)！休闲组Δ=+42.6狂吸艺术品/服务高富消费，兼顾陆军战力。",
+      "trend": "顶级 → 顶级"
+    },
+    {
+      "base_good": "porcelain",
+      "zh": "瓷器",
+      "category": "luxury",
+      "price": 70,
+      "tier": "顶级 (T1)",
+      "cl_gdp": 88.76,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "高档物品 +31.2"
+      ],
+      "variants": [
+        "广州瓷器",
+        "迈森瓷器",
+        "萨摩瓷器"
+      ],
+      "companies": [
+        "景德镇窑",
+        "迈森王家瓷器生产厂",
+        "锦光山宗兵卫"
+      ],
+      "reason": "闭环人均高达88.8！高档物品组Δ=+31.2屠杀丝绸与无线电；与波希米亚水晶同厂竞争但单品极强。",
+      "trend": "NPC/顶级争议 → 顶级"
+    },
+    {
+      "base_good": "automobiles",
+      "zh": "汽车",
+      "category": "luxury",
+      "price": 100,
+      "tier": "顶级 (T1)",
+      "cl_gdp": 86.81,
+      "down_count": 1,
+      "top_down": [
+        "城镇中心 (拱廊+电灯+机动车) (+5.1%)"
+      ],
+      "hijack": [
+        "自由流动 +11.9",
+        "休闲 +31.9"
+      ],
+      "variants": [
+        "福特汽车",
+        "都灵汽车"
+      ],
+      "companies": [
+        "福特汽车公司",
+        "菲亚特"
+      ],
+      "reason": "自由流动(+11.9)与休闲(+31.9)双消费巨兽，自带汽车厂强力吞吐；仅因启动晚且吃橡胶(0.41)与油(0.36)居T1。",
+      "trend": "顶级 → 顶级"
+    },
+    {
+      "base_good": "iron",
+      "zh": "铁",
+      "category": "industrial",
+      "price": 40,
+      "tier": "顶级 (T1)",
+      "cl_gdp": 72.72,
+      "down_count": 9,
+      "top_down": [
+        "炼钢厂 (电弧炉+旋转阀) (+12.7%)",
+        "铁框建造部门 (+11.1%)",
+        "肥料厂 (固氮法) (+6.0%)",
+        "电子厂·纯电话 (+5.7%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "厄勒格伦德精铁",
+        "俄罗斯铁"
+      ],
+      "companies": [
+        "卢奥萨瓦拉-基鲁纳瓦拉股份公司",
+        "新俄罗斯有限公司"
+      ],
+      "reason": "炼钢厂+12.7%、铁框建造+11.1%、肥料+6.0%；1.15新增俄罗斯铁显著扩大可用范围。",
+      "trend": "顶级 → 顶级"
+    },
+    {
+      "base_good": "groceries",
+      "zh": "加工食品",
+      "category": "staple",
+      "price": 30,
+      "tier": "顶级 (T1)",
+      "cl_gdp": 54.45,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "基础食品 +9.6",
+        "高档食品 +12.3"
+      ],
+      "variants": [
+        "万字酱油",
+        "合作社黄油",
+        "精品加工食品"
+      ],
+      "companies": [
+        "优质食品",
+        "拉米雷斯父子公司",
+        "生力",
+        "科汉森",
+        "邦吉与博恩公司",
+        "野田酱油株式会社"
+      ],
+      "reason": "横跨基础食品(+9.6)与高档食品(+12.3)两大全民刚需组，1.15新增万字酱油与合作社黄油更易普及。",
+      "trend": "顶级 → 顶级"
+    },
+    {
+      "base_good": "sulfur",
+      "zh": "硫磺",
+      "category": "industrial",
+      "price": 50,
+      "tier": "人上人 (T2)",
+      "cl_gdp": 101.01,
+      "down_count": 5,
+      "top_down": [
+        "化学合成厂·纯染料 (+10.5%)",
+        "肥料厂 (固氮法) (+10.0%)",
+        "化学合成厂·尼龙(染料+丝绸) (+9.5%)",
+        "炸药厂 (氯碱法) (+8.0%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "西西里硫磺"
+      ],
+      "companies": [
+        "盎格鲁-西西里硫磺公司"
+      ],
+      "reason": "闭环人均101.0矿业第二，化肥+10.0%、合成染料+10.5%、炸药+7.1%，仅受西西里地域约束。",
+      "trend": "NPC → 人上人"
+    },
+    {
+      "base_good": "merchant_marine",
+      "zh": "商船",
+      "category": "staple",
+      "price": 50,
+      "tier": "人上人 (T2)",
+      "cl_gdp": 89.76,
+      "down_count": 1,
+      "top_down": [
+        "贸易中心(超大宗) (+20.0%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "白星班轮",
+        "高速商船"
+      ],
+      "companies": [
+        "A·P·默勒",
+        "因乔斯蒂公司",
+        "安田",
+        "巴拿马运河公司",
+        "白星航运公司",
+        "苏伊士运河公司"
+      ],
+      "reason": "闭环人均89.8，贸易中心唯一投入品吃满+20%吞吐！大经济闭环无用，但外贸流/贸易国直接封神。",
+      "trend": "NPC → 人上人(外贸T0)"
+    },
+    {
+      "base_good": "aeroplanes",
+      "zh": "飞机",
+      "category": "military",
+      "price": 80,
+      "tier": "人上人 (T2)",
+      "cl_gdp": 74.06,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "休闲 +17.8"
+      ],
+      "variants": [
+        "西科斯基飞机"
+      ],
+      "companies": [
+        "俄罗斯‑波罗的车辆制造厂"
+      ],
+      "reason": "1.15.3全新名贵(西科斯基飞机)：休闲组Δ=+17.8碾压艺术品与无线电+空军战力，但略摊薄汽车产能。",
+      "trend": "1.15新增 → 人上人"
+    },
+    {
+      "base_good": "tobacco",
+      "zh": "烟草",
+      "category": "luxury",
+      "price": 40,
+      "tier": "人上人 (T2)",
+      "cl_gdp": 69.5,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "麻醉品 +12.4",
+        "兴奋剂 +24.8"
+      ],
+      "variants": [
+        "土耳其烟草",
+        "巴斯玛烟草",
+        "雪茄"
+      ],
+      "companies": [
+        "奥斯曼烟草公司",
+        "罗德里格斯·阿圭列斯公司",
+        "联合烟草工厂股份公司"
+      ],
+      "reason": "1.15最大农业黑马！电动卷烟机使闭环飙至69.5，麻醉品(+12.4)与兴奋剂(+24.8)双组乱杀茶/糖/酒。",
+      "trend": "人上人 → 人上人(强升)"
+    },
+    {
+      "base_good": "luxury_furniture",
+      "zh": "高档家具",
+      "category": "luxury",
+      "price": 60,
+      "tier": "人上人 (T2)",
+      "cl_gdp": 65.58,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "高档物品 +1.4"
+      ],
+      "variants": [
+        "英格兰家具"
+      ],
+      "companies": [
+        "梅普尔公司"
+      ],
+      "reason": "闭环65.6且零铅低胶，高档物品组稳健正牛(+1.4)，林业大国优选。",
+      "trend": "人上人 → 人上人"
+    },
+    {
+      "base_good": "luxury_clothes",
+      "zh": "高档衣物",
+      "category": "luxury",
+      "price": 60,
+      "tier": "人上人 (T2)",
+      "cl_gdp": 62.46,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "高档物品 -2.6"
+      ],
+      "variants": [
+        "高级时装",
+        "棉缎服装"
+      ],
+      "companies": [
+        "克伦霍尔姆制造厂",
+        "沃斯高级时装公司"
+      ],
+      "reason": "闭环62.5，高档物品中坚（需配合成尼龙而非天然丝绸）。",
+      "trend": "人上人 → 人上人"
+    },
+    {
+      "base_good": "paper",
+      "zh": "纸张",
+      "category": "staple",
+      "price": 30,
+      "tier": "人上人 (T2)",
+      "cl_gdp": 56.75,
+      "down_count": 5,
+      "top_down": [
+        "政府行政(标准档案) (+20.0%)",
+        "大学(分析哲学) (+20.0%)",
+        "政府行政(电话交换) (+12.6%)",
+        "艺术学院 (电影艺术) (+9.0%)"
+      ],
+      "hijack": [
+        "家用物品 -15.2"
+      ],
+      "variants": [
+        "和纸",
+        "工艺纸品"
+      ],
+      "companies": [
+        "三菱",
+        "多布鲁什造纸厂",
+        "纸张与纸浆公司",
+        "诺基亚",
+        "雅各布·克莱因公司"
+      ],
+      "reason": "大学与行政唯一+20%吞吐神技（1.15新增和纸）；但家用物品组负牛玻璃(-15.2)，属功能特化装。",
+      "trend": "NPC → 人上人(科研行政专精)"
+    },
+    {
+      "base_good": "artillery",
+      "zh": "火炮",
+      "category": "military",
+      "price": 70,
+      "tier": "NPC (T3)",
+      "cl_gdp": 87.83,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [],
+      "variants": [
+        "克虏伯炮",
+        "施奈德炮",
+        "速射火炮"
+      ],
+      "companies": [
+        "弗里德里希·克虏伯",
+        "施耐德公司",
+        "普提洛夫工厂协会",
+        "特鲁维亚武器厂",
+        "莱茵金属"
+      ],
+      "reason": "闭环87.8极高但无民用消费与工业下游，纯陆战军事装。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "fertilizer",
+      "zh": "肥料",
+      "category": "industrial",
+      "price": 30,
+      "tier": "NPC (T3)",
+      "cl_gdp": 72.16,
+      "down_count": 7,
+      "top_down": [
+        "水稻农场 (化肥+蒸汽脱粒) (+16.1%)",
+        "小麦农场 (化肥+压燃拖拉机) (+15.2%)",
+        "小麦农场·甜菜副产 (+15.2%)",
+        "黑麦农场·马铃薯烈酒 (+15.2%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "浓缩肥料"
+      ],
+      "companies": [
+        "化工集团",
+        "摩洛哥磷酸盐集团",
+        "联合制造公司"
+      ],
+      "reason": "农田+15~16%吞吐，但主粮农田本身非高产核心。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "steamers",
+      "zh": "蒸汽船",
+      "category": "industrial",
+      "price": 70,
+      "tier": "NPC (T3)",
+      "cl_gdp": 69.14,
+      "down_count": 3,
+      "top_down": [
+        "港口 (现代港口·商船) (+9.3%)",
+        "渔业码头 (蒸汽拖网+速冻) (+5.7%)",
+        "捕鲸站 (蒸汽捕鲸+速冻) (+5.1%)"
+      ],
+      "hijack": [
+        "休闲 +12.0"
+      ],
+      "variants": [
+        "克莱德造班轮"
+      ],
+      "companies": [
+        "约翰·布朗公司"
+      ],
+      "reason": "港口+9.3%、渔业+5.7%、休闲+12.0，实用但冷门。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "hardwood",
+      "zh": "硬木",
+      "category": "industrial",
+      "price": 40,
+      "tier": "NPC (T3)",
+      "cl_gdp": 61.03,
+      "down_count": 3,
+      "top_down": [
+        "家具厂·高档家具(精密+流水线) (+6.6%)",
+        "武器厂 (栓动步枪+流水线) (+2.5%)",
+        "汽车+飞机 (含飞机产线) (+1.5%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "缅甸柚木",
+        "黄檀木"
+      ],
+      "companies": [
+        "克拉宾·伊尔芒斯公司",
+        "孟买缅甸贸易公司"
+      ],
+      "reason": "高档家具+6.6%、武器+2.5%，覆盖面较窄。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "opium",
+      "zh": "鸦片",
+      "category": "luxury",
+      "price": 50,
+      "tier": "NPC (T3)",
+      "cl_gdp": 60.5,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "麻醉品 -0.6",
+        "休闲 +2.6"
+      ],
+      "variants": [
+        "孟加拉鸦片",
+        "高纯鸦片"
+      ],
+      "companies": [
+        "东印度公司",
+        "大东方种植有限公司",
+        "沙逊洋行",
+        "鸦片出口公司"
+      ],
+      "reason": "闭环60.5不差，但消费组几乎中性，主要靠公司附带收益。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "fish",
+      "zh": "鱼类",
+      "category": "staple",
+      "price": 20,
+      "tier": "NPC (T3)",
+      "cl_gdp": 56.83,
+      "down_count": 2,
+      "top_down": [
+        "食品厂·纯加工食品(真空包装) (+3.0%)",
+        "食品厂·加工食品+烈酒(蒸馏) (+2.3%)"
+      ],
+      "hijack": [
+        "基础食品 +12.2"
+      ],
+      "variants": [
+        "精选鱼类"
+      ],
+      "companies": [
+        "哈得孙湾公司",
+        "联合渔业"
+      ],
+      "reason": "基础食品Δ=+12.2表现不错，但总供给受渔场上限约束且被加工食品挤压。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "liquor",
+      "zh": "烈酒",
+      "category": "luxury",
+      "price": 30,
+      "tier": "NPC (T3)",
+      "cl_gdp": 55.35,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "麻醉品 -8.6"
+      ],
+      "variants": [
+        "斯米诺伏特加",
+        "百加得朗姆酒"
+      ],
+      "companies": [
+        "伏特加专营",
+        "百加得公司"
+      ],
+      "reason": "麻醉品组-8.6被烟草压制，纯附带产出。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "wine",
+      "zh": "葡萄酒",
+      "category": "luxury",
+      "price": 50,
+      "tier": "NPC (T3)",
+      "cl_gdp": 54.08,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "麻醉品 -7.5",
+        "高档饮品 +10.6"
+      ],
+      "variants": [
+        "香槟",
+        "雪莉酒",
+        "波特酒"
+      ],
+      "companies": [
+        "佩德罗·多梅克酒庄",
+        "杜罗河上游葡萄通用公司",
+        "葡萄种植者联合总会"
+      ],
+      "reason": "高档饮品+10.6但麻醉品-7.5，正负基本抵消。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "dye",
+      "zh": "染料",
+      "category": "industrial",
+      "price": 40,
+      "tier": "NPC (T3)",
+      "cl_gdp": 51.93,
+      "down_count": 4,
+      "top_down": [
+        "纺织厂·纯衣物(电动+自动织机) (+5.0%)",
+        "造纸厂 (漂白+旋转阀) (+4.0%)",
+        "纺织厂·高档衣物(弹性+自动) (+3.7%)",
+        "玻璃厂·骨瓷+玻璃 (+2.9%)"
+      ],
+      "hijack": [],
+      "variants": [
+        "德意志苯胺"
+      ],
+      "companies": [
+        "巴斯夫"
+      ],
+      "reason": "纺织+5%、造纸+4%，投入占比偏低。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "coffee",
+      "zh": "咖啡",
+      "category": "luxury",
+      "price": 50,
+      "tier": "NPC (T3)",
+      "cl_gdp": 47.29,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "高档饮品 +3.1",
+        "兴奋剂 -3.7"
+      ],
+      "variants": [
+        "爪哇咖啡",
+        "特选咖啡"
+      ],
+      "companies": [
+        "尼德兰贸易公司",
+        "标准殖民地产品"
+      ],
+      "reason": "1.15新PM提升至47.3，高档饮品+3.1/兴奋剂-3.7基本中性。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "sugar",
+      "zh": "糖",
+      "category": "luxury",
+      "price": 30,
+      "tier": "NPC (T3)",
+      "cl_gdp": 46.89,
+      "down_count": 2,
+      "top_down": [
+        "食品厂·加工食品+烈酒(蒸馏) (+6.5%)",
+        "食品厂·纯加工食品(真空包装) (+4.5%)"
+      ],
+      "hijack": [
+        "高档食品 +0.1",
+        "兴奋剂 -4.3"
+      ],
+      "variants": [
+        "哈瓦那糖"
+      ],
+      "companies": [
+        "大型制糖厂"
+      ],
+      "reason": "1.15离心分晶机救活糖园至46.9，食品厂+4.5~6.5%，但兴奋剂(-4.3)偏弱。",
+      "trend": "人上人 → NPC"
+    },
+    {
+      "base_good": "clothes",
+      "zh": "衣物",
+      "category": "staple",
+      "price": 30,
+      "tier": "NPC (T3)",
+      "cl_gdp": 46.31,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "简朴衣物 +15.9"
+      ],
+      "variants": [
+        "名牌服装"
+      ],
+      "companies": [
+        "I·K·波兹南斯基棉纺织厂",
+        "伊斯兰公司",
+        "优衣公司",
+        "伯南布哥纺织公司",
+        "南定纺织厂",
+        "塔塔集团"
+      ],
+      "reason": "简朴衣物+15.9，但中后期高SoL后迅速退场，标准衣物组无竞品可牛。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "grain",
+      "zh": "谷物",
+      "category": "staple",
+      "price": 20,
+      "tier": "NPC (T3)",
+      "cl_gdp": 43.9,
+      "down_count": 3,
+      "top_down": [
+        "畜牧场 (集约羊毛+冷藏列车) (+7.7%)",
+        "食品厂·纯加工食品(真空包装) (+5.0%)",
+        "食品厂·加工食品+烈酒(蒸馏) (+3.9%)"
+      ],
+      "hijack": [
+        "基础食品 -3.8"
+      ],
+      "variants": [
+        "潘诺尼亚上等面粉",
+        "优质谷物"
+      ],
+      "companies": [
+        "东洋拓殖株式会社",
+        "优质谷物公司",
+        "伯恩哈德·格林",
+        "农业发展会社",
+        "哈里托年科父子",
+        "宣和局"
+      ],
+      "reason": "基础食品轻度负牛(-3.8)，仅靠食品厂+5%抵消。",
+      "trend": "NPC → NPC"
+    },
+    {
+      "base_good": "tea",
+      "zh": "茶叶",
+      "category": "luxury",
+      "price": 50,
+      "tier": "NPC (T3)",
+      "cl_gdp": 39.67,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "高档饮品 -9.7",
+        "兴奋剂 -13.9"
+      ],
+      "variants": [
+        "阿萨姆茶",
+        "中国茶"
+      ],
+      "companies": [
+        "翁隆盛茶号",
+        "阿萨姆公司"
+      ],
+      "reason": "高档饮品-9.7、兴奋剂-13.9已逼近负面，仅在历史强力公司白送时接受。",
+      "trend": "NPC → NPC(偏弱)"
+    },
+    {
+      "base_good": "ironclads",
+      "zh": "铁甲舰",
+      "category": "military",
+      "price": 80,
+      "tier": "NPC (T3)",
+      "cl_gdp": 0.0,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [],
+      "variants": [
+        "阿姆斯特朗船"
+      ],
+      "companies": [],
+      "reason": "1.15移除了军用造船厂，阿姆斯特朗船脱离常规民用工厂体系，仅剩海军战力。",
+      "trend": "NPC → NPC(已改制)"
+    },
+    {
+      "base_good": "furniture",
+      "zh": "家具",
+      "category": "staple",
+      "price": 30,
+      "tier": "拉完了 (T4)",
+      "cl_gdp": 60.77,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "粗制物品 -0.3",
+        "家用物品 -13.6"
+      ],
+      "variants": [
+        "曲木家具",
+        "时尚家具"
+      ],
+      "companies": [
+        "优质家居用品",
+        "托内特兄弟"
+      ],
+      "reason": "家用物品组Δ=-13.6，把83.2的玻璃消费倒牛回60.8普通家具。",
+      "trend": "拉 → 拉完了"
+    },
+    {
+      "base_good": "radios",
+      "zh": "无线电",
+      "category": "luxury",
+      "price": 80,
+      "tier": "拉完了 (T4)",
+      "cl_gdp": 51.71,
+      "down_count": 1,
+      "top_down": [
+        "烟草种植园 (电动卷烟+收音机) (+2.4%)"
+      ],
+      "hijack": [
+        "高档物品 -16.4",
+        "休闲 -7.0"
+      ],
+      "variants": [
+        "拉迪奥拉收音机",
+        "小教堂收音机",
+        "费兰蒂电子设备"
+      ],
+      "companies": [
+        "费兰蒂公司",
+        "通用电气",
+        "飞利浦"
+      ],
+      "reason": "高档物品-16.4、休闲-7.0，1.15改吃0.43橡胶+0.17铜+50电，全面拖垮上限。",
+      "trend": "拉 → 拉完了"
+    },
+    {
+      "base_good": "meat",
+      "zh": "肉类",
+      "category": "luxury",
+      "price": 30,
+      "tier": "拉完了 (T4)",
+      "cl_gdp": 46.12,
+      "down_count": 2,
+      "top_down": [
+        "食品厂·纯加工食品(真空包装) (+3.0%)",
+        "食品厂·加工食品+烈酒(蒸馏) (+2.3%)"
+      ],
+      "hijack": [
+        "基础食品 -1.2",
+        "高档食品 -1.0"
+      ],
+      "variants": [
+        "拉普拉塔牛肉",
+        "橡果饲猪肉",
+        "优质肉类"
+      ],
+      "companies": [
+        "俄美公司",
+        "屠宰公司",
+        "布料生产者联合会",
+        "桑西内纳冷冻肉品公司"
+      ],
+      "reason": "双食品组(-1.2/-1.0)把加工食品消费倒牛回低效畜牧场。",
+      "trend": "拉 → 拉完了"
+    },
+    {
+      "base_good": "telephones",
+      "zh": "电话机",
+      "category": "luxury",
+      "price": 70,
+      "tier": "拉完了 (T4)",
+      "cl_gdp": 45.98,
+      "down_count": 1,
+      "top_down": [
+        "政府行政(电话交换) (+7.4%)"
+      ],
+      "hijack": [
+        "通讯 -29.0"
+      ],
+      "variants": [
+        "爱立信仪器"
+      ],
+      "companies": [
+        "爱立信"
+      ],
+      "reason": "1.15头号毒王！通讯组Δ=-29.0(1电话顶2.33运力)，还狂吞0.54橡胶+0.17铜！",
+      "trend": "拉 → 拉完了"
+    },
+    {
+      "base_good": "silk",
+      "zh": "丝绸",
+      "category": "industrial",
+      "price": 40,
+      "tier": "拉完了 (T4)",
+      "cl_gdp": 43.26,
+      "down_count": 1,
+      "top_down": [
+        "纺织厂·高档衣物(弹性+自动) (+6.5%)"
+      ],
+      "hijack": [
+        "高档物品 -23.9"
+      ],
+      "variants": [
+        "苏州丝绸",
+        "富冈丝绸",
+        "科莫丝绸"
+      ],
+      "companies": [
+        "三井",
+        "曼特罗丝绸公司",
+        "江南织造局"
+      ],
+      "reason": "《丝绸削弱了我们的经济》永恒反派：高档物品组Δ=-23.9，把瓷器/高档家具消费牛给低效丝绸。",
+      "trend": "拉 → 拉完了"
+    },
+    {
+      "base_good": "fine_art",
+      "zh": "艺术品",
+      "category": "luxury",
+      "price": 200,
+      "tier": "拉完了 (T4)",
+      "cl_gdp": 36.78,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "休闲 -35.2"
+      ],
+      "variants": [
+        "大战略游戏"
+      ],
+      "companies": [
+        "约翰·悖论公司"
+      ],
+      "reason": "休闲组Δ=-35.2吸走轻武器/汽车/飞机消费（注：大战略游戏在1.13研讨会排唯一真神纯属P社玩梗！）。",
+      "trend": "玩梗真神 → 实际拉完了"
+    },
+    {
+      "base_good": "fruit",
+      "zh": "水果",
+      "category": "luxury",
+      "price": 30,
+      "tier": "拉完了 (T4)",
+      "cl_gdp": 32.45,
+      "down_count": 0,
+      "top_down": [],
+      "hijack": [
+        "基础食品 -18.3",
+        "高档食品 -17.6"
+      ],
+      "variants": [
+        "大米歇尔香蕉"
+      ],
+      "companies": [
+        "联合果品"
+      ],
+      "reason": "基础食品-18.3、高档食品-17.6，双食品组精准爆破加工食品。",
+      "trend": "拉 → 拉完了"
+    },
+    {
+      "base_good": "fabric",
+      "zh": "织物",
+      "category": "staple",
+      "price": 20,
+      "tier": "拉完了 (T4)",
+      "cl_gdp": 30.37,
+      "down_count": 6,
+      "top_down": [
+        "纺织厂·纯衣物(电动+自动织机) (+7.5%)",
+        "纺织厂·高档衣物(弹性+自动) (+2.3%)",
+        "铁框建造部门 (+2.2%)",
+        "家具厂·纯家具(机械+流水线) (+1.9%)"
+      ],
+      "hijack": [
+        "简朴衣物 -15.9",
+        "加热供暖 -51.8"
+      ],
+      "variants": [
+        "海岛棉",
+        "埃及棉"
+      ],
+      "companies": [
+        "密思儿纺织公司",
+        "李·威尔逊公司"
+      ],
+      "reason": "供暖-51.8、简朴衣物-15.9，强化棉花种植园吸人黑洞。",
+      "trend": "NPC/拉 → 拉完了"
+    }
+  ],
+  "need_groups": [
+    {
+      "id": "popneed_simple_clothing",
+      "zh": "简朴衣物",
+      "best": "衣物 (+15.9)",
+      "worst": "织物 (-15.9)",
+      "items": [
+        {
+          "good": "clothes",
+          "zh": "衣物",
+          "price": 30,
+          "weight": 2.0,
+          "max_share": 1.0,
+          "cl_gdp": 46.3,
+          "delta": 15.9
+        },
+        {
+          "good": "fabric",
+          "zh": "织物",
+          "price": 20,
+          "weight": 1.0,
+          "max_share": 0.5,
+          "cl_gdp": 30.4,
+          "delta": -15.9
+        }
+      ]
+    },
+    {
+      "id": "popneed_crude_items",
+      "zh": "粗制物品",
+      "best": "木材 (+0.2)",
+      "worst": "家具 (-0.2)",
+      "items": [
+        {
+          "good": "wood",
+          "zh": "木材",
+          "price": 20,
+          "weight": 1.0,
+          "max_share": 0.5,
+          "cl_gdp": 61.0,
+          "delta": 0.2
+        },
+        {
+          "good": "furniture",
+          "zh": "家具",
+          "price": 30,
+          "weight": 2.0,
+          "max_share": 1.0,
+          "cl_gdp": 60.8,
+          "delta": -0.2
+        }
+      ]
+    },
+    {
+      "id": "popneed_basic_food",
+      "zh": "基础食品",
+      "best": "鱼类 (+12.2)",
+      "worst": "水果 (-18.3)",
+      "items": [
+        {
+          "good": "fish",
+          "zh": "鱼类",
+          "price": 20,
+          "weight": 1.0,
+          "max_share": 0.9,
+          "cl_gdp": 56.8,
+          "delta": 12.2
+        },
+        {
+          "good": "groceries",
+          "zh": "加工食品",
+          "price": 30,
+          "weight": 1.15,
+          "max_share": 0.9,
+          "cl_gdp": 54.5,
+          "delta": 9.6
+        },
+        {
+          "good": "meat",
+          "zh": "肉类",
+          "price": 30,
+          "weight": 1.0,
+          "max_share": 0.9,
+          "cl_gdp": 46.1,
+          "delta": -1.2
+        },
+        {
+          "good": "grain",
+          "zh": "谷物",
+          "price": 20,
+          "weight": 0.85,
+          "max_share": 0.9,
+          "cl_gdp": 43.9,
+          "delta": -3.8
+        },
+        {
+          "good": "fruit",
+          "zh": "水果",
+          "price": 30,
+          "weight": 1.0,
+          "max_share": 0.9,
+          "cl_gdp": 32.5,
+          "delta": -18.3
+        }
+      ]
+    },
+    {
+      "id": "popneed_heating",
+      "zh": "加热供暖",
+      "best": "油 (+36.8)",
+      "worst": "织物 (-51.8)",
+      "items": [
+        {
+          "good": "oil",
+          "zh": "油",
+          "price": 40,
+          "weight": 3.0,
+          "max_share": 1.0,
+          "cl_gdp": 105.3,
+          "delta": 36.8
+        },
+        {
+          "good": "electricity",
+          "zh": "电力",
+          "price": 30,
+          "weight": 3.0,
+          "max_share": 1.0,
+          "cl_gdp": 72.3,
+          "delta": -12.7
+        },
+        {
+          "good": "coal",
+          "zh": "煤炭",
+          "price": 30,
+          "weight": 2.0,
+          "max_share": 0.8,
+          "cl_gdp": 70.3,
+          "delta": -13.4
+        },
+        {
+          "good": "wood",
+          "zh": "木材",
+          "price": 20,
+          "weight": 0.75,
+          "max_share": 0.5,
+          "cl_gdp": 61.0,
+          "delta": -21.5
+        },
+        {
+          "good": "fabric",
+          "zh": "织物",
+          "price": 20,
+          "weight": 0.25,
+          "max_share": 0.25,
+          "cl_gdp": 30.4,
+          "delta": -51.8
+        }
+      ]
+    },
+    {
+      "id": "popneed_household_items",
+      "zh": "家用物品",
+      "best": "玻璃 (+23.8)",
+      "worst": "纸张 (-15.2)",
+      "items": [
+        {
+          "good": "glass",
+          "zh": "玻璃",
+          "price": 40,
+          "weight": 1.0,
+          "max_share": 0.5,
+          "cl_gdp": 83.2,
+          "delta": 23.8
+        },
+        {
+          "good": "furniture",
+          "zh": "家具",
+          "price": 30,
+          "weight": 1.0,
+          "max_share": 0.75,
+          "cl_gdp": 60.8,
+          "delta": -13.6
+        },
+        {
+          "good": "paper",
+          "zh": "纸张",
+          "price": 30,
+          "weight": 0.5,
+          "max_share": 0.5,
+          "cl_gdp": 56.8,
+          "delta": -15.2
+        }
+      ]
+    },
+    {
+      "id": "popneed_intoxicants",
+      "zh": "麻醉品",
+      "best": "烟草 (+12.4)",
+      "worst": "葡萄酒 (-7.5)",
+      "items": [
+        {
+          "good": "tobacco",
+          "zh": "烟草",
+          "price": 40,
+          "weight": 0.9,
+          "max_share": 0.75,
+          "cl_gdp": 69.5,
+          "delta": 12.4
+        },
+        {
+          "good": "opium",
+          "zh": "鸦片",
+          "price": 50,
+          "weight": 0.75,
+          "max_share": 0.75,
+          "cl_gdp": 60.5,
+          "delta": -0.6
+        },
+        {
+          "good": "liquor",
+          "zh": "烈酒",
+          "price": 30,
+          "weight": 1.0,
+          "max_share": 0.75,
+          "cl_gdp": 55.4,
+          "delta": -8.6
+        },
+        {
+          "good": "wine",
+          "zh": "葡萄酒",
+          "price": 50,
+          "weight": 0.25,
+          "max_share": 0.25,
+          "cl_gdp": 54.1,
+          "delta": -7.5
+        }
+      ]
+    },
+    {
+      "id": "popneed_luxury_drinks",
+      "zh": "高档饮品",
+      "best": "葡萄酒 (+10.6)",
+      "worst": "茶叶 (-9.7)",
+      "items": [
+        {
+          "good": "wine",
+          "zh": "葡萄酒",
+          "price": 50,
+          "weight": 0.45,
+          "max_share": 0.33,
+          "cl_gdp": 54.1,
+          "delta": 10.6
+        },
+        {
+          "good": "coffee",
+          "zh": "咖啡",
+          "price": 50,
+          "weight": 1.0,
+          "max_share": 0.75,
+          "cl_gdp": 47.3,
+          "delta": 3.1
+        },
+        {
+          "good": "tea",
+          "zh": "茶叶",
+          "price": 50,
+          "weight": 1.0,
+          "max_share": 0.75,
+          "cl_gdp": 39.7,
+          "delta": -9.7
+        }
+      ]
+    },
+    {
+      "id": "popneed_free_movement",
+      "zh": "自由流动",
+      "best": "汽车 (+11.8)",
+      "worst": "运力 (-11.8)",
+      "items": [
+        {
+          "good": "automobiles",
+          "zh": "汽车",
+          "price": 100,
+          "weight": 1.25,
+          "max_share": 1.0,
+          "cl_gdp": 86.8,
+          "delta": 11.8
+        },
+        {
+          "good": "transportation",
+          "zh": "运力",
+          "price": 30,
+          "weight": 1.0,
+          "max_share": 0.75,
+          "cl_gdp": 75.0,
+          "delta": -11.8
+        }
+      ]
+    },
+    {
+      "id": "popneed_communication",
+      "zh": "通讯",
+      "best": "运力 (+29.0)",
+      "worst": "电话机 (-29.0)",
+      "items": [
+        {
+          "good": "transportation",
+          "zh": "运力",
+          "price": 30,
+          "weight": 1.0,
+          "max_share": 0.75,
+          "cl_gdp": 75.0,
+          "delta": 29.0
+        },
+        {
+          "good": "telephones",
+          "zh": "电话机",
+          "price": 70,
+          "weight": 2.0,
+          "max_share": 1.0,
+          "cl_gdp": 46.0,
+          "delta": -29.0
+        }
+      ]
+    },
+    {
+      "id": "popneed_luxury_food",
+      "zh": "高档食品",
+      "best": "加工食品 (+12.3)",
+      "worst": "水果 (-17.6)",
+      "items": [
+        {
+          "good": "groceries",
+          "zh": "加工食品",
+          "price": 30,
+          "weight": 1.5,
+          "max_share": 1.0,
+          "cl_gdp": 54.5,
+          "delta": 12.3
+        },
+        {
+          "good": "sugar",
+          "zh": "糖",
+          "price": 30,
+          "weight": 0.5,
+          "max_share": 0.5,
+          "cl_gdp": 46.9,
+          "delta": 0.1
+        },
+        {
+          "good": "meat",
+          "zh": "肉类",
+          "price": 30,
+          "weight": 1.25,
+          "max_share": 0.75,
+          "cl_gdp": 46.1,
+          "delta": -1.0
+        },
+        {
+          "good": "fruit",
+          "zh": "水果",
+          "price": 30,
+          "weight": 0.75,
+          "max_share": 0.75,
+          "cl_gdp": 32.5,
+          "delta": -17.6
+        }
+      ]
+    },
+    {
+      "id": "popneed_luxury_items",
+      "zh": "高档物品",
+      "best": "瓷器 (+31.2)",
+      "worst": "丝绸 (-23.9)",
+      "items": [
+        {
+          "good": "porcelain",
+          "zh": "瓷器",
+          "price": 70,
+          "weight": 1.0,
+          "max_share": 0.5,
+          "cl_gdp": 88.8,
+          "delta": 31.2
+        },
+        {
+          "good": "luxury_furniture",
+          "zh": "高档家具",
+          "price": 60,
+          "weight": 1.0,
+          "max_share": 0.5,
+          "cl_gdp": 65.6,
+          "delta": 1.4
+        },
+        {
+          "good": "luxury_clothes",
+          "zh": "高档衣物",
+          "price": 60,
+          "weight": 1.0,
+          "max_share": 0.5,
+          "cl_gdp": 62.5,
+          "delta": -2.6
+        },
+        {
+          "good": "radios",
+          "zh": "无线电",
+          "price": 80,
+          "weight": 1.0,
+          "max_share": 0.5,
+          "cl_gdp": 51.7,
+          "delta": -16.4
+        },
+        {
+          "good": "silk",
+          "zh": "丝绸",
+          "price": 40,
+          "weight": 0.5,
+          "max_share": 0.25,
+          "cl_gdp": 43.3,
+          "delta": -23.9
+        }
+      ]
+    },
+    {
+      "id": "popneed_leisure",
+      "zh": "休闲",
+      "best": "轻武器 (+42.6)",
+      "worst": "服务 (-36.7)",
+      "items": [
+        {
+          "good": "small_arms",
+          "zh": "轻武器",
+          "price": 60,
+          "weight": 0.75,
+          "max_share": 0.25,
+          "cl_gdp": 97.5,
+          "delta": 42.6
+        },
+        {
+          "good": "automobiles",
+          "zh": "汽车",
+          "price": 100,
+          "weight": 1.0,
+          "max_share": 0.25,
+          "cl_gdp": 86.8,
+          "delta": 31.9
+        },
+        {
+          "good": "aeroplanes",
+          "zh": "飞机",
+          "price": 80,
+          "weight": 1.0,
+          "max_share": 0.2,
+          "cl_gdp": 74.1,
+          "delta": 17.8
+        },
+        {
+          "good": "steamers",
+          "zh": "蒸汽船",
+          "price": 70,
+          "weight": 0.75,
+          "max_share": 0.25,
+          "cl_gdp": 69.1,
+          "delta": 12.0
+        },
+        {
+          "good": "clippers",
+          "zh": "帆船",
+          "price": 60,
+          "weight": 1.0,
+          "max_share": 0.25,
+          "cl_gdp": 69.1,
+          "delta": 12.3
+        },
+        {
+          "good": "opium",
+          "zh": "鸦片",
+          "price": 50,
+          "weight": 0.5,
+          "max_share": 0.5,
+          "cl_gdp": 60.5,
+          "delta": 2.6
+        },
+        {
+          "good": "radios",
+          "zh": "无线电",
+          "price": 80,
+          "weight": 1.0,
+          "max_share": 0.2,
+          "cl_gdp": 51.7,
+          "delta": -7.0
+        },
+        {
+          "good": "fine_art",
+          "zh": "艺术品",
+          "price": 200,
+          "weight": 4.0,
+          "max_share": 1.0,
+          "cl_gdp": 36.8,
+          "delta": -35.2
+        },
+        {
+          "good": "services",
+          "zh": "服务",
+          "price": 30,
+          "weight": 0.1,
+          "max_share": 1.0,
+          "cl_gdp": 21.7,
+          "delta": -36.7
+        }
+      ]
+    },
+    {
+      "id": "popneed_stimulants",
+      "zh": "兴奋剂",
+      "best": "烟草 (+24.8)",
+      "worst": "茶叶 (-13.9)",
+      "items": [
+        {
+          "good": "tobacco",
+          "zh": "烟草",
+          "price": 40,
+          "weight": 0.8,
+          "max_share": 0.75,
+          "cl_gdp": 69.5,
+          "delta": 24.8
+        },
+        {
+          "good": "coffee",
+          "zh": "咖啡",
+          "price": 50,
+          "weight": 0.95,
+          "max_share": 0.75,
+          "cl_gdp": 47.3,
+          "delta": -3.7
+        },
+        {
+          "good": "sugar",
+          "zh": "糖",
+          "price": 30,
+          "weight": 1.0,
+          "max_share": 0.75,
+          "cl_gdp": 46.9,
+          "delta": -4.3
+        },
+        {
+          "good": "tea",
+          "zh": "茶叶",
+          "price": 50,
+          "weight": 0.95,
+          "max_share": 0.75,
+          "cl_gdp": 39.7,
+          "delta": -13.9
+        }
+      ]
+    }
+  ]
+}

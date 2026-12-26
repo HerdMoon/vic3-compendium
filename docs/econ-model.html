@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.15.3建筑与名贵商品评估 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="Victoria 3 1.15.3 Leontief 闭环建筑从夯到拉评级与 41 类名贵商品双轨评估">
+  <link rel="stylesheet" href="assets/styles.css?v=20261225a">
+  <script defer src="assets/search-index.js?v=20261225a"></script>
+  <script defer src="assets/econ-model-data.js?v=20261225a"></script>
+  <script defer src="assets/app.js?v=20261225a"></script>
+  <script defer src="assets/interactive.js?v=20261225a"></script>
+</head>
+<body data-page="econ-model">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-bar">
+    <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
+    <strong style="font-size:14px">1.15.3建筑与名贵商品评估</strong>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-pill" data-open-search>搜</button>
+      <button type="button" class="btn-pill" data-theme-toggle>☾</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+  <a href="index.html" class="brand-box">
+    <div class="brand-mark">V3</div>
+    <div class="brand-meta">
+      <strong>维多利亚 3 · 图谱典</strong>
+      <small>VIC3 1.15.3 · IVAN-CHAI</small>
+    </div>
+  </a>
+  <div class="sidebar-controls">
+    <button type="button" class="btn-pill btn-search" data-open-search>
+      <span>秒查公式 / 条约 / 日志</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    <button type="button" class="btn-pill" data-theme-toggle title="切换明暗主题">☾</button>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">枢纽与交互工具</div>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="econ-model.html" class="nav-link active"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">六大支柱 · 十章深度精讲</div>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑利润去向</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接纳度</span></a>
+  </div>
+  <div class="sidebar-foot">
+    基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
+    底层直采：00_defines / 00_ai / 36条约 / 48意识形态 / 449日志 / 2,407事件
+  </div>
+</aside>
+    <main id="main" class="main-area">
+      <div class="content-grid wide">
+        <div class="article-col">
+<section class="hero-banner">
+  <div class="eyebrow">LEONTIEF CLOSED-LOOP ECONOMIC MODEL &amp; PRESTIGE GOODS · VIC3 1.15.3</div>
+  <h1>1.15.3 全产业建筑闭环模型（从夯到拉）与 41 类名贵商品深度评级</h1>
+  <p class="subtitle">基于 B 站 <strong>鲲鹏鸭 &amp; 菜鸡仓鼠轮</strong> 的《大经济模型》《全产业建筑从夯到拉》《生产方式详解》《名贵商品 上/中/下》核心建模思想，直采本地 <strong>Victoria 3 1.15.3 (Ivan-Chai)</strong> 全部建筑/PM/商品/需求包源码重算：引入 <strong>Leontief 闭环投入产出矩阵</strong>（把电、铁、煤、钢、工具、引擎、橡胶、油与 <strong>1.15.3 新增铜/有色金属链</strong> 的上游建造力与人力全部打包折算），并对 41 类（76 种具体变体）名贵商品进行<strong>工业吞吐链 vs 消费 SoL 链</strong>双轨实评。</p>
+  <div class="hero-meta-row">
+    <span class="meta-chip">61 条核心产业链闭环重算</span>
+    <span class="meta-chip">3 套实机情境：后期满电满化 / 无油替代 / 基准对照</span>
+    <span class="meta-chip">41 类（76 种）名贵商品 T0–T4 评级</span>
+    <span class="meta-chip">13 类消费需求包替代权重矩阵</span>
+  </div>
+</section>
+
+<div class="card" style="margin-bottom:18px">
+  <h3 style="margin:0 0 8px">方法论速览：为什么不能只看面板“人均年产值 / 利润”？</h3>
+  <div class="two-col" style="margin-bottom:0">
+    <div>
+      <p style="margin:0 0 6px;font-size:13.5px"><strong>1. 建造力与人力双约束的 Leontief 闭环（生产端）</strong>：面板上发电厂/汽车厂利润高，往往是因为你没把给它配套造的煤矿、钢厂、工具厂、油井与铁路的<strong>建造点（CP）与雇员</strong>算进分母。设建筑净产出向量为 <code>A</code>，解线性方程组得到每 1 单位终端商品实际吞噬的<strong>闭环总建造点</strong>与<strong>闭环总人力</strong>，进而算得<strong>闭环建力附加值（£/100CP·周）</strong>与<strong>闭环人均产出（£/万人·周）</strong>。</p>
+      <p style="margin:0;font-size:13.5px"><strong>2. 1.15.3 关键版本变化</strong>：旧 1.7–1.9 视频里不存在 <code>copper</code>（铜/有色金属）与独立舰船建造体系；1.15.3 电气、电话、收音机、精密工具与高端军工链引入铜约束，部分高能耗重工与军工的闭环资源瓶颈发生迁移。</p>
+    </div>
+    <div>
+      <p style="margin:0 0 6px;font-size:13.5px"><strong>3. 消费品不能只看供给侧，必须叠加需求包替代与价格弹性</strong>：食品、衣物、家具、酒、咖啡、茶、瓷器等消费品通过 <code>00_pop_needs.txt</code> 相互竞争份额——同一需求组内谁权重高、无上限卡死、且能在低→中→高 SoL 持续放量，谁就不怕产能过剩。</p>
+      <p style="margin:0;font-size:13.5px"><strong>4. 名贵商品（Prestige Goods）双轨价值机制</strong>：① <strong>工业投入轨</strong>：投入品按基准价占比最高提供 <code>+20% 吞吐</code>（无视规模上限，直接放大整条下游链利润与公司繁荣度）；② <strong>消费与外贸轨</strong>：需求包购买权重 <code>×1.5 (+50%)</code>、痴迷生成率最高 <code>×5</code>、出口贸易优势 <code>+100</code>、消费 SoL 最高 <code>+0.2</code>（线性缩放 <code>0.4×</code>）。</p>
+    </div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button type="button" class="tab-btn active" data-econ-tab="buildings">① 61 产业建筑闭环评级（从夯到拉）</button>
+  <button type="button" class="tab-btn" data-econ-tab="prestige">② 41 类 (76 种) 名贵商品双轨评级</button>
+  <button type="button" class="tab-btn" data-econ-tab="needs">③ 消费需求替代矩阵 &amp; 1.15.3 公司选型</button>
+</div>
+
+<div id="buildings" data-econ-panel="buildings">
+  <div class="filter-bar">
+    <select id="em-mode" class="select-ctrl">
+      <option value="late_kpy" selected>模式：后期满电满化（全自动/石油链）</option>
+      <option value="oilfree">模式：后期无油替代（缺油大国实操）</option>
+      <option value="base_1x">模式：早中期基准 PM（1× 基础对照）</option>
+    </select>
+    <select id="em-tier" class="select-ctrl">
+      <option value="all">全部评级 (61 建筑链)</option>
+      <option value="夯 (T0)">T0 · 夯（版本答案）</option>
+      <option value="顶级 (T1)">T1 · 顶级（核心支柱）</option>
+      <option value="人上人 (T2)">T2 · 人上人（强力优选）</option>
+      <option value="NPC (T3)">T3 · NPC（中规中矩）</option>
+      <option value="拉完了 (T4)">T4 · 拉完了（谨慎/仅刚需）</option>
+      <option value="资源建筑">资源建筑（上游母体）</option>
+    </select>
+    <input id="em-search" class="input-ctrl" type="search" placeholder="搜索建筑、商品、PM 或资源关键词（如 钢、油、铜、汽车、工具、丝绸）…">
+    <span id="em-b-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
+  </div>
+  <div class="table-wrap"><table class="data-table">
+    <thead>
+      <tr>
+        <th class="sortable" data-em-sort="rank">#</th>
+        <th class="sortable" data-em-sort="label">建筑 / PM 路线</th>
+        <th class="sortable" data-em-sort="tier">评级</th>
+        <th class="sortable" data-em-sort="cl_val">闭环人均GDP(£/人·年)</th>
+        <th class="sortable" data-em-sort="direct_gdp">直接人均GDP</th>
+        <th class="sortable" data-em-sort="roi_100c">建力年回报(£/100CP)</th>
+        <th class="sortable" data-em-sort="cost_c">单级建点</th>
+        <th class="sortable" data-em-sort="wf">单级雇员</th>
+        <th>每万人关键矿产耗用（油/铁/煤/铅/硫/胶/木/1.15铜）</th>
+      </tr>
+    </thead>
+    <tbody id="em-b-tbody"></tbody>
+  </table></div>
+  <p style="font-size:12px;color:var(--ink-muted);margin-top:6px">提示：点击表头按任意指标排序；<strong>点击任意一行可展开三套模式对比、8 大矿产完整耗用（含无油替代铜/油变化）与建筑速查链接</strong>。</p>
+</div>
+
+<div id="prestige" data-econ-panel="prestige" hidden>
+  <div class="filter-bar">
+    <select id="em-p-tier" class="select-ctrl">
+      <option value="all">全部评级 (41 类 / 76 变体)</option>
+      <option value="夯 (T0)">T0 · 夯（必争神格）</option>
+      <option value="顶级 (T1)">T1 · 顶级（强力核心）</option>
+      <option value="人上人 (T2)">T2 · 人上人（优质专精）</option>
+      <option value="NPC (T3)">T3 · NPC（特定流派）</option>
+      <option value="拉完了 (T4)">T4 · 拉完了（警惕倒牛/毒王）</option>
+    </select>
+    <select id="em-p-track" class="select-ctrl">
+      <option value="all">全部价值轨道</option>
+      <option value="industrial">工业投入链 (+20% 吞吐核心)</option>
+      <option value="consumer">消费替代链 (Δ 净拉升/倒牛)</option>
+      <option value="both">工业 + 消费双轨兼备</option>
+    </select>
+    <input id="em-p-search" class="input-ctrl" type="search" placeholder="搜索名贵商品类别、公司名或变体（如 工具、钢、引擎、克虏伯、住友、万字、飞机、电话）…">
+    <span id="em-p-count" style="font-size:12.5px;color:var(--ink-muted)"></span>
+  </div>
+  <div class="table-wrap"><table class="data-table">
+    <thead>
+      <tr>
+        <th class="sortable" data-ep-sort="tier">评级</th>
+        <th class="sortable" data-ep-sort="zh">基础商品类别</th>
+        <th class="sortable" data-ep-sort="cl_gdp">闭环人均GDP</th>
+        <th class="sortable" data-ep-sort="down_count">下游工业覆盖</th>
+        <th>消费替代 Δ / 主要工业增益</th>
+        <th class="sortable" data-ep-sort="vcount">1.15变体</th>
+        <th>1.15.3 实评与演变（点击展开全部变体与公司）</th>
+      </tr>
+    </thead>
+    <tbody id="em-p-tbody"></tbody>
+  </table></div>
+</div>
+
+<div id="needs" data-econ-panel="needs" hidden>
+  <div class="two-col" style="margin-bottom:18px">
+    <div class="card">
+      <h3>1.15.3 建筑与公司选型五大实战结论</h3>
+      <ul style="font-size:13.5px;line-height:1.7">
+        <li><strong>① 工业上游名贵商品 &gt; 消费端名贵商品（滚雪球期）</strong>：引擎、工具、玻璃、钢、炸药的 <code>+20% 吞吐</code> 直接放大全国下游工厂并突破规模上限；尤其 1.15.3 住友（铜矿+精炼钢）堪称版本之子。</li>
+        <li><strong>② 消费端名贵商品是双刃剑（正牛 vs 倒牛）</strong>：在可替代需求组里，名贵商品凭 <code>×1.5</code> 权重抢份额——如果该商品本身闭环人均远高于同组竞品（如玻璃、瓷器、轻武器、汽车、烟草、加工食品），则产生巨额正向 Δ；反之（电话、无线电、丝绸、艺术品、水果、布料、普通家具）会把高产消费“倒牛”回低效产业！</li>
+        <li><strong>③ 建力回报与闭环人均必须分阶段看</strong>：前期缺建造力优先看<strong>建力年回报 (£/100CP·年)</strong>；后期缺人力全面转向<strong>闭环人均 GDP</strong>最高的武器/玻璃瓷器/汽车/机械工具/烟草/食品厂。</li>
+        <li><strong>④ 1.15.3 缺油 &amp; 缺铜大国避坑</strong>：切换到「后期无油替代」模式可见燃油发电、化肥/橡胶与高能耗链条变化；同时 1.15.3 新增<strong>铜矿</strong>成为电话、收音机、发电与精密工业的新硬瓶颈。</li>
+        <li><strong>⑤ 配套阅读</strong>：想进一步弄清“建筑赚到的钱怎么进储备/分红/投资池”与“自耕农/消费包怎么算”，请直达 <a href="ch04-buildings-finance.html#profit-flow">Ch04 建筑利润全链路</a> 与 <a href="ch01-pop-ledger.html#pop-needs-prestige">Ch01 需求包与名贵商品机制</a>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>名贵商品核心数值锚点（1.15.3 源码实锤）</h3>
+      <table class="data-table">
+        <thead><tr><th>机制维度</th><th>1.15.3 精确常数</th><th>实战意义</th></tr></thead>
+        <tbody>
+          <tr><td>工业投入吞吐加成</td><td>最高 <code>+20%</code></td><td>按投入品中名贵商品基准价占比线性缩放（<code>PRESTIGE_GOODS_INPUT_THROUGHPUT_BONUS = 0.2</code>）。</td></tr>
+          <tr><td>消费包替代权重</td><td><code>×1.5 (+50%)</code></td><td>同需求组内天然比普通商品多抢 50% 购买份额，高产正牛、低产倒牛！</td></tr>
+          <tr><td>消费 SoL 提升</td><td>最高 <code>+0.2</code>（缩放 <code>0.4×</code>）</td><td>消费包 50% 为名贵商品即吃满 +0.2 SoL，属于锦上添花而非主价值来源。</td></tr>
+          <tr><td>文化痴迷生成率</td><td>最高 <code>×5.0</code> (1 + 4.0)</td><td><code>OBSESSION_SPAWN_CHANCE_PRESTIGE_GOODS_MULT = 4.0</code>，极易把本国/全球喂出对应痴迷！</td></tr>
+          <tr><td>出口贸易优势</td><td>最高 <code>+100</code></td><td>1.15 世界市场出口溢价极强；商船为名贵商品时贸易优势更享整体 <code>×1.25</code>！</td></tr>
+          <tr><td>激活与失活条件</td><td>公司繁荣 <code>100 / 75</code></td><td>必须公司繁荣度满 100 才产出，跌破 75 停产；优先选易满繁荣的工业/资源大公司。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <section class="mech-section">
+    <h2>13 类可替代人口需求包与竞争结构表（正牛 vs 倒牛 Δ）</h2>
+    <span class="sec-en">Pop Need Substitution Groups &amp; Closed-Loop GDP Delta (1.15.3)</span>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>需求组</th><th>最优正牛商品 (Δ)</th><th>最差倒牛商品 (Δ)</th><th>组内竞争商品明细（闭环人均 / 权重 / 上限 / Δ）</th></tr></thead>
+      <tbody id="em-n-tbody"></tbody>
+    </table></div>
+  </section>
+</div></div>
+        
+      </div>
+    </main>
+  </div>
+  <div id="cmd-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--ink-muted);font-weight:700">⌘</span>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="输入受抚养、工资、意识形态、条约、续签、明治、鸦片、1000、MAPI…">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+</body>
+</html>

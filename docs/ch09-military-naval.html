@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>陆军作战、1.15 海军舰船实装与战争支持度 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
-  <meta name="description" content="全面更新至 1.15.3 军事底层：战斗效率与伤亡公式、军官比例 75% 红线、1.15 全新独立舰船建造/改装/护航/命中率与炮击封锁系统、以及全新非线性战争支持度曲线。">
-  <link rel="stylesheet" href="assets/styles.css?v=20261210b">
-  <script defer src="assets/search-index.js?v=20261210b"></script>
+  <meta name="description" content="全面更新至 1.15.3 军事底层：战斗效率与伤亡/康复体系、军官比例 75% 红线、1.15 全新独立舰船建造/护航覆盖 vs 单舰易损增伤/风帆战列舰实机参数、以及四层战争支持度(0–100)与归零后每周 +8 投降意愿。">
+  <link rel="stylesheet" href="assets/styles.css?v=20261225a">
+  <script defer src="assets/search-index.js?v=20261225a"></script>
   
-  <script defer src="assets/app.js?v=20261210b"></script>
-  <script defer src="assets/interactive.js?v=20261210b"></script>
+  <script defer src="assets/app.js?v=20261225a"></script>
+  <script defer src="assets/interactive.js?v=20261225a"></script>
 </head>
 <body data-page="chapter">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -39,11 +39,11 @@
   </div>
   <div class="nav-group">
     <div class="nav-caption">枢纽与交互工具</div>
-    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop收支账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>17 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>双语百科词典 (621词条)</span></a>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
   </div>
   <div class="nav-group">
     <div class="nav-caption">六大支柱 · 十章深度精讲</div>
-    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑投资</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接受度</span></a>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑利润去向</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接纳度</span></a>
   </div>
   <div class="sidebar-foot">
     基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
@@ -56,16 +56,16 @@
 <section class="hero-banner">
   <div class="eyebrow"><span class="pillar-badge" style="background:var(--p-military)">陆海军事与战争</span> <span>CHAPTER 09</span></div>
   <h1>陆军作战、1.15 海军舰船实装与战争支持度</h1>
-  <p class="subtitle">全面更新至 1.15.3 军事底层：战斗效率与伤亡公式、军官比例 75% 红线、1.15 全新独立舰船建造/改装/护航/命中率与炮击封锁系统、以及全新非线性战争支持度曲线。</p>
+  <p class="subtitle">全面更新至 1.15.3 军事底层：战斗效率与伤亡/康复体系、军官比例 75% 红线、1.15 全新独立舰船建造/护航覆盖 vs 单舰易损增伤/风帆战列舰实机参数、以及四层战争支持度(0–100)与归零后每周 +8 投降意愿。</p>
   <div class="hero-meta-row">
     <span class="meta-chip">Land Warfare, 1.15 Individual Ship System, Blockades &amp; War Support</span>
     <span class="meta-chip">基准：Victoria 3 1.15.3 (Ivan-Chai)</span>
   </div>
 </section>
 <div class="context-grid">
-  <div class="context-box"><h4>↑ 上游输入</h4><ul><li><a href="ch03-market-trade.html">军工产能与财政</a>：军火/补给短缺以 5 倍速叠加惩罚，严重拖垮部队组织度</li><li><a href="ch01-pop-ledger.html">人口与军官资格</a>：战场伤亡 66% 伤残转为受抚养人口，军官短缺直降攻防</li></ul></div>
-  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">兵营/海军局产兵员与独立舰船 → 补给与军官比例维持组织度 → 陆战攻防效率 / 海战命中·护航·装甲·撤退 → 封锁/炮击与战争支持度逼迫投降。</p></div>
-  <div class="context-box"><h4>↓ 下游驱动</h4><ul><li><a href="ch08-blocs-plays.html">和平协议与恶名</a>：战争支持度跌入红区(≤25)后呈非线性曲线催生激进与投降意愿</li><li><a href="ch07-treaties.html">外交威慑与海军威胁</a>：海军打击力与炮舰破坏分直接驱动条约接受度</li></ul></div>
+  <div class="context-box"><h4>↑ 上游输入</h4><ul><li><a href="ch03-market-trade.html">军工产能与财政</a>：军火/补给短缺以 5 倍速叠加惩罚，拖垮部队组织度</li><li><a href="ch02-wages-hiring.html">人口与军官资格</a>：军官缺编直降攻防，战伤康复率决定兵员消耗与受抚养人增长</li></ul></div>
+  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">兵营/海军局产兵员与独立舰船 → 补给与军官比例维持组织度 → 陆战攻防效率 / 海战命中·护航·装甲 → 封锁/炮击压垮 0–100 四层战争支持度 → 归零触发每周 +8 投降意愿迫降。</p></div>
+  <div class="context-box"><h4>↓ 下游驱动</h4><ul><li><a href="ch08-blocs-plays.html">和平协议与恶名</a>：战争支持度跌入红区(≤25)催生激进，归零叠加投降意愿</li><li><a href="ch07-treaties.html">外交威慑与海军威胁</a>：海军打击力与炮舰破坏分直接驱动条约接受度</li></ul></div>
 </div>
 <figure class="diagram-card">
   <figcaption class="diagram-head">
@@ -83,53 +83,61 @@
     </svg>
   </div>
 </figure>
-<section id="land-combat" class="mech-section"><h2>9.1 陆军作战、军官比例 (75%) 与组织度公式</h2><span class="sec-en">Land Combat Efficiency, Officer Ratio &amp; Organization</span>
+<section id="land-combat" class="mech-section"><h2>9.1 陆军作战、军官比例 (75%)、伤亡康复与组织度公式</h2><span class="sec-en">Land Combat Efficiency, Officer Ratio &amp; Casualty Recovery</span>
 <ul>
   <li><strong>兵力投射</strong>：<code>单位投射 = (攻 + 防) / 2 × 人力 / 1,000</code>（陆军投射威望上限 1,000，海军上限 1,100）。</li>
-  <li><strong>军官缺编惩罚（75% 红线）</strong>：当兵营的军官/士兵实际比例跌破理想比例的 <strong>75%</strong>（<code>OFFICERS_TO_SERVICEMEN_RATIO_THRESHOLD = 0.75</code>）时，该营部队攻防开始线性下滑，完全无军官时直接 <strong>-50% 攻防</strong>！</li>
-  <li><strong>战斗伤亡核心</strong>：每轮伤亡由 <code>0.5 × 纯兵力项 + 1.5 × 攻防战斗效率(CE)项</code> 共同决定——<strong>攻防质量权重是纯人海的 3 倍</strong>！战场伤亡中 <code>66%</code>（<code>SURVIVAL_RATE = 0.66</code>）存活伤残转化为受抚养人口，34% 阵亡。</li>
-  <li><strong>特种兵超编惩罚</strong>：若骑兵/炮兵占比超过步兵允许比例，组织度上限按 <code>-50 × 超编比例</code> 扣减；军火完全短缺的营组织度目标跌至 <code>25%</code>；流亡部队组织度归零。</li>
+  <li><strong>军官缺编惩罚（75% 红线）</strong>：当兵营的军官/士兵实际比例跌破理想比例的 <strong>75%</strong> 时，该营攻防开始线性下滑，完全无军官时直接 <strong>-50% 攻防</strong>！（提醒：军官要求接纳度门槛或现役军人晋升，殖民地兵营极易缺军官！）</li>
+  <li><strong>战斗效率与伤亡康复</strong>：每轮交战的杀伤输出由纯兵力项与攻防战斗效率（CE）共同驱动——<strong>提升部队攻防质量与精锐编组带来的战损比收益远高于盲目堆人海</strong>。伤亡拆分为<strong>阵亡 (Killed)</strong>、<strong>受伤退伍转受抚养人口 (Wounded → Dependents)</strong> 与 <strong>经野战医院/救护队康复归队 (Recovered)</strong> 三路，并非固定死板的 66%/34% 二分（动员野战救护/急救显著提高康复归队率、减少永久阵亡与受抚养负担）。</li>
+  <li><strong>特种兵超编与组织度</strong>：骑兵/炮兵占比超步兵允许上限时，组织度上限按 <code>-50 × 超编比例</code> 扣减；军火完全短缺的营组织度目标跌至 <code>25%</code>；流亡部队组织度归零。</li>
   <li><strong>指挥官战绩与人气</strong>：险胜 50% 概率 +10 人气，常规胜 10% 概率 +5 人气，以弱胜强史诗大捷 <strong>100% 概率 +20 人气</strong>（持续 30 个月衰减）。</li>
 </ul>
-</section><section id="naval-115" class="mech-section"><h2>9.2 1.15.3 全新海军：独立造船、命中率、护航与海岸炮击</h2><span class="sec-en">1.15.3 Naval Overhaul: Ships, Hit Chance, Screening, Blockade &amp; Bombardment</span>
-<p><strong>版本重大甄别（1.15.3 Ivan-Chai）</strong>：旧版用「风帆战列舰/铁甲舰商品」维持抽象海军基地的模式已被废弃（<code>manowars</code> 与 <code>ironclads</code> 商品已在源码标记 <code># Deprecated</code>）！1.15.3 现采用<strong>真实独立舰船建造、船槽改装、战备度与护航体系</strong>：</p>
+</section><section id="naval-115" class="mech-section"><h2>9.2 1.15.3 全新海军：独立舰船参数、命中率、护航覆盖 vs 单舰增伤与炮击封锁</h2><span class="sec-en">1.15.3 Naval Overhaul: Ships, Hit Chance, Screening, Blockade &amp; Bombardment</span>
+<p><strong>版本重大甄别（1.15.3 Ivan-Chai）</strong>：旧版「风帆战列舰/铁甲舰商品」已被废弃（源码标记 <code># Deprecated</code>）！1.15.3 全面实装<strong>独立舰船建造、船槽改装与护航屏蔽体系</strong>（全部 22 种 1.15 舰型精确参数见 <a href="ledgers.html#military_units">陆军与 1.15 舰船全表</a>，以开局主力<strong>风帆战列舰 Ship of the Line</strong> 为例：<code>耐久 1,600 / 船员 800 / 装甲 12 / 航速 4.0 / 精度 5 / 易损度 48 / 护航 5</code>）：</p>
 <ul>
-  <li><strong>船员与停泊维护</strong>：每级海军局（Naval Administration）提供 <code>1,000</code> 名水手（每 <code>50</code> 名水手对应 1 个舰船指派槽）；舰船在港停泊时维护物资消耗直降 <strong>-80%</strong>（<code>SHIP_UPKEEP_GOODS_DOCKED_MULT = -0.8</code>），但每周仍需 <code>0.03%</code> 建造点维护（维护不足 50% 时舰船随机掉 HP）。船员存活率跌破 <code>10%</code> 时舰船瘫痪无法出航。</li>
+  <li><strong>船员与停泊维护</strong>：每级海军局提供 <code>1,000</code> 水手（每 <code>50</code> 水手提供 1 个指派槽）；舰船在港停泊时物资维护直降 <strong>-80%</strong>（<code>SHIP_UPKEEP_GOODS_DOCKED_MULT = -0.8</code>），但仍需周建造点维护——<strong>维护覆盖率低于 100% 即开始影响战备，跌至 50% 为满额掉血/惩罚红线</strong>（切勿误以为 51% 零惩罚！）。船员存活率跌破 <code>10%</code> 时舰船瘫痪。</li>
   <li><strong>海战命中率公式</strong>：
     <div class="formula-box">
       未命中率 = clamp( 0.5 + 0.03 × (目标有效航速 - 攻击方精度 × 5), 0.05, 0.90 )<br>
-      其中 目标有效航速 = 航速 - 目标可见度 / 15（即命中率区间锁定在 10%–95%）
+      其中 目标有效航速 = 航速 - 目标可见度 / 15（命中率锁死在 10%–95%）
     </div>
   </li>
-  <li><strong>护航屏蔽（Screening）</strong>：护航值覆盖全队易损度时，可将高达 <strong>90%</strong>（<code>TARGETING_SCREENING_MAX_EFFECT = 0.9</code>）的敌火从高易损主力舰上引开，同时免受无护航额外增伤（<code>易损度 / 100</code>）！暴击时无视 50% 装甲。</li>
+  <li><strong>护航覆盖率 (舰队级) vs 无护航额外增伤 (单舰级)</strong>：
+    <ul>
+      <li><strong>舰队护航覆盖率</strong> = <code>min(1, 舰队总护航值 Screening / 舰队总易损度 Fleet Vulnerability)</code>。满覆盖（100%）可将高达 <strong><code>90%</code></strong>（<code>TARGETING_SCREENING_MAX_EFFECT = 0.9</code>）的敌火从主力舰引开！</li>
+      <li><strong>单舰无护航额外增伤</strong> = <code>(被命中单舰自身易损度 / 100) × (1 - 舰队护航覆盖率)</code>（例如易损度 48 的风帆战列舰在 0% 护航下吃 <code>+48%</code> 额外伤害，护航 50% 时降为 <code>+24%</code>，满护航降为 <code>0%</code>）。暴击无视 50% 装甲。</li>
+    </ul>
+  </li>
   <li><strong>封锁与海岸炮击</strong>：
     <ul>
-      <li><strong>封锁 (Blockade)</strong>：需海域存在感 ≥50%；满封锁时削减对方 <strong>-75% 世界市场接入、-75% 航线效率、-75% 涉海建筑吞吐</strong>，且对方舰队出港时若封锁度达 100% 会被强行拦截开战！</li>
-      <li><strong>海岸炮击 (Port Bombardment)</strong>：海域存在感 ≥10% 即可生效，每日叠加最高 <code>0.20</code> 荒废度（上限 25），且每日有 <code>2%</code> 基础概率直接炸毁 1 级沿海建筑！</li>
+      <li><strong>封锁 (Blockade)</strong>：海域存在感 ≥50% 生效；满封锁削减对方 <strong>-75% 世界市场接入、-75% 航线效率、-75% 涉海建筑吞吐</strong>，100% 封锁会强行拦截出港敌舰。</li>
+      <li><strong>海岸炮击 (Port Bombardment)</strong>：存在感 ≥10% 生效，每日叠加最高 <code>0.20</code> 荒废度（上限 25），每日 <code>2%</code> 基础概率炸毁 1 级沿海建筑！</li>
     </ul>
   </li>
 </ul>
-</section><section id="war-support-115" class="mech-section"><h2>9.3 1.15.3 全新战争支持度曲线 (0–100) 与投降机制</h2><span class="sec-en">1.15.3 War Support Curve (0–100) &amp; Exhaustion Capitulation</span>
-<p><strong>版本重大甄别</strong>：旧版 Vic3 的战争支持度区间是 <code>[-100, +100]</code>，<strong>1.15.3 已全面重构为 <code>[0, 100]</code> 正数区间！</strong></p>
-<ul>
-  <li><strong>开战初始值</strong>：从 100 起步，加上入战倾向偏移（下限 <code>50</code>，和平谈判主方下限 <code>75</code>）；平时自然向 <code>50</code> 漂移。</li>
-  <li><strong>信心区 (≥ 75)</strong>：<code>WAR_SUPPORT_CONFIDENT_THRESHOLD = 75</code>，处于优势绝不因厌战求和。</li>
-  <li><strong>红区惩罚 (≤ 25)</strong>：跌破 <code>25</code> 后进入红区，激进化（满值每月 <code>2%</code> 人口，上限 25%）、军事减益与属国自由渴望（满值每周 +1）按非线性曲线（线性度 <code>0.58</code>，越接近 0 越剧烈）恶化。</li>
-  <li><strong>触底强降疲劳</strong>：当战争支持度归 <strong>0</strong> 后，每周自动叠加 <code>+8</code> 投降疲劳（上限 <code>+200</code>），最终压垮除 -1000 硬阻挡外的一切抵抗意愿！</li>
-</ul>
+</section><section id="war-support-115" class="mech-section"><h2>9.3 1.15.3 四层战争支持度 (0–100) 与归零投降意愿机制</h2><span class="sec-en">1.15.3 4-Layer War Support (0–100) &amp; Capitulation Desire</span>
+<p><strong>版本重大甄别</strong>：1.15.3 彻底抛弃了旧版 <code>[-100, +100]</code> 战争支持度，重构为 <strong><code>[0, 100]</code> 四层正数区间</strong>：</p>
+<div class="table-wrap"><table class="data-table">
+  <thead><tr><th>战争支持度层级</th><th>核心区间</th><th>1.15.3 实机效果</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① 信心区 (Confident)</strong></td><td><code>75 – 100</code></td><td>士气高昂，绝不因厌战主动求和（和平谈判主方开局下限即 75）</td></tr>
+    <tr><td><strong>② 稳定区 (Steady)</strong></td><td><code>26 – 74</code></td><td>常规作战区间（开战非主方下限 50；无重大压迫时自然向 50 缓漂）</td></tr>
+    <tr><td><strong>③ 红区惩罚 (Low / Critical)</strong></td><td><code>1 – 25</code></td><td>按非线性曲线（线性度 0.58，越近 0 越陡峭）剧烈恶化：每月激进化最高 <code>2%</code> 人口（上限 25%）、压低部队战力、属国自由渴望每周最高 <code>+1</code></td></tr>
+    <tr><td><strong>④ 触底崩溃 (Zero → 投降意愿)</strong></td><td><code>= 0</code></td><td>战争支持度归 0 后，每周自动累加 <strong><code>+8</code> 投降意愿 (Capitulation Desire)</strong>（脱离 0 时每周 -8 衰减，上限 <strong><code>200</code></strong>），直至压垮全部抵抗分数强迫投降！</td></tr>
+  </tbody>
+</table></div>
 </section>
-<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">75% / -50%</div><h4>军官比例红线</h4><p>军官低于理想值 75% 即扣攻防，缺光时全军攻防直接腰斩。</p></div><div class="redline-item"><div class="redline-val">90% / -80%</div><h4>1.15 护航屏蔽与停港省费</h4><p>满护航转移 90% 主力舰受火；舰队停泊维护物资立省 80%。</p></div><div class="redline-item"><div class="redline-val">-75% 吞吐</div><h4>1.15 满封锁杀伤</h4><p>封锁 100% 砍掉敌方 75% 世界市场接入、航线与渔船/船厂吞吐。</p></div><div class="redline-item"><div class="redline-val">0–25–75–100</div><h4>1.15 新战争支持度区间</h4><p>已从旧版 ±100 改为 0–100！≤25 进红区惩罚，归 0 每周 +8 投降疲劳。</p></div></div></section>
+<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">75% / -50%</div><h4>军官比例红线</h4><p>军官低于理想值 75% 即线性降攻防，缺光时全军攻防直接腰斩。</p></div><div class="redline-item"><div class="redline-val">90% / -80%</div><h4>1.15 护航与停港省费</h4><p>满护航转移 90% 集火并免除单舰易损增伤；在港停泊物资立省 80%。</p></div><div class="redline-item"><div class="redline-val">-75% 吞吐</div><h4>1.15 满封锁杀伤</h4><p>封锁 100% 砍掉敌方 75% 世界市场接入、航线与涉海建筑吞吐。</p></div><div class="redline-item"><div class="redline-val">0–25–75–100</div><h4>1.15 四层战争支持度</h4><p>≤25 进红区非线性惩罚，归 0 每周 +8 投降意愿（上限 200）迫降。</p></div></div></section>
 <section id="discussion-box" class="discussion-card"><h2>1.15.3 陆海军事配兵建议</h2>
 <ul>
-  <li><strong>Q：为什么我的无畏舰/战列舰队打不过 AI 的小船混编队？</strong><br>A：1.15.3 极度看重 <strong>护航 (Screening)</strong> 与 <strong>命中率</strong>：缺乏驱逐舰/巡洋舰护航的主力舰会被集火且吃满无护航增伤；同时大炮打高速小船未命中率极高（最高 90% 擦弹）。务必保持护航值 ≥ 全队总易损度！</li>
+  <li><strong>Q：为什么我的战列舰队打不过 AI 的小船混编队？</strong><br>A：1.15.3 极度看重 <strong>护航覆盖率 (总护航/总易损)</strong> 与 <strong>命中率</strong>：缺乏驱逐/巡洋护航的主力舰不仅被集火，还会按自身易损度吃满无护航增伤；同时大炮打高速小船未命中率最高 90%。务必保证舰队总护航值 ≥ 总易损度！</li>
 </ul>
 </section>
 <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
   <strong style="font-size:13.5px">关联速查与实算工具：</strong>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="ledgers.html#military_units" class="btn-pill">41 陆军兵种与 1.15 舰型参数全表</a><a href="treaty-calc.html" class="btn-pill">海军威胁条约模拟器</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="ledgers.html#military_units" class="btn-pill">41 陆军与 22 种 1.15 舰型全参数表</a><a href="lab.html#calc" class="btn-pill">海战命中率与护航屏蔽计算器</a><a href="treaty-calc.html" class="btn-pill">海军威胁条约模拟器</a></div>
 </div>
-<nav class="ch-pager"><a href="ch08-blocs-plays.html" class="btn-pill">← 08 · 国家集团、属国自由渴望、外交博弈与恶名</a><a href="ch10-culture-versions.html" class="btn-pill">10 · 文化接受度、民族觉醒与 1.15.3 版本甄别手册 →</a></nav></div>
-        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#land-combat">9.1 陆军作战、军官比例 (75%) 与组织度公式</a><a href="#naval-115">9.2 1.15.3 全新海军：独立造船、命中率、护航与海岸炮击</a><a href="#war-support-115">9.3 1.15.3 全新战争支持度曲线 (0–100) 与投降机制</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+<nav class="ch-pager"><a href="ch08-blocs-plays.html" class="btn-pill">← 08 · 国家集团、属国自由渴望、外交博弈与恶名</a><a href="ch10-culture-versions.html" class="btn-pill">10 · 文化接纳度、移民同化、民族觉醒与 1.15.3 版本甄别 →</a></nav></div>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#land-combat">9.1 陆军作战、军官比例 (75%)、伤亡康复与组织度公式</a><a href="#naval-115">9.2 1.15.3 全新海军：独立舰船参数、命中率、护航覆盖 vs 单舰增伤与炮击封锁</a><a href="#war-support-115">9.3 1.15.3 四层战争支持度 (0–100) 与归零投降意愿机制</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
       </div>
     </main>
   </div>

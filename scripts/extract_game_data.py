@@ -238,53 +238,90 @@ def parse_kv_scalars(body):
 # ============================================================
 # 2. Localization Loader & Markup Cleaner
 # ============================================================
+_DEFINES_MAP = {}
+
+
 def load_localization(lang="simp_chinese"):
     loc_dir = os.path.join(GAME_DIR, "localization", lang)
     kv = {}
     yml_files = sorted(glob.glob(os.path.join(loc_dir, "**", "*.yml"), recursive=True))
-    line_re = re.compile(r'^\s*([A-Za-z0-9_.\-]+):\d*\s+"(.*)"\s*$')
+    line_re = re.compile(r'^\s*([A-Za-z0-9_.\-]+):\d*\s+"((?:[^"\\]|\\.)*)"')
     for p in yml_files:
         try:
             with open(p, encoding="utf-8-sig", errors="ignore") as f:
                 for line in f:
                     m = line_re.match(line)
                     if m:
-                        kv[m.group(1)] = m.group(2)
+                        kv[m.group(1)] = m.group(2).replace('\\"', '"')
         except OSError:
             pass
     return kv
+
+
+def _format_define_val(val_str, fmt_spec=""):
+    try:
+        num = float(val_str)
+    except Exception:
+        return str(val_str)
+    if "%" in fmt_spec:
+        return f"{num * 100:g}%"
+    if "K" in fmt_spec and abs(num) >= 1000:
+        return f"{int(num):,}" if num.is_integer() else f"{num:,.1f}"
+    if num.is_integer():
+        return f"{int(num):,}" if abs(num) >= 1000 else str(int(num))
+    return f"{num:g}"
 
 
 def clean_vic3_text(text, loc_kv, max_len=None):
     if not text:
         return ""
     s = text.replace("\\\\n", "\n").replace("\\n", "\n")
-    # Resolve $key$ up to 4 passes
-    for _ in range(4):
-        def repl_dollar(m):
-            k = m.group(1)
-            if k in ("BULLET", "BULLET_WITH_TAB"):
-                return "• "
-            return loc_kv.get(k, k)
-        ns = re.sub(r"\$([A-Za-z0-9_.\-]+)(?:\|[^$\s]+)?\$", repl_dollar, s)
-        if ns == s:
-            break
-        s = ns
-    # Resolve [concept_xxx], [Concept('...','...')], [GetLawType('key').GetName], etc.
+
+    def repl_dollar(m):
+        k = m.group(1)
+        if k in ("BULLET", "BULLET_WITH_TAB", "EFFECT_LIST_BULLET"):
+            return "• "
+        if k == "TIMELEFT_STRING":
+            return "倒计时结束"
+        return loc_kv.get(k, k)
+
     def repl_concept(m):
         inner = m.group(1)
+        # [GetDefine('Section', 'Key')|fmt]
+        m_def = re.match(r"GetDefine\(\s*'([^']+)'\s*,\s*'([^']+)'\s*\)(?:\|([^\]\s]+))?", inner)
+        if m_def:
+            sec, dkey, fmt = m_def.group(1), m_def.group(2), m_def.group(3) or ""
+            dinfo = _DEFINES_MAP.get(dkey) or _DEFINES_MAP.get(f"{sec}.{dkey}")
+            if dinfo is not None:
+                val = dinfo["value"] if isinstance(dinfo, dict) else dinfo
+                return _format_define_val(val, fmt)
+            return dkey
+        # [SelectLocalization(cond, 'a', 'b')] -> pick static branch 'b' (fallback)
+        m_sel = re.match(r"SelectLocalization\([^,]+,\s*'([^']*)'\s*,\s*'([^']*)'\s*\)", inner)
+        if m_sel:
+            k_fb = m_sel.group(2)
+            return loc_kv.get(k_fb, k_fb)
+        # [AddLocalizationIf(...)] -> ignore runtime UI suffix
+        if inner.startswith("AddLocalizationIf("):
+            return ""
+        # [Concept('id','label')]
         m2 = re.match(r"Concept\(\s*'([^']+)'\s*,\s*'([^']+)'\s*\)", inner)
         if m2:
-            return m2.group(2)
-        # Resolve [GetLawType('law_xxx').GetName], [GetLawGroup('...').GetName], [GetBuildingType('...').GetName], etc.
-        m_get = re.search(r"Get(?:LawType|LawGroup|BuildingType|Technology|Culture|Religion|Goods|Ideology|StateRegion|PopType|InstitutionType|JournalEntryType|PoliticalMovementType|InterestGroupVariant|StaticModifier|CompanyType|CombatUnitType|Country|DecreeType|SubjectType)\(\s*'([^']+)'", inner)
+            return clean_vic3_text(m2.group(2), loc_kv)
+        # [GetLawType('...').GetName], [GetPopNeed('...').GetName], [GetAcceptanceStatus('...').GetName], etc.
+        m_get = re.search(
+            r"Get(?:LawType|LawGroup|BuildingType|Technology|Culture|Religion|Goods|Ideology|StateRegion|PopType|PopNeed|AcceptanceStatus|InstitutionType|JournalEntryType|PoliticalMovementType|InterestGroupVariant|StaticModifier|CompanyType|CombatUnitType|Country|DecreeType|SubjectType)\(\s*'([^']+)'",
+            inner,
+        )
         if m_get:
             key = m_get.group(1)
             val = loc_kv.get(key)
             if val:
                 return f"【{clean_vic3_text(val, loc_kv)}】"
             return f"【{key}】"
-        # Resolve [GetPlayer.GetName] / [ROOT.GetCountry.GetName] / [SCOPE.sCountry('...').GetName]
+        # Do NOT turn dynamic GetCustom(...) into "本国"
+        if "GetCustom(" in inner:
+            return ""
         base = inner.split("|")[0].strip()
         if base.startswith("concept_") and base in loc_kv:
             return loc_kv[base]
@@ -292,15 +329,26 @@ def clean_vic3_text(text, loc_kv, max_len=None):
             return loc_kv[base]
         if "ROOT.GetCountry" in base or "GetPlayer" in base:
             return "本国"
-        if "GetName" in base or "GetFullName" in base or "GetAdjective" in base:
-            return "该国"
+        if base.endswith(".GetName") or base.endswith(".GetFullName") or base.endswith(".GetAdjective"):
+            if "Country" in base or "Target" in base or "Scope" in base or "SCOPE" in base:
+                return "该国"
+            return ""
         return ""
-    s = re.sub(r"\[([^\[\]]+)\]", repl_concept, s)
+
+    # Interleaved passes so $GC_LINK$ -> [GetAcceptanceStatus(...)] -> Chinese name resolves cleanly
+    for _ in range(4):
+        prev = s
+        s = re.sub(r"\$([A-Za-z0-9_.\-]+)(?:\|[^$\s]+)?\$", repl_dollar, s)
+        s = re.sub(r"\[([^\[\]]+)\]", repl_concept, s)
+        if s == prev:
+            break
     # Remove @icon! markers
     s = re.sub(r"@[A-Za-z0-9_]+!", "", s)
     # Strip Paradox formatting tags #bold ... #! or #V ... #!
     s = re.sub(r"#[A-Za-z0-9_;:]+(?:\s+)", "", s)
     s = s.replace("#!", "")
+    # Clean empty parens and stray leftover $
+    s = re.sub(r"（\s*）|\(\s*\)", "", s)
     # Collapse whitespace
     s = re.sub(r"[ \t]+", " ", s)
     s = re.sub(r"\n{3,}", "\n\n", s).strip()
@@ -351,6 +399,10 @@ def parse_defines():
                         defines[sec][k] = float(v_clean) if "." in v_clean else int(v_clean)
                     except ValueError:
                         defines[sec][k] = v_clean
+    for sec, kv in defines.items():
+        for k, v in kv.items():
+            _DEFINES_MAP[k] = v
+            _DEFINES_MAP[f"{sec}.{k}"] = v
     with open(os.path.join(DATA_DIR, "defines.json"), "w", encoding="utf-8") as f:
         json.dump(defines, f, ensure_ascii=False, indent=2)
     print(f"[defines] {sum(len(v) for v in defines.values())} keys across {len(defines)} sections")
@@ -830,7 +882,7 @@ def parse_core_ledgers(loc_zh, loc_en):
             })
     ledgers["buildings"] = buildings
 
-    # 8.4 Production Methods
+    # 8.4 Production Methods (including state_modifiers, country_modifiers & pollution_generation!)
     pms = []
     for p in sorted(glob.glob(os.path.join(GAME_DIR, "common", "production_methods", "*.txt"))):
         with open(p, encoding="utf-8-sig") as f:
@@ -842,33 +894,43 @@ def parse_core_ledgers(loc_zh, loc_en):
             zh, en = loc_pair(pmid, loc_zh, loc_en)
             techs = parse_bare_list(d.get("unlocking_technologies", ""))
             bm_d, _, _ = block_to_dict(d.get("building_modifiers", "")) if d.get("building_modifiers") else ({}, {}, [])
+            sm_d, _, _ = block_to_dict(d.get("state_modifiers", "")) if d.get("state_modifiers") else ({}, {}, [])
+            cm_d, _, _ = block_to_dict(d.get("country_modifiers", "")) if d.get("country_modifiers") else ({}, {}, [])
             inputs, outputs, jobs, others = [], [], [], []
-            for subk in ("workforce_scaled", "level_scaled", "unscaled"):
-                if subk in bm_d:
-                    for mk, mv, isb, _ in parse_block_items(bm_d[subk]):
-                        if not mk or isb:
-                            continue
-                        if mk.startswith("goods_input_") and mk.endswith("_add"):
-                            gn = mk[len("goods_input_"):-len("_add")]
-                            inputs.append(f"{loc_pair(gn, loc_zh, loc_en)[0]}×{mv}")
-                        elif mk.startswith("goods_output_") and mk.endswith("_add"):
-                            gn = mk[len("goods_output_"):-len("_add")]
-                            outputs.append(f"{loc_pair(gn, loc_zh, loc_en)[0]}×{mv}")
-                        elif mk.startswith("building_employment_") and mk.endswith("_add"):
-                            pn = mk[len("building_employment_"):-len("_add")]
-                            jobs.append(f"{loc_pair(pn, loc_zh, loc_en)[0]} {mv}")
-                        else:
-                            others.extend(format_modifiers(f"{mk} = {mv}", loc_zh))
+            for scope_prefix, src_d in [("", bm_d), ("[州] ", sm_d), ("[国] ", cm_d)]:
+                for subk in ("workforce_scaled", "level_scaled", "unscaled"):
+                    if subk in src_d:
+                        for mk, mv, isb, _ in parse_block_items(src_d[subk]):
+                            if not mk or isb:
+                                continue
+                            if mk.startswith("goods_input_") and mk.endswith("_add"):
+                                gn = mk[len("goods_input_"):-len("_add")]
+                                inputs.append(f"{loc_pair(gn, loc_zh, loc_en)[0]}×{mv}")
+                            elif mk.startswith("goods_output_") and mk.endswith("_add"):
+                                gn = mk[len("goods_output_"):-len("_add")]
+                                outputs.append(f"{loc_pair(gn, loc_zh, loc_en)[0]}×{mv}")
+                            elif mk.startswith("building_employment_") and mk.endswith("_add"):
+                                pn = mk[len("building_employment_"):-len("_add")]
+                                jobs.append(f"{loc_pair(pn, loc_zh, loc_en)[0]} {mv}")
+                            else:
+                                for fm in format_modifiers(f"{mk} = {mv}", loc_zh):
+                                    others.append(f"{scope_prefix}{fm}")
+            if "pollution_generation" in d:
+                others.append(f"[州] 污染产生 +{d['pollution_generation']}")
+            # Put key non-goods outputs (construction, bureaucracy, innovation, subsistence_output) into outputs if outputs is empty
+            non_goods_out = [x for x in others if any(k in x for k in ("建造", "行政", "创新", "基础设施", "自给产出", "贸易量", "征税"))]
+            out_display = "、".join(outputs) if outputs else ("；".join(non_goods_out[:3]) if non_goods_out else "—")
             pms.append({
                 "id": pmid,
                 "zh": zh,
                 "en": en,
                 "file": os.path.basename(p).replace(".txt", ""),
                 "techs": "、".join(loc_pair(t, loc_zh, loc_en)[0] for t in techs) or "开局",
+                "tech_ids": techs,
                 "inputs": "、".join(inputs) or "—",
-                "outputs": "、".join(outputs) or "—",
+                "outputs": out_display,
                 "employment": "、".join(jobs) or "—",
-                "effects": "；".join(others[:6]) or "—",
+                "effects": "；".join(others[:8]) or "—",
             })
     ledgers["production_methods"] = pms
 
@@ -978,7 +1040,19 @@ def parse_core_ledgers(loc_zh, loc_en):
             })
     ledgers["company_types"] = companies
 
-    # 8.9 Power Bloc Principles
+    # 8.9 Power Bloc Principles (resolve display names via power_bloc_principle_groups!)
+    pr_to_group = {}
+    for p in sorted(glob.glob(os.path.join(GAME_DIR, "common", "power_bloc_principle_groups", "*.txt"))):
+        with open(p, encoding="utf-8-sig") as f:
+            txt = f.read()
+        for gid, body in extract_top_level_blocks(txt):
+            if isinstance(body, tuple):
+                continue
+            gd, _, _ = block_to_dict(body)
+            for lv_id in parse_bare_list(gd.get("levels", "")):
+                pr_to_group[lv_id] = gid
+
+    roman_map = {1: "I", 2: "II", 3: "III"}
     principles = []
     for p in sorted(glob.glob(os.path.join(GAME_DIR, "common", "power_bloc_principles", "*.txt"))):
         with open(p, encoding="utf-8-sig") as f:
@@ -987,7 +1061,14 @@ def parse_core_ledgers(loc_zh, loc_en):
             if isinstance(body, tuple):
                 continue
             d, _, _ = block_to_dict(body)
-            zh, en = loc_pair(prid, loc_zh, loc_en)
+            lvl = int(prid[-1]) if prid[-1].isdigit() else 1
+            grp_id = pr_to_group.get(prid)
+            if grp_id:
+                gzh, gen = loc_pair(grp_id, loc_zh, loc_en)
+                zh = f"{gzh} {roman_map.get(lvl, lvl)}"
+                en = f"{gen} {roman_map.get(lvl, lvl)}"
+            else:
+                zh, en = loc_pair(prid, loc_zh, loc_en)
             lmods = format_modifiers(d.get("leader_modifier", ""), loc_zh)
             mmods = format_modifiers(d.get("member_modifier", ""), loc_zh)
             nmods = format_modifiers(d.get("non_leader_modifier", ""), loc_zh)
@@ -998,11 +1079,11 @@ def parse_core_ledgers(loc_zh, loc_en):
                 all_m.append("[全员] " + "；".join(mmods))
             if nmods:
                 all_m.append("[非领袖] " + "；".join(nmods))
-            lvl = int(prid[-1]) if prid[-1].isdigit() else 1
             principles.append({
                 "id": prid,
                 "zh": zh,
                 "en": en,
+                "group": grp_id or "—",
                 "level": lvl,
                 "effects": " | ".join(all_m) or "特殊机制效果",
             })
@@ -1130,21 +1211,38 @@ def parse_core_ledgers(loc_zh, loc_en):
             d, _, _ = block_to_dict(body)
             zh, en = loc_pair(sid, loc_zh, loc_en)
             techs = parse_bare_list(d.get("unlocking_technologies", ""))
+            md, _, _ = block_to_dict(d.get("modifier", "")) if d.get("modifier") else ({}, {}, [])
             stats = []
             for sk, sl in [
-                ("construction_cost", "建造点"),
-                ("max_hit_points", "船体HP"),
-                ("hull_damage", "船体火力"),
-                ("crew_damage", "人员杀伤"),
-                ("armor", "装甲"),
-                ("speed", "航速"),
-                ("screening", "护航"),
-                ("vulnerability", "易损度"),
-                ("visibility", "可见度"),
-                ("detection", "侦测"),
+                ("ship_hit_points_max_add", "耐久HP"),
+                ("ship_crew_max_add", "船员"),
+                ("ship_hull_damage_add", "船体火力"),
+                ("ship_crew_damage_add", "人员杀伤"),
+                ("ship_armor_add", "护甲"),
+                ("ship_movement_speed_add", "航速"),
+                ("ship_accuracy_add", "精度"),
+                ("ship_vulnerability_add", "易损度"),
+                ("ship_screening_add", "屏护"),
+                ("ship_visibility_add", "可见度"),
+                ("ship_detection_add", "侦测"),
+                ("ship_blockade_strength_add", "封锁力"),
+                ("ship_power_projection_add", "投射"),
             ]:
-                if sk in d:
-                    stats.append(f"{sl} {d[sk]}")
+                if sk in md:
+                    stats.append(f"{sl} {md[sk]}")
+            up_parts = []
+            if "modification_construction_cost" in d:
+                up_parts.append(f"改装点 {d['modification_construction_cost']}")
+            if "upkeep_goods" in d:
+                ug_d, _, _ = block_to_dict(d["upkeep_goods"])
+                ug_s = "、".join(f"{loc_pair(k, loc_zh, loc_en)[0]}×{v}" for k, v in ug_d.items() if not isinstance(v, tuple))
+                if ug_s:
+                    up_parts.append(f"维护: {ug_s}")
+            if "construction_goods" in d:
+                cg_d, _, _ = block_to_dict(d["construction_goods"])
+                cg_s = "、".join(f"{loc_pair(k, loc_zh, loc_en)[0]}×{v}" for k, v in cg_d.items() if not isinstance(v, tuple))
+                if cg_s:
+                    up_parts.append(f"建造: {cg_s}")
             units.append({
                 "id": sid,
                 "zh": zh,
@@ -1153,9 +1251,89 @@ def parse_core_ledgers(loc_zh, loc_en):
                 "group": loc_pair(d.get("ship_group", ""), loc_zh, loc_en)[0] if d.get("ship_group") else "舰船",
                 "techs": "、".join(loc_pair(t, loc_zh, loc_en)[0] for t in techs) or "开局",
                 "stats": "；".join(stats) or "—",
-                "upkeep": f"船员槽 {d.get('assignment_slots', '—')}",
+                "upkeep": " | ".join(up_parts) or "—",
+                "tech_ids": techs,
             })
     ledgers["military_units"] = units
+
+    # 8.15 Prestige Goods (18th Ledger! All 76 prestige goods in 1.15.3)
+    pg_to_comps = defaultdict(list)
+    for comp in ledgers["company_types"]:
+        # Re-read raw mapping from company_types files for exact IDs
+        pass
+    for p in sorted(glob.glob(os.path.join(GAME_DIR, "common", "company_types", "*.txt"))):
+        with open(p, encoding="utf-8-sig") as f:
+            txt = f.read()
+        for cid, body in extract_top_level_blocks(txt):
+            if isinstance(body, tuple):
+                continue
+            cd, _, _ = block_to_dict(body)
+            czh = loc_pair(cid, loc_zh, loc_en)[0]
+            for pgid in parse_bare_list(cd.get("possible_prestige_goods", "")):
+                if czh not in pg_to_comps[pgid]:
+                    pg_to_comps[pgid].append(czh)
+    goods_price_map = {g["id"]: g["cost"] for g in ledgers["goods"]}
+    prestige_ledger = []
+    for p in sorted(glob.glob(os.path.join(GAME_DIR, "common", "prestige_goods", "*.txt"))):
+        with open(p, encoding="utf-8-sig") as f:
+            txt = f.read()
+        for pgid, body in extract_top_level_blocks(txt):
+            if isinstance(body, tuple):
+                continue
+            d, _, _ = block_to_dict(body)
+            zh, en = loc_pair(pgid, loc_zh, loc_en)
+            bg = d.get("base_good", "")
+            bg_zh = loc_pair(bg, loc_zh, loc_en)[0] if bg else "—"
+            prestige_ledger.append({
+                "id": pgid,
+                "zh": zh,
+                "en": en,
+                "base_good": bg_zh,
+                "base_good_id": bg,
+                "base_price": goods_price_map.get(bg, 0),
+                "prestige_bonus": d.get("prestige_bonus", "0"),
+                "companies": "、".join(pg_to_comps.get(pgid, [])) or "事件/特殊产出",
+            })
+    ledgers["prestige_goods"] = prestige_ledger
+
+    # Reverse-index technology unlocks so no tech shows generic "解锁建筑/生产方式/法律/条款"!
+    tech_unlocks = defaultdict(list)
+    for b in ledgers["buildings"]:
+        for p_b in sorted(glob.glob(os.path.join(GAME_DIR, "common", "buildings", "*.txt"))):
+            pass
+    # Collect directly from raw files for exact tech_id matching
+    for sub, tag_lbl in [
+        ("buildings", "建筑"),
+        ("laws", "法律"),
+        ("decrees", "法令"),
+        ("combat_unit_types", "兵种"),
+        ("ship_types", "舰型"),
+    ]:
+        for p in sorted(glob.glob(os.path.join(GAME_DIR, "common", sub, "*.txt"))):
+            with open(p, encoding="utf-8-sig") as f:
+                txt = f.read()
+            for eid, body in extract_top_level_blocks(txt):
+                if isinstance(body, tuple):
+                    continue
+                ed, _, _ = block_to_dict(body)
+                ezh = loc_pair(eid, loc_zh, loc_en)[0]
+                for tid in parse_bare_list(ed.get("unlocking_technologies", "")):
+                    item = f"[{tag_lbl}]{ezh}"
+                    if item not in tech_unlocks[tid]:
+                        tech_unlocks[tid].append(item)
+    for pm in ledgers["production_methods"]:
+        for tid in pm.get("tech_ids", []):
+            item = f"[PM]{pm['zh']}"
+            if item not in tech_unlocks[tid]:
+                tech_unlocks[tid].append(item)
+        pm.pop("tech_ids", None)
+    for u in ledgers["military_units"]:
+        u.pop("tech_ids", None)
+    for t in ledgers["technologies"]:
+        ulist = tech_unlocks.get(t["id"], [])
+        t["unlocks"] = "、".join(ulist[:10]) + (f" 等共{len(ulist)}项" if len(ulist) > 10 else "") if ulist else "无直接解锁"
+        if t["modifier"] == "解锁建筑/生产方式/法律/条款":
+            t["modifier"] = t["unlocks"] if ulist else "前置/时代过渡科技"
 
     with open(os.path.join(DATA_DIR, "ledgers.json"), "w", encoding="utf-8") as f:
         json.dump(ledgers, f, ensure_ascii=False, indent=2)
@@ -1311,11 +1489,20 @@ def extract_event_refs(text):
 
 
 def extract_je_refs(text):
+    """Return ONLY JEs actually added/triggered by add_journal_entry."""
     refs = set()
     for m in re.finditer(r"add_journal_entry\s*=\s*\{\s*[^}]*?\btype\s*=\s*(je_[A-Za-z0-9_]+)", text, re.S):
         refs.add(m.group(1))
+    return sorted(refs)
+
+
+def extract_je_checked_refs(text, exclude=()):
+    """Return JEs referenced in conditions or progress modifications (has_journal_entry / je:)."""
+    ex = set(exclude)
+    refs = set()
     for m in re.finditer(r"\b(?:has_journal_entry|je:)\s*=?\s*(je_[A-Za-z0-9_]+)", text):
-        refs.add(m.group(1))
+        if m.group(1) not in ex:
+            refs.add(m.group(1))
     return sorted(refs)
 
 
@@ -1495,10 +1682,15 @@ def parse_events_and_jes(loc_zh, loc_en):
             ))
             all_ev_out = sorted(set(extract_event_refs(body)))
             all_je_out = sorted(set(j for j in extract_je_refs(body) if j != jeid))
+            all_je_chk = sorted(set(j for j in extract_je_checked_refs(body, exclude=all_je_out + [jeid])))
             buttons = []
             for bv, isb, _ in multi.get("scripted_button", []):
                 if not isb:
-                    buttons.append(loc_pair(bv, loc_zh, loc_en)[0])
+                    bzh = loc_pair(bv, loc_zh, loc_en, fallback="")[0]
+                    if not bzh or bzh in ("本国", "该国"):
+                        buttons.append(f"动态按钮 ({bv})")
+                    else:
+                        buttons.append(bzh)
 
             shown_l, shown_r = fmt_script(d.get("is_shown_when_inactive", ""), "trigger")
             poss_l, poss_r = fmt_script(d.get("possible", ""), "trigger")
@@ -1521,6 +1713,7 @@ def parse_events_and_jes(loc_zh, loc_en):
                 "buttons": buttons,
                 "events_out": all_ev_out,
                 "jes_out": all_je_out,
+                "jes_checked": all_je_chk,
                 "events_in": [],
                 "jes_in": [],
                 "decisions_in": [],
@@ -1584,6 +1777,7 @@ def parse_events_and_jes(loc_zh, loc_en):
 
             all_ev_out = sorted(set(e for e in extract_event_refs(body) if e != eid))
             all_je_out = sorted(set(extract_je_refs(body)))
+            all_je_chk = sorted(set(extract_je_checked_refs(body, exclude=all_je_out)))
             trig_l, trig_r = fmt_script(d.get("trigger", ""), "trigger")
             imm_l, _ = fmt_script(d.get("immediate", ""), "effect", max_lines=10)
             events[eid] = {
@@ -1603,6 +1797,7 @@ def parse_events_and_jes(loc_zh, loc_en):
                 "options": options,
                 "events_out": all_ev_out,
                 "jes_out": all_je_out,
+                "jes_checked": all_je_chk,
                 "events_in": [],
                 "jes_in": [],
                 "decisions_in": [],
@@ -1626,6 +1821,7 @@ def parse_events_and_jes(loc_zh, loc_en):
             sh_l, sh_r = fmt_script(d.get("is_shown", ""), "trigger")
             ps_l, ps_r = fmt_script(d.get("possible", ""), "trigger")
             wt_l, wt_r = fmt_script(d.get("when_taken", ""), "effect")
+            dec_je_out = extract_je_refs(body)
             decisions[did] = {
                 "id": did,
                 "kind": "decision",
@@ -1641,7 +1837,8 @@ def parse_events_and_jes(loc_zh, loc_en):
                 "when_taken": wt_l,
                 "when_taken_raw": wt_r,
                 "events_out": extract_event_refs(body),
-                "jes_out": extract_je_refs(body),
+                "jes_out": dec_je_out,
+                "jes_checked": extract_je_checked_refs(body, exclude=dec_je_out),
             }
 
     # 4. On-actions reverse links to events/JEs

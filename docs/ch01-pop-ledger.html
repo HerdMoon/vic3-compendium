@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>人口结构、消费包与收支账本全拆解 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
-  <meta name="description" content="逐项推导游戏内 Pop 收支账本的每一行数字：工资、分红、受抚养人口年薪（dependent_wage/52）、自给产出、福利金、商品消费包（10,000基准×0.5受抚养系数）、五类税基与财富 102%/98% 升降红线。">
-  <link rel="stylesheet" href="assets/styles.css?v=20261210b">
-  <script defer src="assets/search-index.js?v=20261210b"></script>
+  <title>人口结构、自耕农账本、需求包与收支全拆解 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="逐项推导游戏内普通雇工与自耕农(Peasants)收支账本的每一行数字：工资、分红、受抚养人口年薪（dependent_wage/52）、自给产出、消费包 1–99、替代权重/痴迷/禁忌/名贵商品、五类税基、粮食安全与财富 102%/98% 红线。">
+  <link rel="stylesheet" href="assets/styles.css?v=20261225a">
+  <script defer src="assets/search-index.js?v=20261225a"></script>
   
-  <script defer src="assets/app.js?v=20261210b"></script>
-  <script defer src="assets/interactive.js?v=20261210b"></script>
+  <script defer src="assets/app.js?v=20261225a"></script>
+  <script defer src="assets/interactive.js?v=20261225a"></script>
 </head>
 <body data-page="chapter">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="mobile-bar">
     <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
-    <strong style="font-size:14px">人口结构、消费包与收支账本全拆解</strong>
+    <strong style="font-size:14px">人口结构、自耕农账本、需求包与收支全拆解</strong>
     <div style="display:flex;gap:6px">
       <button type="button" class="btn-pill" data-open-search>搜</button>
       <button type="button" class="btn-pill" data-theme-toggle>☾</button>
@@ -39,11 +39,11 @@
   </div>
   <div class="nav-group">
     <div class="nav-caption">枢纽与交互工具</div>
-    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop收支账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>17 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>双语百科词典 (621词条)</span></a>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
   </div>
   <div class="nav-group">
     <div class="nav-caption">六大支柱 · 十章深度精讲</div>
-    <a href="ch01-pop-ledger.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑投资</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接受度</span></a>
+    <a href="ch01-pop-ledger.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑利润去向</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接纳度</span></a>
   </div>
   <div class="sidebar-foot">
     基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
@@ -55,16 +55,16 @@
         <div class="article-col">
 <section class="hero-banner">
   <div class="eyebrow"><span class="pillar-badge" style="background:var(--p-population)">人口与生活水平</span> <span>CHAPTER 01</span></div>
-  <h1>人口结构、消费包与收支账本全拆解</h1>
-  <p class="subtitle">逐项推导游戏内 Pop 收支账本的每一行数字：工资、分红、受抚养人口年薪（dependent_wage/52）、自给产出、福利金、商品消费包（10,000基准×0.5受抚养系数）、五类税基与财富 102%/98% 升降红线。</p>
+  <h1>人口结构、自耕农账本、需求包与收支全拆解</h1>
+  <p class="subtitle">逐项推导游戏内普通雇工与自耕农(Peasants)收支账本的每一行数字：工资、分红、受抚养人口年薪（dependent_wage/52）、自给产出、消费包 1–99、替代权重/痴迷/禁忌/名贵商品、五类税基、粮食安全与财富 102%/98% 红线。</p>
   <div class="hero-meta-row">
-    <span class="meta-chip">Pop Demography, Buy Packages &amp; Complete Pop Income/Expense Ledger</span>
+    <span class="meta-chip">Pop Demography, Subsistence Ledger, Buy Packages &amp; Prestige Goods</span>
     <span class="meta-chip">基准：Victoria 3 1.15.3 (Ivan-Chai)</span>
   </div>
 </section>
 <div class="context-grid">
   <div class="context-box"><h4>↑ 上游输入</h4><ul><li><a href="ch02-wages-hiring.html">工资与雇佣</a>：建筑工资率与分红决定劳工/资本家主收入</li><li><a href="ch03-market-trade.html">市场价格与MAPI</a>：本地价决定消费包真实支出与粮食安全</li><li><a href="ch05-politics-laws.html">税收与福利法</a>：税法与社会保障机构决定税基与福利金</li></ul></div>
-  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">人口(Workforce + Dependents) → 收入汇总(工资/分红/受抚养收入/福利/自给) vs 支出汇总(消费包×市场价 + 五类税) → 结余率 &gt;102% 升财富 / &lt;98% 降财富 → 生活水平(SoL)驱动出生/死亡、激进度与政治力量。</p></div>
+  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">人口(Workforce + Dependents) → 收入汇总(工资/分红/受抚养收入/福利/自给) vs 支出汇总(消费包替代分配×本地价 + 五类税) → 结余率 ≥102%下级升财富 / &lt;98%当级降财富 → 生活水平(SoL)驱动出生死亡、粮食安全、激进度与政治力量。</p></div>
   <div class="context-box"><h4>↓ 下游驱动</h4><ul><li><a href="ch02-wages-hiring.html#job-satisfaction">工作满意度与跳槽</a>：SoL 与收支能否负担开销直接加减 +1000/-100 满意度</li><li><a href="ch05-politics-laws.html">利益集团与政治运动</a>：财富值查 buy_packages 决定政治力量与激进/效忠</li><li><a href="ch03-market-trade.html">市场需求与 GDP</a>：消费包乘以人口消费单位直接生成市场买单</li></ul></div>
 </div>
 <figure class="diagram-card">
@@ -87,13 +87,21 @@
 <p>在《维多利亚 3》(1.15.3) 中，任意一个独立人群（Pop，由 <strong>州 × 建筑 × 职业 × 文化 × 宗教</strong> 唯一确定）均被切分为两部分：<strong>劳动力 (Workforce, W)</strong> 与 <strong>受抚养人口 (Dependents, D)</strong>，总人数 <code>P = W + D</code>。</p>
 <ul>
   <li><strong>基准劳动力比例</strong>：<code>WORKING_ADULT_RATIO_BASE = 0.25</code>（默认 25% 劳动力 + 75% 受抚养人口）。例外：<strong>贵族 (Aristocrats)</strong> 为 <code>0.20</code>（20%），<strong>奴隶 (Slaves)</strong> 为 <code>0.50</code>（50%）。</li>
-  <li><strong>法律与修正改变目标比例</strong>：妇女权利法律（如妇女工作权 +5%、妇女选举权 +15%）、童工法、养老金与战争伤残（战场伤兵转化为受抚养人口，见 <code>SURVIVAL_RATE = 0.66</code>）会持续拉偏比例；当比例偏离目标时，引擎会按最高 <code>WORKING_ADULT_RATIO_SKEW_MAXIMUM = 2.0</code> 的纠偏系数逐步回归。</li>
+  <li><strong>妇女权利法精确档位（<code>state_working_adult_ratio_add</code>）</strong>：
+    <ul>
+      <li><strong>法定监护 (Legal Guardianship)</strong>：<code>+0%</code>（目标 25%）</li>
+      <li><strong>妇女财产权 (Propertied Women)</strong>：<code>+5%</code>（目标 <strong>30%</strong>）</li>
+      <li><strong>妇女工作权 (Women in the Workplace)</strong>：<code>+10%</code>（目标 <strong>35%</strong>）</li>
+      <li><strong>妇女选举权 (Women's Suffrage)</strong>：<code>+15%</code>（目标 <strong>40%</strong>）</li>
+    </ul>
+    此外，战争伤残（战场重伤员转化为受抚养人口）也会阶段性压低比例；当实际比例偏离目标时，引擎按最高 <code>WORKING_ADULT_RATIO_SKEW_MAXIMUM = 2.0</code> 的纠偏系数逐步回归。
+  </li>
   <li><strong>核心消费单位（Consumer Units）</strong>：计算商品需求与支出时，受抚养人口只按 <code>DEPENDENT_CONSUMPTION_RATIO = 0.5</code>（一半）计入消费量！因此一个 Pop 的有效消费基数是：
     <div class="formula-box">有效消费单位 = ( W + 0.5 × D ) / POP_SIZE_PACKAGE（其中 POP_SIZE_PACKAGE = 10,000）</div>
-    <p>这意味着：<strong>同样 40,000 总人口</strong>，在默认 25% 劳动力下为 <code>10,000 劳 + 30,000 受抚养 = 25,000 消费单位（2.5 份标准包）</code>；而在开启妇女选举权（40% 劳动力）后变为 <code>16,000 劳 + 24,000 受抚养 = 28,000 消费单位（2.8 份标准包）</code>——劳动力占比越高，人均领工资人数暴涨，但人均消费包支出仅增加 +12%，这是<strong>妇女权利法律大幅拉高生活水平与 GDP 的底层数学原理</strong>。</p>
+    <p>这意味着：<strong>同样 40,000 总人口</strong>，在默认 25% 劳动力下为 <code>10,000 劳 + 30,000 受抚养 = 25,000 消费单位（2.5 份标准包）</code>；开启妇女选举权（40% 劳动力）后变为 <code>16,000 劳 + 24,000 受抚养 = 28,000 消费单位（2.8 份标准包）</code>——领工资人数暴涨 <strong>+60%</strong>，而消费包份数仅增加 <strong>+12%</strong>，这是<strong>妇女权利法拉高人均生活水平与总 GDP 的底层数学原理</strong>。</p>
   </li>
 </ul>
-</section><section id="pop-income-ledger" class="mech-section"><h2>1.2 Pop 收入账本逐项计算公式（含受抚养人口收入）</h2><span class="sec-en">Line-by-Line Pop Income Ledger Formulas</span>
+</section><section id="pop-income-ledger" class="mech-section"><h2>1.2 Pop 收入账本逐项计算公式（含受抚养人口收入与童工法）</h2><span class="sec-en">Line-by-Line Pop Income Ledger Formulas &amp; Child Labor Law</span>
 <p>打开游戏内任意 Pop 面板的「经济/收支账本」，其<strong>每周总收入（Weekly Pop Income）</strong>由以下五大项相加构成。<em>注意：游戏代码内许多参数以「年」定义，而账本以「周」结算，换算分母固定为 <strong>52 周/年</strong>。</em></p>
 <div class="table-wrap"><table class="data-table">
   <thead>
@@ -102,93 +110,182 @@
   <tbody>
     <tr>
       <td><strong>① 工资收入 (Wages)</strong></td>
-      <td><code>W / 10,000 × 建筑基础工资率 × 职业wage_weight × 文化工资歧视系数</code></td>
-      <td><code>POP_SIZE_PACKAGE = 10,000</code>。劳工权重 <code>1.0</code>，技工/职员/军人 <code>1.5</code>，农民 <code>2.0</code>，教士/工程师/店主 <code>3.0</code>，学者/官僚 <code>4.0</code>，军官 <code>5.0</code>，自给农 <code>0.2</code>。<strong>贵族与资本家 <code>paid_private_wage = no</code>（在私营建筑不领工资，仅靠分红！）</strong>，奴隶 <code>0</code>。</td>
+      <td><code>W / 10,000 × 建筑基础工资率 × 职业wage_weight × 文化工资系数</code></td>
+      <td><code>POP_SIZE_PACKAGE = 10,000</code>。劳工 <code>1.0</code>，技工/职员/军人 <code>1.5</code>，农民 <code>2.0</code>，教士/工程师/店主 <code>3.0</code>，学者/官僚 <code>4.0</code>，军官 <code>5.0</code>，自耕农 <code>0.2</code>。<strong>贵族与资本家 <code>paid_private_wage = no</code>（在私营建筑不领工资，仅靠分红！）</strong>，奴隶 <code>0</code>。</td>
     </tr>
     <tr>
       <td><strong>② 受抚养人口收入 (Dependent Income)</strong></td>
       <td><code>(D × dependent_wage / 52) × (1 + 受抚养人口收入修正)</code></td>
-      <td><strong>最常被误解的数值！</strong><code>dependent_wage</code> 定义在 <code>common/pop_types/*.txt</code>，单位是<strong>每人每年（£/year）</strong>，并非工资百分比！<br>• 绝大多数中下层职业（劳工/技工/职员/农民/工程师/学者/官僚/教士/店主/军人/军官）：<code>dependent_wage = 0.5</code>（每人每年 £0.5，即每 10,000 受抚养人口每周赚 <code>£96.15</code>）<br>• 自给农 (Peasants)：<code>dependent_wage = 0.25</code>（每万人每周 <code>£48.08</code>）<br>• 贵族 / 资本家 / 奴隶：<code>dependent_wage = 0.0</code>（受抚养人不打零工）<br>• <strong>重要特征</strong>：受抚养人口收入<strong>不计入所得税基</strong>（免征所得税/分红税），但受童工法（如允许童工 +20%~+30% 受抚养收入）、妇女法律及州修正 <code>state_dependent_wage_mult</code> 直接缩放。</td>
+      <td><strong>最常被误解的数值！</strong><code>dependent_wage</code> 定义在 <code>common/pop_types/*.txt</code>，单位是<strong>每人每年（£/year）</strong>，并非工资百分比！<br>• 绝大多数中下层职业（劳工/技工/职员/农民/工程师/学者/官僚/教士/店主/军人/军官）：<code>dependent_wage = 0.5</code>（每 10,000 受抚养人每周赚 <code>£96.15</code>）<br>• 自耕农 (Peasants)：<code>dependent_wage = 0.25</code>（每万人每周 <code>£48.08</code>）<br>• 贵族 / 资本家 / 奴隶：<code>dependent_wage = 0.0</code><br>• <strong>免税特征</strong>：受抚养人口收入<strong>不计入所得税基</strong>（免征所得税/分红税）。</td>
     </tr>
     <tr>
       <td><strong>③ 分红收入 (Dividends)</strong></td>
       <td><code>建筑周净利润（扣完现金储备存入与再投资池抽成后） × (该Pop持有股数 / 总股数)</code></td>
-      <td>在 1.7–1.15 的所有权体系中，私营工厂/农场的利润汇入其所有者建筑（庄园 Manor House、金融区 Financial District、公司总部 Company HQ）或自营员工（合作社/自耕农）。再投资抽成（Reinvestment）<strong>先于</strong>分红发放到手，资本家/贵族在金融区/庄园中按股份平分剩余利润。若建筑亏损且无储备，则分红为 0。</td>
+      <td>私营工厂/农场的利润先存入现金储备，剩余净利汇入所有者建筑（庄园/金融区/公司总部）或自营员工；<strong>再投资池抽成先于分红发放到手</strong>（详解见 <a href="ch04-buildings-finance.html#profit-flow">第四章 4.1</a>）。</td>
     </tr>
     <tr>
       <td><strong>④ 福利金 (Welfare Payments)</strong></td>
       <td><code>W / 10,000 × 国家基准工资(Normal Wage) × 福利倍率 × 机构等级 × 触发条件</code></td>
-      <td><strong>济贫法 (Poor Laws)</strong> 仅对<strong>失业人口</strong>或收入低于基准线的低层发放；<strong>养老金 (Old Age Pension)</strong> 额外直接补贴受抚养人口（本质上把受抚养人口收入与国家基准工资挂钩，因此工业化后正常工资暴涨会让养老金成为财政黑洞，同时把底层 SoL 托举到极高）。</td>
+      <td><strong>济贫法</strong>补贴失业与低于基准线的底层；<strong>养老金</strong>直接把受抚养人口收入与国家基准工资挂钩，工业化后基准工资暴涨会让养老金成为财政黑洞，但也把底层 SoL 托到极高。</td>
     </tr>
     <tr>
       <td><strong>⑤ 自给产出 (Subsistence Output)</strong></td>
-      <td><code>W / 10,000 × 自给农建筑自给产出价值 × (1 - 农奴制等扣减)</code></td>
-      <td>仅限 <code>subsistence_income = yes</code> 的<strong>自给农 (Peasants)</strong>。自给农在市场上只按 <code>consumption_mult = 0.05</code>（5%！）购买商品，其余 95% 的基本消费直接由自给产出抵扣，这是自给农即便工资权重只有 <code>0.2</code> 也能维持 SoL 6–8 的根本原因。</td>
+      <td><code>自给农建筑 building_subsistence_output_add（非农奴 4 / 劳役 3）折算内部自给抵扣</code></td>
+      <td>仅限 <code>subsistence_income = yes</code> 的<strong>自耕农 (Peasants)</strong>，详解见下节 1.3 专题对比。</td>
     </tr>
   </tbody>
 </table></div>
 
 <div class="callout tip">
-  <strong>实算示例（验证受抚养人口收入为何在前期极重要）：</strong><br>
-  假设某工厂有 <code>1,000</code> 名劳工（Workforce），默认 25% 劳动力比例意味着同时带着 <code>3,000</code> 名受抚养人口（Dependents）。假设建筑基础工资率为每周每万人 <code>£500</code>（即每千名劳工周薪 <code>£50.00</code>）：<br>
-  • 劳工工资收入 = <code>1,000 / 10,000 × 500 × 1.0 = £50.00 / 周</code><br>
-  • 受抚养人口收入 = <code>3,000 × 0.5 / 52 = £28.85 / 周</code>（未计童工修正时，竟然高达工资收入的 <strong>57.7%</strong>！）<br>
-  • 因此，在工业化早期低工资阶段，<strong>贸然通过“强制初等教育”削减受抚养人口收入，往往会立刻导致低薪劳工 SoL 暴跌 1–2 级</strong>，直到工厂高利润拉起工资才恢复！
+  <strong>实算示例（童工法三档精确影响，纠正老攻略「-30%」误传）：</strong><br>
+  在 1.15.3 源码中，童工法三档给 <code>state_dependent_wage_mult</code> 的真实数值是：<strong>童工 (Child Labor Allowed) = <code>+30%</code></strong>、<strong>限制童工 (Restricted Child Labor) = <code>+15%</code></strong>、<strong>强制初等教育 (Compulsory Primary School) = <code>0%</code></strong>（即取消加成回归基准，而非 <code>-30%</code>！）。<br>
+  假设某工厂有 <code>1,000</code> 名劳工（默认 25% 劳动力 → <code>3,000</code> 名受抚养人），基础工资率 <code>£500 / 万人·周</code>（工资收入 <code>£50.00 / 周</code>）：<br>
+  • <strong>童工 (+30%)</strong>：受抚养收入 = <code>3,000 × 0.5 / 52 × 1.30 = £37.50 / 周</code>（占家庭总收入 £87.50 的 <strong>42.9%</strong>）<br>
+  • <strong>限制童工 (+15%)</strong>：受抚养收入 = <code>£33.17 / 周</code>（占总收入 £83.17 的 <strong>39.9%</strong>）<br>
+  • <strong>强制初等教育 (0%)</strong>：受抚养收入 = <code>£28.85 / 周</code>（是 £50 工资的 57.7%，占 £78.85 总收入的 <strong>36.6%</strong>）<br>
+  从「童工」直接切「强制初等教育」，该劳工家庭周现金流瞬间蒸发 <code>£8.65 (-9.9%)</code>，且全额免税收入无法靠减所得税对冲——因此早期低薪阶段贸然废童工，底层 SoL 极易立刻跌 1 级！
 </div>
-</section><section id="pop-expense-ledger" class="mech-section"><h2>1.3 Pop 支出账本：商品消费包、替代权重与五类税收</h2><span class="sec-en">Pop Expenses, Buy Packages, Goods Substitution &amp; Taxes</span>
-<p>Pop 的<strong>每周总支出（Weekly Pop Expenses）</strong> = <strong>商品消费支出</strong> + <strong>直接税（五类税基）</strong> + <strong>商品消费税（内嵌于对应商品价）</strong>。</p>
-<h4>1) 商品消费包（Buy Packages 1–99）</h4>
-<p>在 <code>common/buy_packages/00_buy_packages.txt</code> 中，财富等级 <code>wealth_1</code> 到 <code>wealth_99</code> 规定了每 <code>10,000</code> 个消费单位在<strong>基准价格</strong>下需要花费的基准英镑额（例如 <code>wealth_10</code> 合计基准额 <code>£355</code>，<code>wealth_20</code> 合计基准额 <code>£1,200+</code>）。完整 1–99 级矩阵可在 <a href="pop-economy.html">人口消费包与收支实算器</a> 直接检索。</p>
-<ul>
-  <li><strong>真实商品数量</strong>：对需求类别 <code>k</code>（如基础食品 <code>popneed_basic_food</code>），人群先按市场供给份额与 <code>00_pop_needs.txt</code> 中的权重（<code>weight</code>、<code>min_supply_share</code>、<code>max_supply_share</code>）以及文化痴迷（<code>×1.5</code>、下限 <code>50%</code>）/禁忌（<code>×0.5</code>）/威望商品加成（<code>+50%</code>）分配该需求的购买比例。</li>
-  <li><strong>关键误区纠正</strong>：需求包里的数字是<strong>按基准价计算的消费额</strong>，不是固定件数！若某种商品基准价 £20，需求额 £100，则无论当前市场价涨到 £35 还是跌到 £5，人群都要买 <code>100 / 20 = 5 件</code>，真实花费则变成 <code>5 × 当前本地价</code>（即价格越低，同等收入能支撑越高的财富等级）。</li>
-  <li><strong>本地价 (Local Price)</strong>：受州市场接入度 (Market Access) 与 MAPI（市场价格影响）共同决定；自给农仅需按 <code>consumption_mult = 0.05</code> 支付 5% 的市场消费包，奴隶则由雇主建筑按 <code>SLAVE_BASKET_MIN=1</code> 至 <code>SLAVE_BASKET_MAX=12</code>（默认 8，缩放至建筑内最低非奴隶财富的 <code>0.5x–1.0x</code>）代购。</li>
-</ul>
+</section><section id="subsistence-vs-wage" class="mech-section"><h2>1.3 专题对比：自耕农家庭 (Peasants) vs 普通雇工家庭 (Laborers) 完整账本</h2><span class="sec-en">Subsistence Peasants vs Wage Laborers Household Ledger Comparison</span>
+<p>玩家最常困惑的问题之一是：<strong>“自耕农看着工资极低、消费也少，他们一家人到底怎么算账？为什么早期工厂建好了自耕农还不一定比工人穷，但中后期又必须把自耕农全拆光？”</strong>下面直接对照 1.15.3 <code>common/pop_types/peasants.txt</code>、<code>12_subsistence.txt</code> 与 <code>00_defines.txt</code> 逐项摊平：</p>
 
-<h4>2) 五类税基的精确扣税对象</h4>
 <div class="table-wrap"><table class="data-table">
   <thead>
-    <tr><th>税种</th><th>扣税对象</th><th>计税基数</th><th>不受税法影响/注意陷阱</th></tr>
+    <tr><th>账本与行为维度</th><th>自耕农家庭 (Peasants · 自给农场)</th><th>普通雇工家庭 (Laborers · 私营工厂)</th><th>战略与经济后果</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>土地税 (Land Tax)</strong></td><td>仅限 <code>pays_land_tax = yes</code>（自给农、农民）</td><td>按劳动力人头定额征收</td><td>农业转工业化后土地税迅速枯竭</td></tr>
-    <tr><td><strong>人头税 (Poll Tax)</strong></td><td>所有非自给农、非奴隶的劳动力</td><td>按劳动力人头定额征收</td><td>极度累退：低薪劳工与资本家交一样多，严重压低底层 SoL</td></tr>
-    <tr><td><strong>所得税 (Income Tax)</strong></td><td>所有领工资的劳动力</td><td>仅对<strong>工资收入</strong>按税率征收</td><td><strong>不对分红征税，不对受抚养人口收入征税！</strong></td></tr>
-    <tr><td><strong>分红税 (Dividend Tax)</strong></td><td>领取建筑分红的持股人群</td><td>对到手分红按税率征收</td><td>累进税/比例税下财政主力；不会打击投资池再投资本身（再投资先扣）</td></tr>
-    <tr><td><strong>消费税 (Consumption Tax)</strong></td><td>购买被征税商品的所有人群</td><td>商品实际成交额 × 消费税率</td><td>直接加在 Pop 的商品支出账本上，降低对应人群结余；消耗 <code>100</code>（奢侈品/基础品可覆写）权威力</td></tr>
+    <tr>
+      <td><strong>市场消费比例 (<code>consumption_mult</code>)</strong></td>
+      <td><strong><code>0.05</code>（仅 5%！）</strong></td>
+      <td><strong><code>1.00</code>（100% 全额）</strong></td>
+      <td>自耕农 95% 的生活需求不走商品市场，直接由自给产出内部消化！100 万自耕农创造的市场有效需求只相当于 <strong>5 万名工人</strong>。</td>
+    </tr>
+    <tr>
+      <td><strong>工资权重 (<code>wage_weight</code>)</strong></td>
+      <td><code>0.2</code>（且新建初始薪倍率 <code>×0.5</code>）</td>
+      <td><code>1.0</code>（技工 1.5 / 工程师 3.0）</td>
+      <td>自给农场产出的少量余粮/布/木/家庭作坊品在市场变现后，按极低权重发少量现金工资。</td>
+    </tr>
+    <tr>
+      <td><strong>自给产出 (<code>subsistence_output</code>)</strong></td>
+      <td><strong>非农奴/宅地/自耕农产权 = <code>4</code></strong>；劳役庄园 = <code>3</code>；农奴制更低（无免农奴 +4，且多产余粮归地主）</td>
+      <td><code>0</code>（完全依赖现金工资与市场购买）</td>
+      <td>每 <code>1.0</code> 单位自给产出在折算全国基准工资时计 <code>£150</code>（<code>SUBSISTENCE_OUTPUT_AVERAGE_WAGE_RATE_FACTOR = 150</code>），直接撑起自耕农 <strong>SoL 6–9</strong> 的温饱底座，不受粮价暴涨致命冲击！</td>
+    </tr>
+    <tr>
+      <td><strong>受抚养年薪 (<code>dependent_wage</code>)</strong></td>
+      <td><code>£0.25 / 人·年</code>（3,000 受抚养人 ≈ <code>£14.42/周</code>）</td>
+      <td><code>£0.50 / 人·年</code>（3,000 受抚养人 ≈ <code>£28.85/周</code>）</td>
+      <td>受抚养零工收入仅为普通工人的<strong>一半</strong>，但在 5% 市场消费倍率下，这点现金已足够覆盖绝大部分市场买单！</td>
+    </tr>
+    <tr>
+      <td><strong>征税税基</strong></td>
+      <td>仅缴<strong>土地税 (<code>pays_land_tax = yes</code>)</strong> + 极少量消费税（不缴人头税）</td>
+      <td>缴<strong>人头税 + 所得税 + 全额消费税</strong></td>
+      <td>自耕农在人头税/比例税/累进税下几乎是“税务隐身人”，每把 1 万自耕农转成工人，国库税基呈数倍扩张。</td>
+    </tr>
+    <tr>
+      <td><strong>识字率预期 SoL 系数</strong></td>
+      <td><code>EXPECTED_SOL_FROM_LITERACY_SUBSISTENCE_MULT = 0.25</code></td>
+      <td><code>1.00</code>（全额抬高预期 SoL）</td>
+      <td>自耕农即便识字率上升，预期 SoL 增幅也只有普通工人的 1/4，更“安贫乐道”，不易因教育普及激进化。</td>
+    </tr>
+    <tr>
+      <td><strong>对上层投资池的拖累</strong></td>
+      <td>庄园持股每包含自给农，再投资率乘以 <code>1 - 0.5 × 自给农占比</code></td>
+      <td>全额按阶层再投资率进入投资池</td>
+      <td><strong>拆光自给农的核心原因</strong>：只要全国还压着大量自给农，庄园贵族的再投资效率最高直接被腰斩 <code>-50%</code>，且国内缺乏工业品消费市场！</td>
+    </tr>
+    <tr>
+      <td><strong>雇佣与政治参与</strong></td>
+      <td><code>can_always_hire = yes</code>、豁免 10% 比例锁；政治参与 <code>10% + 50%×识字</code></td>
+      <td>受 10% 比例锁与 +10% 挖人门槛约束</td>
+      <td>自给农是完美的“工业蓄水池”，只要工厂利润率 ≥15% 且薪酬不低于自给农等效收入，就能无阻力抽人进厂。</td>
+    </tr>
   </tbody>
 </table></div>
-<p><strong>税收浪费（Unrealized Taxes）</strong>：当州征税能力（每 <code>1 点征税能力</code> 覆盖 <code>INDIVIDUALS_TAXED_PER_TAX_CAPACITY = 10,000</code> 人口）不足或存在动乱（Turmoil）时，<strong>Pop 账本上依然会全额扣税（不会因为缺政府行政机构而省钱！）</strong>，只是国库少收了那部分差额——这是社区最经典的新手误区之一。</p>
-</section><section id="wealth-sol-growth" class="mech-section"><h2>1.4 财富升降红线 (102%/98%)、SoL 与人口增长曲线</h2><span class="sec-en">Wealth Progression Thresholds &amp; Demographic Curve</span>
+
+<div class="callout warn">
+  <strong>同规模实算对比（1,000 劳动力 + 3,000 受抚养 = 4,000 人，消费单位 = 0.25 份标准包，按 Wealth 8 基准包 £280、物价 0% 算）：</strong><br>
+  • <strong>普通工厂劳工</strong>：必须买 100% 市场消费包 = <code>0.25 × £280 = £70.00/周</code>；如果刚开厂工资率只有 £400（工资 £40）+ 受抚养 £28.85 = <code>£68.85</code>，交完 15% 所得税 (£6) 只剩 <code>£62.85</code> → <strong>直接跌破 Wealth 8！</strong><br>
+  • <strong>自耕农（非农奴制）</strong>：市场只需买 <strong>5%</strong> 消费包 = <code>0.25 × £280 × 0.05 = £3.50/周</code>！光是受抚养人口年薪就有 <code>£14.42/周</code>（加上微薄工资约 £4–£8 与自给产出抵扣 95% 实物），只要土地税不离谱，自耕农就能稳坐 <strong>SoL 7–8</strong>。<br>
+  👉 立刻前往 <a href="pop-economy.html">Pop &amp; 自耕农账本实算器</a> 点击「预设：自耕农(非农奴)」与「预设：标准劳工」亲自拉动滑块对比！
+</div>
+</section><section id="pop-needs-prestige" class="mech-section"><h2>1.4 人口需求包组成、商品替代权重、痴迷/禁忌与名贵商品、五类税收</h2><span class="sec-en">Buy Packages, Goods Substitution, Obsessions, Taboos, Prestige Goods &amp; Taxes</span>
+<p>Pop 的<strong>每周总支出（Weekly Pop Expenses）</strong> = <strong>商品消费支出</strong> + <strong>直接税（五类税基）</strong> + <strong>消费税（内嵌于对应商品价）</strong>。</p>
+
+<h4>1) 消费包（Buy Packages 1–99）的组成逻辑</h4>
+<p>在 <code>common/buy_packages/00_buy_packages.txt</code> 中，财富等级 <code>wealth_1</code> 到 <code>wealth_99</code> 规定了每 <code>10,000</code> 个消费单位在<strong>基准价格</strong>下各需求类别要花多少英镑——例如 <strong><code>wealth_10</code> 合计基准额 <code>£355</code></strong>（政治力量 <code>1.5</code>），<code>wealth_11</code> 为 <code>£392</code>，<strong><code>wealth_20</code> 合计基准额 <code>£921</code></strong>（政治力量 <code>18</code>）。随着财富升高，基础食品占比不断下降，而高档衣物、高档家具、服务、通信、自由流动（交通/汽车）与艺术品权重爆发增长。完整 1–99 级矩阵可在 <a href="pop-economy.html">人口消费包实算器</a> 逐级检索并一键带入计算。</p>
+<ul>
+  <li><strong>关键误区纠正（定额买件数，而非定额花钱）</strong>：需求包里的英镑数是<strong>按基准价折算出来的购买件数</strong>！若某商品基准价 £20、需求包分配了 £100，则人群固定要买 <code>100 / 20 = 5 件</code>；若当前本地价涨到 £35（+75%），真实支出就暴涨到 <code>£175</code>，直接压垮结余、触发降财富；反之商品压到 -50% 廉价倾销，同等工资能支撑高出 2–3 级的 SoL！</li>
+</ul>
+
+<h4>2) 需求包内部「商品替代」的精确机制（<code>00_pop_needs.txt</code>）</h4>
+<p>一个需求类别（如「基础食品 <code>popneed_basic_food</code>」「饮品 <code>popneed_luxury_drinks</code>」「取暖 <code>popneed_heating</code>」）通常包含多种可替代商品。引擎按三步把该需求组的英镑预算分摊到具体商品上：</p>
+<ol>
+  <li><strong>市场有效供给加权</strong>：每种候选商品先计算 <code>竞争分 = 本市场卖单量 × 基准价 × weight × 修正乘数</code>（其中 <code>weight</code> 为该商品在需求组内的天然偏好权重，如电灯在取暖中权重远高于木材）。</li>
+  <li><strong>截断于 <code>min_supply_share</code> 与 <code>max_supply_share</code></strong>：单个商品在该需求组内所占份额不能超过 <code>max_supply_share</code>（例如杂货在基础食品中有上限，肉/鱼有各自上限；而部分保底基础品上限为 100%）。若市场完全缺货，全部缺口由该需求组的 <code>default</code> 默认保底商品承接（即便市场 0 供给也会按 +75% 极值价硬买）。</li>
+  <li><strong>文化痴迷、禁忌与名贵商品四大乘数（1.15.3 源码实锤）</strong>：
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>触发条件</th><th>对需求组总预算的影响</th><th>对组内替代权重的影响</th><th>额外机制与 1.15.3 常数</th></tr></thead>
+      <tbody>
+        <tr><td><strong>文化痴迷 (Obsession)</strong></td><td>对应需求组预算 <strong><code>+25%</code></strong>（<code>OBSESSION_POP_NEED_EXPENSE_MULT = 0.25</code>，从其他需求组匀出）</td><td>该商品权重 <strong><code>×1.5</code></strong>，且保底份额下限拉至 <code>50%</code></td><td>基础年生成率 <code>0.5%</code> × 供给倍率（上限 3.0×）；若供给含名贵商品，生成率再乘最高 <strong><code>×5.0</code></strong>（<code>1 + 4.0</code>）！</td></tr>
+        <tr><td><strong>文化禁忌 (Taboo)</strong></td><td>对应需求组预算 <strong><code>-25%</code></strong>（<code>TABOO_POP_NEED_EXPENSE_MULT = -0.25</code>）</td><td>该商品权重 <strong><code>×0.5</code></strong>（<code>TABOO_DEMAND_MULT = 0.5</code>）</td><td>即使被禁忌，若无足够替代品仍会少量购买；极度压低该商品在本国需求。</td></tr>
+        <tr><td><strong>名贵商品 (Prestige Good)</strong></td><td>不改变总预算</td><td>该名贵变体权重 <strong><code>×1.5 (+50%)</code></strong></td><td>凭 +50% 权重疯狂抢占普通同类与其他替代品份额！按消费包名贵占比线性提供最高 <strong><code>+0.2 SoL</code></strong>（<code>PRESTIGE_GOOD_SOL_BONUS_SCALING = 0.4</code>，即 50% 占比吃满）；工业端投入更给最高 <strong><code>+20% 吞吐</code></strong>（详见 <a href="econ-model.html">1.15.3 名贵商品评级页</a>）。</td></tr>
+      </tbody>
+    </table></div>
+  </li>
+</ol>
+
+<h4>3) 五类税基与「未征收税款 (Unrealized Taxes)」误区</h4>
+<div class="table-wrap"><table class="data-table">
+  <thead>
+    <tr><th>税种</th><th>扣税对象</th><th>计税基数</th><th>常见陷阱</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>土地税 (Land Tax)</strong></td><td>仅限 <code>pays_land_tax = yes</code>（自耕农、农民）</td><td>按劳动力人头定额征收</td><td>去农化后税基迅速枯竭，需及时切人头/比例税</td></tr>
+    <tr><td><strong>人头税 (Poll Tax)</strong></td><td>所有非自耕农、非奴隶的劳动力</td><td>按劳动力人头定额征收</td><td>极度累退：低薪劳工与资本家交一样多，严重压低底层 SoL</td></tr>
+    <tr><td><strong>所得税 (Income Tax)</strong></td><td>所有领工资的劳动力</td><td>仅对<strong>工资收入</strong>按税率征收</td><td><strong>不对分红征税，不对受抚养人口收入征税！</strong></td></tr>
+    <tr><td><strong>分红税 (Dividend Tax)</strong></td><td>领取建筑分红的持股人群</td><td>对<strong>到手分红</strong>按税率征收</td><td>先扣投资池再投资，再对个人分红征税；不直接打击再投资本身</td></tr>
+    <tr><td><strong>消费税 (Consumption Tax)</strong></td><td>购买被征税商品的所有人群</td><td>商品实际成交额 × 消费税率</td><td>直接加在 Pop 商品支出账本上；消耗 100（部分商品可覆写）权威力</td></tr>
+  </tbody>
+</table></div>
+<p><strong>概念区分：未征收税款 (Unrealized Taxes) vs 税收浪费 (Tax Waste)</strong>：游戏里由两部分共同造成国库漏税——① <strong>州征税能力不足</strong>（每 <code>1 点征税能力</code> 覆盖 <code>INDIVIDUALS_TAXED_PER_TAX_CAPACITY = 10,000</code> 人口）与 ② <strong>动乱导致的税收浪费 (Tax Waste)</strong>。两者合称未征收税款。<strong>最关键的底层事实是：无论哪种漏税，Pop 账本上依然被全额扣税（百姓一分钱也没省下来！）</strong>，漏掉的税款直接从世界蒸发！</p>
+</section><section id="wealth-sol-growth" class="mech-section"><h2>1.5 财富升降红线 (102%/98%)、粮食安全饥荒与人口增长曲线</h2><span class="sec-en">Wealth Progression, Food Security, Famine &amp; Demographic Curve</span>
 <p>每周结算完 <code>周总收入</code> 与 <code>周总支出</code> 后，引擎依据 <code>00_defines.txt</code> 决定 Pop 财富（Wealth）是否变动：</p>
 <ul>
-  <li><strong>升财富条件</strong>：当 <code>周总收入 ≥ 1.02 × 下一级消费包总支出（含税）</code>（<code>WEALTH_PROGRESS_WANTED_BUFFER = 1.02</code>）时，财富进度以基础速度 <code>WEALTH_PROGRESS_INCREASE = 0.2</code>（并随盈余幅度加速）增长，满 100% 后财富等级 +1。</li>
-  <li><strong>降财富条件</strong>：当 <code>周总收入 &lt; 0.98 × 当前消费包总支出（含税）</code>（<code>WEALTH_PROGRESS_ACCEPTABLE_DEFICIT = 0.98</code>）时，财富进度以 <code>WEALTH_PROGRESS_DECREASE = 0.1</code>（赤字惩罚倍率 <code>WEALTH_PROGRESS_DECREASE_DEFICIT_MULT = 5</code>）下降，归零后财富等级 -1。</li>
-  <li><strong>最终生活水平 (SoL)</strong>：<code>SoL = 财富等级 + 修正（医疗机构、污染惩罚、饥荒惩罚、威望商品加成最高 +20%）</code>（<code>PRESTIGE_GOOD_SOL_MAX_BONUS = 0.2</code>）。</li>
+  <li><strong>升财富条件</strong>：当 <code>周总收入 ≥ 1.02 × 下一级（Wealth + 1）消费包总支出（含税）</code>（<code>WEALTH_PROGRESS_WANTED_BUFFER = 1.02</code>）时，财富进度以基础速度 <code>WEALTH_PROGRESS_INCREASE = 0.2</code>（随盈余加速）增长，满 100% 后财富等级 +1。</li>
+  <li><strong>降财富条件</strong>：当 <code>周总收入 &lt; 0.98 × 当前级（Wealth）消费包总支出（含税）</code>（<code>WEALTH_PROGRESS_ACCEPTABLE_DEFICIT = 0.98</code>）时，财富进度以 <code>WEALTH_PROGRESS_DECREASE = 0.1</code> 乘以 <code>5×</code> 赤字倍率下降，归零后财富等级 -1。两者之间即为「维持当前财富」缓冲带（注意：当收入已覆盖当前级 ≥98% 但尚未达到下一级 102% 时，财富稳定不变）。</li>
+  <li><strong>最终生活水平 (SoL)</strong>：<code>SoL = 财富等级 + 修正（医疗机构、名贵商品消费加成最高 +0.2、污染惩罚、饥荒惩罚）</code>。</li>
+  <li><strong>粮食安全 (Food Security) 与州饥荒红线（1.8–1.15.3）</strong>：
+    <ul>
+      <li>每个 Pop 依据自身买食品的负担能力获得 <code>0–1</code> 的粮食安全分：低于 <strong><code>0.6</code></strong> 触发警告，低于 <strong><code>0.4</code></strong> 进入<strong>轻度饥饿（Mild Starvation，提升政治参与度 +25%）</strong>，低于 <strong><code>0.2</code></strong> 进入<strong>重度饥饿（Severe Starvation，死亡率暴涨、政治参与度 +75%）</strong>。</li>
+      <li>当单个州内<strong>轻度+重度饥饿人口占比 ≥ 35%</strong> 或 <strong>重度饥饿人口占比 ≥ 15%</strong> 时，该州正式爆发<strong>州级饥荒（Famine）</strong>并触发饥荒日志与巨量激进！</li>
+    </ul>
+  </li>
   <li><strong>1.15.3 人口自然增长分段曲线（月率）</strong>：
     <ul>
-      <li><code>SoL &lt; 5</code>（饥荒线 <code>SOL_STARVING_THRESHOLD = 5</code>）：死亡率高于出生率（SoL=0 时月死亡率 <code>0.55%</code> &gt; 月出生率 <code>0.45%</code>），人口萎缩。</li>
-      <li><code>SoL = 5 → 10</code>：死亡率快速下降，出生率维持高位 <code>0.45%/月</code>（滞后平台期），净增长率飙升。</li>
-      <li><code>SoL = 15</code>（<code>POP_GROWTH_MAX_SOL = 15</code>）：净人口增速达到<strong>理论峰值</strong>（此时死亡率跌至出生率的 <code>35%</code>）。</li>
-      <li><code>SoL = 15 → 25</code>：出生率随富裕线性下滑至最低 <code>0.06%/月</code>，死亡率降至 <code>0.045%/月</code>；超过 25 后进入低生育低死亡稳态。</li>
+      <li><code>SoL &lt; 5</code>（<code>SOL_STARVING_THRESHOLD = 5</code>）：死亡率高于出生率（SoL=0 时月死亡 <code>0.55%</code> &gt; 月出生 <code>0.45%</code>），人口萎缩。</li>
+      <li><code>SoL = 5 → 10</code>：死亡率骤降而出生率停留在 <code>0.45%/月</code> 平台期，人口增速飙升。</li>
+      <li><code>SoL = 15</code>（<code>POP_GROWTH_MAX_SOL = 15</code>）：净人口增速达<strong>理论峰值</strong>（此时死亡率降至出生率的 <code>35%</code>）。</li>
+      <li><code>SoL = 15 → 25</code>：出生率随富裕线性下滑至 <code>0.06%/月</code>，死亡率降至 <code>0.045%/月</code>；超过 25 进入低生育低死亡稳态。</li>
     </ul>
   </li>
 </ul>
 </section>
-<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">10,000</div><h4>POP_SIZE_PACKAGE</h4><p>消费包、工资率、征税能力统一按 10,000 人为标准单位换算。</p></div><div class="redline-item"><div class="redline-val">0.5×</div><h4>DEPENDENT_CONSUMPTION_RATIO</h4><p>受抚养人口消费量仅为劳动力一半，但多数职业每人每年仍赚 £0.5。</p></div><div class="redline-item"><div class="redline-val">102% / 98%</div><h4>财富升降缓冲区</h4><p>周收入需达下级支出 102% 才升财富；低于当级 98% 则按 5 倍赤字倍率掉级。</p></div><div class="redline-item"><div class="redline-val">SoL 15</div><h4>POP_GROWTH_MAX_SOL</h4><p>自然人口净增长峰值点；SoL&lt;5 萎缩，SoL&gt;25 进入低生育稳态。</p></div></div></section>
+<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">10,000 / 0.5×</div><h4>消费单位换算基准</h4><p>消费单位 = (W + 0.5D)/10,000；受抚养人消费仅为劳动力一半，且免缴所得税。</p></div><div class="redline-item"><div class="redline-val">+30%/+15%/0%</div><h4>童工法三档精确值</h4><p>童工+30%、限制+15%、强制初等教育 0%（非-30%）；早期废童工立砍家庭现金流 10%。</p></div><div class="redline-item"><div class="redline-val">5% vs 100%</div><h4>自耕农市场消费倍率</h4><p>自耕农仅按 5% 买市场商品，靠自给产出稳住温饱，但拖垮庄园再投资 -50% 与税基。</p></div><div class="redline-item"><div class="redline-val">×1.5 / +0.2 / ×5</div><h4>名贵商品消费红利</h4><p>需求包权重×1.5抢份额、痴迷生成最高×5、SoL最高+0.2；工业端更给最高+20%吞吐。</p></div></div></section>
 <section id="discussion-box" class="discussion-card"><h2>社区高频误区与实战排障</h2>
 <ul>
-  <li><strong>Q：为什么我取消了童工、开了学校，劳工反而变穷、激进分子激增？</strong><br>A：受抚养人口收入是按 <code>D × dependent_wage / 52</code> 独立发给家庭的免税现金。早期工厂工资极低时，这部分占家庭总收入 30%–60%。在工厂还没把工资顶上去之前强推“强制初等教育”，会直接砍掉家庭现金流。</li>
-  <li><strong>Q：州征税能力不足（-50% 税收浪费）会让当地 Pop 更富裕吗？</strong><br>A：<strong>不会！</strong>Pop 依然被全额扣税，浪费掉的税款直接从世界蒸发。只有调低税级或免征消费税才能真正把钱留给 Pop。</li>
-  <li><strong>Q：自给农为什么有时比低薪工厂劳工生活水平还高？</strong><br>A：自给农虽然工资权重仅 <code>0.2</code>、受抚养年薪仅 <code>0.25</code>，但他们只在市场消费 <code>5%</code>（<code>consumption_mult = 0.05</code>），其余靠自给产出抵消。当工厂刚建成、基础工资极低且粮价飞涨时，劳工全额买市场商品反而可能跌破自给农 SoL。</li>
+  <li><strong>Q：为什么我取消了童工、开了强制初等教育，劳工反而变穷、激进分子激增？</strong><br>A：受抚养人口收入按 <code>D × dependent_wage / 52</code> 独立发给家庭免税现金。童工给 +30% 修正，切强制初等教育归 0% 后，低薪劳工家庭周总收入立刻掉近 10%。在工厂利润把基础工资顶上去之前，先降基本生活品价、谨慎过早切强制初等教育。</li>
+  <li><strong>Q：州征税能力不足（未征收税款）会让当地 Pop 更富裕吗？</strong><br>A：<strong>不会！</strong>无论缺征税能力还是动乱税收浪费，Pop 账本依然全额扣税，少收的钱直接蒸发。只有调低全国税级或取消消费税才能把钱留给百姓。</li>
+  <li><strong>Q：自耕农为什么早期比刚建好的低薪工厂稳，却一定要尽快消灭？</strong><br>A：自耕农市场消费倍率仅 <code>5%</code> 且有非农奴 <code>+4</code> 自给产出，极抗粮价波动；但他们几乎不交税、几乎不买工业品，还会让持有他们的庄园再投资率最多被砍 <code>-50%</code>。一旦工业化启动，每拆掉 1 万自耕农都会释放巨额消费需求、税收与再投资池。</li>
 </ul>
 </section>
 <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
   <strong style="font-size:13.5px">关联速查与实算工具：</strong>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="pop-economy.html" class="btn-pill">人口消费包 1–99 矩阵与账本实算器</a><a href="ledgers.html#pop_types" class="btn-pill">15 大职业收支参数全表</a><a href="lab.html" class="btn-pill">红线墙与实算台</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="pop-economy.html" class="btn-pill">Pop &amp; 自耕农账本对比实算器</a><a href="econ-model.html" class="btn-pill">1.15.3 需求替代与名贵商品评级</a><a href="ledgers.html#pop_types" class="btn-pill">15 大职业收支参数全表</a></div>
 </div>
-<nav class="ch-pager"><a href="index.html" class="btn-pill">← 返回总览首页</a><a href="ch02-wages-hiring.html" class="btn-pill">02 · 工资定价、工作满意度与雇佣机制 →</a></nav></div>
-        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#pop-composition">1.1 人口切分：劳动力 (Workforce) 与受抚养人口 (Dependents)</a><a href="#pop-income-ledger">1.2 Pop 收入账本逐项计算公式（含受抚养人口收入）</a><a href="#pop-expense-ledger">1.3 Pop 支出账本：商品消费包、替代权重与五类税收</a><a href="#wealth-sol-growth">1.4 财富升降红线 (102%/98%)、SoL 与人口增长曲线</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+<nav class="ch-pager"><a href="index.html" class="btn-pill">← 返回总览首页</a><a href="ch02-wages-hiring.html" class="btn-pill">02 · 工资定价、职业资格、雇佣闭环与炼钢算例 →</a></nav></div>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#pop-composition">1.1 人口切分：劳动力 (Workforce) 与受抚养人口 (Dependents)</a><a href="#pop-income-ledger">1.2 Pop 收入账本逐项计算公式（含受抚养人口收入与童工法）</a><a href="#subsistence-vs-wage">1.3 专题对比：自耕农家庭 (Peasants) vs 普通雇工家庭 (Laborers) 完整账本</a><a href="#pop-needs-prestige">1.4 人口需求包组成、商品替代权重、痴迷/禁忌与名贵商品、五类税收</a><a href="#wealth-sol-growth">1.5 财富升降红线 (102%/98%)、粮食安全饥荒与人口增长曲线</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
       </div>
     </main>
   </div>

@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>工资定价、工作满意度与雇佣机制 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
-  <meta name="description" content="彻底拆解 Vic3 1.15.3 劳动力市场黑盒：基准工资(Normal Wage)、建筑每周 ±10% 调薪闭环、利润率与 0.67×预期SoL 目标函数、分红/福利/外资修正、10%/30% 职业比例锁、+10% 挖人门槛与 Job Satisfaction 完整算式。">
-  <link rel="stylesheet" href="assets/styles.css?v=20261210b">
-  <script defer src="assets/search-index.js?v=20261210b"></script>
+  <title>工资定价、职业资格、雇佣闭环与炼钢算例 · 维多利亚 3 系统图谱与速查典 (1.15.3)</title>
+  <meta name="description" content="彻底拆解 Vic3 1.15.3 劳动力市场黑盒：基准工资(Normal Wage)、建筑每周 ±10% 调薪闭环、200 雇员忽略规则、职业资格精确条件、10%/30% 比例锁、工作满意度公式，并附「炼钢厂是否切贝塞麦转炉」6 步贯穿算例。">
+  <link rel="stylesheet" href="assets/styles.css?v=20261225a">
+  <script defer src="assets/search-index.js?v=20261225a"></script>
   
-  <script defer src="assets/app.js?v=20261210b"></script>
-  <script defer src="assets/interactive.js?v=20261210b"></script>
+  <script defer src="assets/app.js?v=20261225a"></script>
+  <script defer src="assets/interactive.js?v=20261225a"></script>
 </head>
 <body data-page="chapter">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="mobile-bar">
     <button type="button" class="btn-pill" data-nav-toggle>☰ 目录</button>
-    <strong style="font-size:14px">工资定价、工作满意度与雇佣机制</strong>
+    <strong style="font-size:14px">工资定价、职业资格、雇佣闭环与炼钢算例</strong>
     <div style="display:flex;gap:6px">
       <button type="button" class="btn-pill" data-open-search>搜</button>
       <button type="button" class="btn-pill" data-theme-toggle>☾</button>
@@ -39,11 +39,11 @@
   </div>
   <div class="nav-group">
     <div class="nav-caption">枢纽与交互工具</div>
-    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop收支账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>17 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>双语百科词典 (621词条)</span></a>
+    <a href="index.html" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span><span>总览与导览 · Overview</span></a><a href="econ-model.html" class="nav-link"><span class="nav-dot" style="background:#b45309"></span><span>★ 建筑闭环与名贵商品评测 (1.15.3)</span></a><a href="events.html" class="nav-link"><span class="nav-dot" style="background:#9b2c3d"></span><span>★ 事件/日志关联器 (2,918)</span></a><a href="treaty-calc.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>★ 外交条约意愿模拟器 (36款)</span></a><a href="pop-economy.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>★ Pop/自耕农账本与消费包(1-99)</span></a><a href="ledgers.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>18 大核心数据速查表</span></a><a href="lab.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>红线墙 / 4合1实算 / 排障台</span></a><a href="map.html" class="nav-link"><span class="nav-dot" style="background:var(--accent-2)"></span><span>交互概念因果星图 (24节点)</span></a><a href="glossary.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>官方概念词典 (621词条)</span></a>
   </div>
   <div class="nav-group">
     <div class="nav-caption">六大支柱 · 十章深度精讲</div>
-    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑投资</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接受度</span></a>
+    <a href="ch01-pop-ledger.html" class="nav-link"><span class="nav-dot" style="background:var(--p-population)"></span><span>01 · 人口结构</span></a><a href="ch02-wages-hiring.html" class="nav-link active"><span class="nav-dot" style="background:var(--p-economy)"></span><span>02 · 工资定价</span></a><a href="ch03-market-trade.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>03 · 商品市场</span></a><a href="ch04-buildings-finance.html" class="nav-link"><span class="nav-dot" style="background:var(--p-economy)"></span><span>04 · 建筑利润去向</span></a><a href="ch05-politics-laws.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>05 · 利益集团</span></a><a href="ch06-character-ideology.html" class="nav-link"><span class="nav-dot" style="background:var(--p-politics)"></span><span>06 · 人物系统</span></a><a href="ch07-treaties.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>07 · 外交条约</span></a><a href="ch08-blocs-plays.html" class="nav-link"><span class="nav-dot" style="background:var(--p-diplomacy)"></span><span>08 · 国家集团</span></a><a href="ch09-military-naval.html" class="nav-link"><span class="nav-dot" style="background:var(--p-military)"></span><span>09 · 陆军作战</span></a><a href="ch10-culture-versions.html" class="nav-link"><span class="nav-dot" style="background:var(--p-culture)"></span><span>10 · 文化接纳度</span></a>
   </div>
   <div class="sidebar-foot">
     基准版本：Victoria 3 <strong>1.15.3 (Ivan-Chai)</strong><br>
@@ -55,17 +55,17 @@
         <div class="article-col">
 <section class="hero-banner">
   <div class="eyebrow"><span class="pillar-badge" style="background:var(--p-economy)">工资、市场与财政</span> <span>CHAPTER 02</span></div>
-  <h1>工资定价、工作满意度与雇佣机制</h1>
-  <p class="subtitle">彻底拆解 Vic3 1.15.3 劳动力市场黑盒：基准工资(Normal Wage)、建筑每周 ±10% 调薪闭环、利润率与 0.67×预期SoL 目标函数、分红/福利/外资修正、10%/30% 职业比例锁、+10% 挖人门槛与 Job Satisfaction 完整算式。</p>
+  <h1>工资定价、职业资格、雇佣闭环与炼钢算例</h1>
+  <p class="subtitle">彻底拆解 Vic3 1.15.3 劳动力市场黑盒：基准工资(Normal Wage)、建筑每周 ±10% 调薪闭环、200 雇员忽略规则、职业资格精确条件、10%/30% 比例锁、工作满意度公式，并附「炼钢厂是否切贝塞麦转炉」6 步贯穿算例。</p>
   <div class="hero-meta-row">
-    <span class="meta-chip">Wage Determination, Job Satisfaction &amp; Hiring Engine</span>
+    <span class="meta-chip">Wage Determination, Qualifications, Hiring Engine &amp; Steel Mill Case Study</span>
     <span class="meta-chip">基准：Victoria 3 1.15.3 (Ivan-Chai)</span>
   </div>
 </section>
 <div class="context-grid">
   <div class="context-box"><h4>↑ 上游输入</h4><ul><li><a href="ch01-pop-ledger.html">人口资格与收支</a>：识字率/财富/接受度生成职业资格池；消费价决定员工实际 SoL</li><li><a href="ch04-buildings-finance.html">建筑盈亏与商品价</a>：毛利润率、生产率与现金储备决定建筑是否肯加薪/扩招</li></ul></div>
-  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">建筑利润率 &amp; 现金储备 → 触发涨薪(+10%/周) / 降薪(-10%/周) / 裁员(-5%) → 计算目标岗位薪酬 vs 原岗位薪酬(+10%挖人红线) &amp; 工作满意度(Job Satisfaction) → 在 1%–10% 周雇佣速率与 10% 职业比例锁内完成转职。</p></div>
-  <div class="context-box"><h4>↓ 下游驱动</h4><ul><li><a href="ch04-buildings-finance.html">去农化与工业化速度</a>：决定自给农能否迅速流入工厂、高阶工厂是否卡缺工程师</li><li><a href="ch01-pop-ledger.html">国内迁移与求职者</a>：工作满意度为负的在职者成为求职者，直接推动州际移民</li><li><a href="ch04-buildings-finance.html">政府与军费开支</a>：国库发给官僚/学者/军人的工资直接锚定国家基准工资</li></ul></div>
+  <div class="context-box"><h4>⚙ 本章核心引擎</h4><p style="margin:0;font-size:13px">建筑利润率 &amp; 现金储备 → 触发涨薪(+10%/周) / 降薪(-10%/周) / 裁员(-5%) → 检定职业资格池、+10% 挖人红线与工作满意度(Job Satisfaction) → 在 1%–10% 周速率与 10% 比例锁内完成转职。</p></div>
+  <div class="context-box"><h4>↓ 下游驱动</h4><ul><li><a href="ch04-buildings-finance.html">去农化与工业化速度</a>：决定自耕农能否迅速流入工厂、高阶工厂是否卡缺工程师</li><li><a href="ch01-pop-ledger.html">国内迁移与求职者</a>：工作满意度为负的在职者成为求职者，直接推动州际移民</li><li><a href="ch04-buildings-finance.html">政府与军费开支</a>：国库发给官僚/学者/军人的工资直接锚定国家基准工资</li></ul></div>
 </div>
 <figure class="diagram-card">
   <figcaption class="diagram-head">
@@ -86,18 +86,18 @@
 <section id="normal-wage" class="mech-section"><h2>2.1 国家基准工资 (Normal Wage) 与政府/最低工资锚点</h2><span class="sec-en">Normal Wage, Government Wages &amp; Minimum Wage Anchor</span>
 <p><strong>国家基准工资 (Normal Wage)</strong> 是整个国家所有<strong>已整合州（Incorporated States）</strong>内所有<strong>非政府建筑</strong>基础工资率的加权平均值（若全国无任何私营建筑，回退至 <code>NORMAL_WAGE_RATE_FALLBACK = £500 / 万人·周</code>）。</p>
 <ul>
-  <li><strong>自给农的折算权重</strong>：自给农建筑也会参与基准工资计算，每 <code>1.0</code> 单位自给产出折算为 <code>SUBSISTENCE_OUTPUT_AVERAGE_WAGE_RATE_FACTOR = 150</code> 的等效工资率。</li>
+  <li><strong>自耕农的折算权重</strong>：自给农建筑也会参与基准工资计算，每 <code>1.0</code> 单位自给产出折算为 <code>SUBSISTENCE_OUTPUT_AVERAGE_WAGE_RATE_FACTOR = 150</code> 的等效工资率。</li>
   <li><strong>全局硬上下限</strong>：任何建筑的基础工资率不得低于 <code>MINIMUM_WAGE_RATE = £10</code>，不得高于 <code>MAXIMUM_WAGE_RATE = £100,000</code>（每 10,000 劳工每周）。</li>
   <li><strong>三大传导链路</strong>：
     <ol>
       <li><strong>政府与军队工资</strong>：行政机构、大学、兵营、海军基地直接按 <code>国家基准工资 × 预算档位倍率（极低/低/中/高/极高）</code> 发薪。</li>
-      <li><strong>最低工资法 (Minimum Wage)</strong>：按 <code>国家基准工资 × 机构倍率</code> 强制锁死全国私营建筑工资下限。<em>陷阱：一旦高利润工业（如汽车/石油/金融区）把全国基准工资拉高，高档最低工资会直接把低利润基础产业（粮农/电厂/铁路）压到永久亏损！</em></li>
+      <li><strong>最低工资法 (Minimum Wage)</strong>：按 <code>国家基准工资 × 机构倍率</code> 强制锁死全国私营建筑工资下限。<em>陷阱：一旦高利润工业（汽车/石油/金融区）把全国基准工资拉高，高档最低工资会把低利润基础产业（粮农/电厂/铁路）压到永久亏损！</em></li>
       <li><strong>福利金（济贫法/养老金）</strong>：同样锚定国家基准工资。</li>
     </ol>
   </li>
 </ul>
-</section><section id="wage-adjustment" class="mech-section"><h2>2.2 私营建筑每周调薪闭环（涨薪、降薪与裁员红线）</h2><span class="sec-en">Weekly Building Wage Adjustment Loop (1.15.3 Exact Constants)</span>
-<p>新建建筑在前 <code>BUILDING_INITIAL_WAGE_WEEKS = 2</code> 周内锁定初始工资（<code>STARTING_WAGE_RATE_MULTIPLIER = 1.0</code>，自给农 <code>0.5</code>）。此后每周最多调整 <code>MAX_WAGE_STEP_CHANGE = ±10%</code>。调薪决策同时检查<strong>建筑利润率</strong>与<strong>员工目标生活水平</strong>两套条件：</p>
+</section><section id="wage-adjustment" class="mech-section"><h2>2.2 私营建筑每周调薪闭环（涨薪、降薪、裁员与 200 雇员忽略规则）</h2><span class="sec-en">Weekly Building Wage Adjustment Loop (1.15.3 Exact Constants)</span>
+<p>新建建筑在前 <code>BUILDING_INITIAL_WAGE_WEEKS = 2</code> 周内锁定初始工资（<code>STARTING_WAGE_RATE_MULTIPLIER = 1.0</code>，自给农 <code>0.5</code>）。此后每周最多调整 <code>MAX_WAGE_STEP_CHANGE = ±10%</code>。调薪决策同时检查<strong>建筑利润率</strong>与<strong>显著员工目标财富</strong>：</p>
 
 <div class="table-wrap"><table class="data-table">
   <thead>
@@ -109,78 +109,97 @@
       <td>利润率 <code>≥ 20%</code></td>
       <td>利润率 <code>≥ 50%</code></td>
       <td>利润率 <code>≥ 70%</code></td>
-      <td>满足以下任一即涨薪：<br>1) <strong>安抚底层防激进</strong>：建筑内任意有效人数 Pop（建筑总雇员 ≥200 且该 Pop 劳动力 ≥50）的调整后财富 <code>≤ 0.9 × 目标财富</code>；<br>2) <strong>高薪抢人</strong>：建筑招不到人且当前雇佣率 <code>≤ 50%</code>（<code>BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES = 0.5</code>，雇佣率过半后不再为了从别家挖人而盲目提薪！）。</td>
+      <td>满足以下任一即涨薪：<br>1) <strong>安抚防激进</strong>：建筑内任意显著 Pop 的调整后财富 <code>≤ 0.9 × 目标财富</code>；<br>2) <strong>高薪抢人</strong>：建筑招不到人且当前雇佣率 <code>≤ 50%</code>（<code>BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES = 0.5</code>，雇佣率过半后不再盲目加薪抢人！）。</td>
     </tr>
     <tr>
       <td><strong>② 允许扩招雇佣</strong></td>
       <td>利润率 <code>≥ 15%</code></td>
       <td>利润率 <code>≥ 50%</code></td>
       <td>—</td>
-      <td>同时要求非补贴建筑预计年人均产值（Earnings/Employee）不低于 <code>£3</code>；若现金储备 <code>&gt; 75%</code> 且雇佣率 <code>&lt; 50%</code>，即使低利润也允许继续招人。</td>
+      <td>同时要求非补贴建筑预计年人均产值不低于 <code>£3</code>；若现金储备 <code>&gt; 75%</code> 且雇佣率 <code>&lt; 50%</code>，即使低利润也允许继续招人。</td>
     </tr>
     <tr>
       <td><strong>③ 降薪 (-10%/周)</strong></td>
       <td>利润率 <code>≤ 10%</code></td>
       <td>利润率 <code>≤ 30%</code></td>
       <td>利润率 <code>≤ 50%</code></td>
-      <td>当利润率跌破阈值（或亏损且现金储备 <code>≤ 50%</code>），或<strong>全部显著 Pop</strong> 的调整后财富均 <code>≥ 1.2 × 目标财富</code> 时，建筑尝试压低工资。</td>
+      <td>当利润率跌破阈值（或亏损且现金储备 <code>≤ 50%</code>），或<strong>全部显著 Pop</strong> 的调整后财富均 <code>≥ 1.2 × 目标财富</code> 时，建筑压低工资。</td>
     </tr>
     <tr>
       <td><strong>④ 宁愿裁员 (-5%) 不降薪</strong></td>
       <td>持续亏损且储备不足</td>
       <td>同左</td>
       <td>—</td>
-      <td>若任意显著 Pop 财富已跌破 <code>0.66 × 目标财富</code>（<code>BUILDING_PREFER_LAYOFFS_TARGET_WEALTH_MULT = 0.66</code>），建筑将优先直接裁员 <code>BUILDING_LAYOFFS_DECREASE_BY = 5%</code>，且裁员后锁定 <code>4 周</code> 禁止重新招人（<code>BUILDING_LAYOFF_HIRING_COOLDOWN_WEEKS = 4</code>）；被裁人口中有 <code>10%</code> 立刻激进化。</td>
+      <td>若任意显著 Pop 财富已跌破 <code>0.66 × 目标财富</code>（<code>BUILDING_PREFER_LAYOFFS_TARGET_WEALTH_MULT = 0.66</code>），建筑优先裁员 <code>5%</code> 并锁定 <code>4 周</code> 禁止重招；被裁人口中有 <code>10%</code> 立刻激进化。</td>
     </tr>
   </tbody>
 </table></div>
 
+<p><strong>关于「200 雇员忽略小 Pop」规则（精确边界）</strong>：为了防止建筑里某一个只有几十人的零星少数文化/宗教 Pop 绑架整座大厂的调薪决策，1.15.3 规定：<strong>当建筑总雇员 ≥ 200 人时，劳动力不足 50 人的微小 Pop 会被调薪评估忽略</strong>；若建筑本身总雇员不足 200 人，则所有 Pop 都会参与评估。</p>
+
 <h4>目标财富（Target Wealth）与四大修正因子（1.15.3 源码实锤）</h4>
 <div class="formula-box">
-  基准目标财富 = 0.67 × 员工预期生活水平(Expected SoL) × 生产率慷慨系数 × (1 + 外资折减 + 所有权折减)
+  基准目标财富 = 0.67 × 员工预期生活水平(Expected SoL) × 生产率慷慨系数 × (1 + 外资折减) × [所有权建筑 ×0.75]
 </div>
 <ul>
-  <li><strong>基准折扣 <code>0.67</code></strong>（<code>BUILDING_WAGES_EXPECTED_SOL_TARGET_FACTOR = 0.67</code>）：资本家并不会把工资发到员工预期 SoL 的 100%，只以 67% 作为基准线，再乘以 <code>0.9</code>（涨薪线）/ <code>1.2</code>（降薪线）/ <code>0.66</code>（裁员线）。</li>
-  <li><strong>高生产率慷慨加成</strong>：当该建筑生产率超过同类建筑全国平均的 <code>75%</code> 时（<code>BUILDING_WAGES_AVERAGE_PRODUCTIVITY_THRESHOLD = 0.75</code>），超出部分按 <code>0.5</code> 系数提高发薪慷慨度（最高在 <code>2.5×</code> 平均生产率处封顶）。</li>
-  <li><strong>分红与福利防压薪保护</strong>：员工若同时领分红，评估其财富时会乘以 <code>1 - 0.5 × 分红占收入比</code>；领福利时乘以 <code>1 - 0.8 × 福利占收入比</code>，防止雇主看到员工有分红/福利就恶意压低基本工资。</li>
-  <li><strong>外资持股克扣（<code>BUILDING_FOREIGN_OWNERSHIP_WAGE_FACTOR = -0.25</code>）</strong>：建筑被外国资本持股的比例越高，目标工资越低（100% 外资持股直接 <strong>-25%</strong>！因为外国资本家不在乎你国内的激进分子！）。</li>
-  <li><strong>所有权建筑自身扣减</strong>：庄园/金融区/公司总部自身发薪目标乘以 <code>0.75</code>（保障分红留存）。</li>
+  <li><strong>基准折扣 <code>0.67</code></strong>（<code>BUILDING_WAGES_EXPECTED_SOL_TARGET_FACTOR = 0.67</code>）：资本家只以预期 SoL 的 67% 作为基准线，再乘以 <code>0.9</code>（涨薪线）/ <code>1.2</code>（降薪线）/ <code>0.66</code>（裁员线）。</li>
+  <li><strong>高生产率慷慨加成</strong>：当该建筑生产率超过同类全国平均的 <code>75%</code> 时，超出部分按 <code>0.5</code> 系数提高发薪慷慨度（最高在 <code>2.5×</code> 封顶）。</li>
+  <li><strong>分红与福利防压薪保护</strong>：领分红员工评估财富乘以 <code>1 - 0.5 × 分红占收入比</code>；领福利乘以 <code>1 - 0.8 × 福利占收入比</code>，防止雇主因员工有外快就恶意压薪。</li>
+  <li><strong>外资持股克扣（<code>BUILDING_FOREIGN_OWNERSHIP_WAGE_FACTOR = -0.25</code>）</strong>：100% 外国资本持股的建筑，目标工资直接 <strong>-25%</strong>！</li>
 </ul>
-</section><section id="hiring-engine" class="mech-section"><h2>2.3 雇佣队列、职业比例锁 (10%/30%) 与挖人门槛 (+10%)</h2><span class="sec-en">Hiring Rate, Employment Proportionality &amp; Poaching Rules</span>
-<p>很多玩家会遇到「工厂利润爆表、本地有十万失业/自给农，却就是招不到人」的怪象。这 100% 由以下四条源码硬规则控制：</p>
+</section><section id="hiring-engine" class="mech-section"><h2>2.3 雇佣队列、职业比例锁 (10%/30%)、挖人门槛与职业资格精确矩阵</h2><span class="sec-en">Hiring Rate, Employment Proportionality, Poaching &amp; Exact Qualifications</span>
+<p>工厂利润爆表却招不到人，100% 由以下四条源码硬规则控制：</p>
 <ol>
-  <li><strong>动态周雇佣速率（1% → 10%）</strong>：建筑每种职业每周最少招满编的 <code>1%</code>（<code>DEFAULT_MIN_HIRING_RATE = 0.01</code>），最多招 <code>10%</code>（<code>DEFAULT_MAX_HIRING_RATE = 0.1</code>）。招人成功则下周上限 +1%，招人失败则下周上限 -1% 并触发 <code>4 周冷却</code>（<code>BUILDING_FAILED_HIRE_COOLDOWN_WEEKS_WITHOUT_WAGE_RAISE = 4</code>，除非期间主动加薪或调率）。</li>
-  <li><strong>职业比例锁（Employment Proportionality = 10%）</strong>：<code>EMPLOYMENT_PROPORTIONALITY_LIMIT = 0.1</code>！如果某工厂的工程师雇佣率是 <code>20%</code>，而劳工雇佣率已经达到 <code>30%</code>，二者之差达到 10%，<strong>工厂会彻底停止招募劳工，直到工程师补齐</strong>！（而若比例差扩大到 <code>10% + 20% = 30%</code> 时，多出来的职业甚至会被强制解雇！）<em>注意：只有自给农 <code>ignores_employment_proportionality = yes</code> 豁免此规则。</em></li>
-  <li><strong>在职挖人门槛（+10% 涨薪）</strong>：建筑从失业池或自给农招人几乎无阻力；但如果要从<strong>其他在职建筑挖人</strong>，新岗位给出的预计综合收入（工资 + <code>2.0×</code> 预估分红，见 <code>EMPLOYMENT_DIVIDEND_ESTIMATE_MULT = 2.0</code>）必须比原岗位高出至少 <code>MIN_RAISE_TO_HIRE = +10%</code>！且政府/补贴建筑内的高满意度员工极难被挖动。</li>
-  <li><strong>职业资格（Qualifications）与文化歧视</strong>：劳工/自给农/军人/奴隶无门槛；技工/职员需基础识字率；工程师/学者/官僚/军官不仅要求高识字率与财富，<strong>被歧视文化（接受度低于 4 级）的资格增速直接 ×0.1（慢 10 倍）</strong>！这就是殖民地工业化永远卡在“缺工程师/资本家导致比例锁死整个工厂”的根因。</li>
+  <li><strong>动态周雇佣速率（1% → 10%）</strong>：每周最少招满编的 <code>1%</code>，最多 <code>10%</code>。招人成功则下周上限 +1%，失败则 -1% 并触发 <code>4 周冷却</code>（除非期间加薪或调率）。</li>
+  <li><strong>职业比例锁（Employment Proportionality = 10% / 30%）</strong>：<code>EMPLOYMENT_PROPORTIONALITY_LIMIT = 0.1</code>！若工程师雇佣率是 <code>20%</code>，而劳工已达 <code>30%</code>，二者之差达到 10%，<strong>工厂立刻停招劳工直到工程师补齐</strong>；若比例差扩大到 <code>30%</code>，多出的职业甚至会被强制解雇！只有自耕农豁免。</li>
+  <li><strong>在职挖人门槛（+10% 涨薪）</strong>：从失业或自耕农抽人几乎无阻力；但从<strong>其他在职建筑挖人</strong>，新岗位预计综合收入（工资 + <code>2.0×</code> 预估分红）必须比原岗位高出至少 <code>+10%</code>！</li>
+  <li><strong>职业资格（Qualifications）精确条件矩阵（破除「全职业统一 ×0.1 文化惩罚」误解）</strong>：不同高阶职业在 <code>common/pop_types/*.txt</code> 中的门槛各不相同，并非一刀切：
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>高阶职业</th><th>核心资格门槛与加速来源（1.15.3 源码）</th><th>文化接纳度限制</th></tr></thead>
+      <tbody>
+        <tr><td><strong>工程师 (Engineers)</strong></td><td><strong>排除农奴制下的自耕农</strong>；要求识字率 <code>&gt; 20%</code>，基础分 <code>(识字率 - 0.2)×10 + 财富/20</code>；<strong>技工 ×5、职员 ×4</strong> 飞速晋升</td><td><strong>无统一 ×0.1 文化惩罚</strong>！主要卡在识字率与农奴制</td></tr>
+        <tr><td><strong>军官 (Officers)</strong></td><td>识字率与基础资格驱动，现役军人晋升极快</td><td><strong>硬性接纳门槛</strong>：要求文化接纳度 <code>&gt; 二等公民阈值</code>（或本身已是现役军人）！被歧视文化极难出军官</td></tr>
+        <tr><td><strong>资本家 / 贵族</strong></td><td>极高财富与识字率驱动，店主/工程师/官僚更易晋升</td><td>受文化接纳度显著约束（低接纳度大幅削减晋升速率）</td></tr>
+        <tr><td><strong>学者 / 官僚 / 教士</strong></td><td>高识字率（&gt;20%–30%）核心驱动，职员与中产晋升快</td><td>官僚/学者受文化与宗教接纳度强约束，殖民地常需移民或开「促进社会流动」</td></tr>
+      </tbody>
+    </table></div>
+  </li>
 </ol>
-</section><section id="job-satisfaction" class="mech-section"><h2>2.4 工作满意度 (Job Satisfaction) 完整公式与求职者机制</h2><span class="sec-en">Job Satisfaction Exact Formula &amp; Jobseekers</span>
-<p>工作满意度决定了在职人群是否会成为<strong>求职者 (Jobseekers)</strong>（主动跳槽、晋升或跨州移民）。<strong>定义</strong>：工作满意度 <code>&lt; 0</code> 且不在政府/补贴建筑工作的在职成年人即为求职者。</p>
+</section><section id="job-satisfaction" class="mech-section"><h2>2.4 工作满意度 (Job Satisfaction) 公式与教育/科技跨代成本</h2><span class="sec-en">Job Satisfaction Exact Formula, Literacy &amp; Tech Era Penalty</span>
+<p>工作满意度 <code>&lt; 0</code> 且不在政府/补贴建筑工作的在职成年人即为<strong>求职者 (Jobseekers)</strong>（主动跳槽、晋升或推动州际移民）：</p>
 <div class="formula-box">
   Job Satisfaction = -130 (基础值)<br>
-  + 1000（若刚被新雇佣，持续到下次财富结算；或能负担当前消费包与税收时 +1000，负担不起时 -100）<br>
-  + 100 × 岗位吸引力(Job Attractiveness，下限 0.10)<br>
+  + 1000（新雇佣保护期，或能负担当前消费包与税收时 +1000；负担不起时 <strong>-100</strong>）<br>
+  + 100 × 岗位吸引力(下限 0.10) + 50（政府岗位）<br>
   + 3 × (当前SoL - 预期SoL) + 2 × (当前SoL - 本州同阶层均值) + 1 × (当前SoL - 全国同阶层均值)<br>
-  + 1 × (建筑基础工资率高于国家基准工资的英镑差值)<br>
-  + 50 × min(分红/工资比, 5) + 50 × max(-亏损/工资比, -5)<br>
-  + 50（若为政府岗位）<br>
+  + 1 × (建筑基础工资率 - 国家基准工资) + 50 × clamp(分红/工资, -5, +5)<br>
   - 1 × (具备更高基础 SoL 职业资格的劳动力百分比，如 80% 劳工有技工资质 → -80)
 </div>
-<p><strong>核心推论</strong>：只要一个 Pop <strong>能买得起当前消费包（+1000）</strong>，常规波动很难让其工作满意度跌破 0；真正制造大量求职者（以及驱动省际人口迁移：<code>MIGRATION_DESIRE_FROM_JOB_SATISFACTION_FACTOR = -1.0</code>）的三大引擎是：<strong>① 买不起生活包（失去 +1000 反而 -100）</strong>、<strong>② 高识字率低级工“大材小用”被扣资格分</strong>、<strong>③ 所在工厂亏损导致分红转负或工资远低于国家基准工资</strong>。</p>
+<p><strong>教育、识字率与科技研发跨代惩罚</strong>：每 <code>1%</code> 识字率直接提升创新力软上限（基准 <code>50 + 1.5 × 识字率%</code>，满识字上限 200 点有效创新，超出部分按 <code>20%</code> 溢入科技传播）。同时，提前跨时代研究高阶科技会承受<strong>跨时代成本惩罚</strong>：每超前当前已解锁时代的缺口，研究基础点固定增加 <strong><code>+25%</code>（每多缺一项前置时代门槛叠加）</strong>——因此盲目直冲跨两代黑科技往往性价比极低，不如先补齐本时代关键工业前置。</p>
+</section><section id="steel-case-study" class="mech-section"><h2>2.5 实战 6 步贯穿算例：炼钢厂到底要不要切「贝塞麦转炉」？</h2><span class="sec-en">6-Step Practical Case Study: Switching Steel Mills to Bessemer Process</span>
+<p>把前两章所有机制串成一条实操决策链：假设你在 1850 年代解锁了<strong>贝塞麦转炉 (Bessemer Process)</strong>，单级炼钢厂投入从「铁30 + 煤30 → 钢65」升级为「<strong>铁60 + 煤30 → 钢90</strong>」，雇员结构变为 <code>3,000 劳工 + 1,000 技工 + 500 工程师</code>，同时产生 <code>+15</code> 州污染。切换前必须顺次过一遍这 6 步检定：</p>
+<ol>
+  <li><strong>① 查投入品短缺红线（Ch03）</strong>：铁消耗瞬间翻倍（30→60）！若本州/全国铁矿买单会超过卖单 2 倍（<code>卖/买 &lt; 0.5</code>），不仅铁价顶到 +75%，钢厂还会吃最高 <code>-50%</code> 短缺惩罚，切换瞬间由盈转亏。</li>
+  <li><strong>② 查工程师资格与 10% 比例锁（Ch02 2.3）</strong>：转炉需要 <code>500</code> 名工程师。如果本州仍是农奴制或识字率 &lt;20%，工程师雇佣率会死卡在 30%，触发 10% 比例锁把劳工和技工全卡死在 40%！</li>
+  <li><strong>③ 查钢价跌幅与毛利润率 20%/15%/10%（Ch02 2.2）</strong>：钢产量 +38% 后，若下游工具厂/钢构建造部门没同步扩建，钢价跌到 -40% 会让炼钢厂利润率跌破 <code>15%</code>（停招）甚至 <code>10%</code>（降薪抽储备）。</li>
+  <li><strong>④ 查 MAPI 同州配套（Ch03）</strong>：把贝塞麦炼钢厂建在<strong>有铁矿+煤矿的同州</strong>，能绕开 (1 - MAPI) 的本地溢价直接吃廉价本地铁煤，利润率往往比无矿州高出 15–25 个百分点！</li>
+  <li><strong>⑤ 查污染对本地 SoL 的反噬（Ch01）</strong>：每级转炉 +15 污染，大规模堆在低医疗等级人口大州会压低当地 SoL、拉高死亡率（提前备好医疗机构或分散到矿业州）。</li>
+  <li><strong>⑥ 查闭环建力效率（<a href="econ-model.html">闭环模型页</a>）</strong>：在铁矿供应充足且下游消化良好时，贝塞麦转炉能把<strong>单级建点（600 CP）对应的钢产出大幅拉升</strong>，配合钢构建造部门把全国基建成本从 £720/点砍到 £540/点，是中期工业化的核心跃迁点！</li>
+</ol>
 </section>
-<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">±10% / 周</div><h4>MAX_WAGE_STEP_CHANGE</h4><p>私营建筑每周最多涨薪或降薪 10%，新建建筑前 2 周锁薪。</p></div><div class="redline-item"><div class="redline-val">20% / 15% / 10%</div><h4>利润率三道红线</h4><p>工业建筑：≥20% 才涨薪，≥15% 才扩招，≤10% 开始降薪或抽储备。</p></div><div class="redline-item"><div class="redline-val">10% / 30%</div><h4>职业比例锁红线</h4><p>不同职业雇佣率差 ≥10% 停招领先职业；≥30% 直接解雇多余职业。</p></div><div class="redline-item"><div class="redline-val">+10% / -25%</div><h4>挖人门槛与外资克扣</h4><p>跨厂挖人需至少 +10% 薪酬涨幅；100% 外资持股建筑目标工资低 25%。</p></div></div></section>
+<section id="redlines-strip"><div class="redline-strip"><div class="redline-item"><div class="redline-val">±10% / 周</div><h4>MAX_WAGE_STEP_CHANGE</h4><p>私营建筑每周最多涨薪或降薪 10%，新建建筑前 2 周锁薪。</p></div><div class="redline-item"><div class="redline-val">20% / 15% / 10%</div><h4>利润率三道红线</h4><p>常规工业：≥20% 涨薪，≥15% 扩招，≤10% 降薪/抽储备（所有权建筑为 50/50/30%）。</p></div><div class="redline-item"><div class="redline-val">10% / 30%</div><h4>职业比例锁红线</h4><p>两职业雇佣率差 ≥10% 停招领先职业；≥30% 强制解雇多余职业。</p></div><div class="redline-item"><div class="redline-val">≥200 雇员</div><h4>忽略小 Pop 调薪线</h4><p>总雇员 ≥200 时忽略 &lt;50 劳力的小 Pop，避免零星人群绑架大厂调薪。</p></div></div></section>
 <section id="discussion-box" class="discussion-card"><h2>雇佣卡死与工资螺旋实战排障</h2>
 <ul>
-  <li><strong>Q：为什么我的高利润钢铁厂/汽车厂只雇了 20% 就彻底卡住不动了？</strong><br>A：90% 是触发了 <code>10% 职业比例锁</code>：查看工厂雇员面板，往往是<strong>工程师或资本家</strong>缺口严重（本地识字率低或文化受歧视导致资格增速 ×0.1），锁死了劳工与技工的招募。解法：降级生产方式减少工程师需求、在当地颁布「促进社会流动」法令、或把高识字率本土人口移民过去。</li>
-  <li><strong>Q：为什么开补贴 (Subsidies) 后，补贴建筑瞬间吸干全州劳动力并拖垮全国财政？</strong><br>A：补贴建筑会无视利润率红线强制加薪直到招满人，把全州其他工厂的员工按 +10% 门槛强行挖走，同时把<strong>国家基准工资</strong>推上天，连带让政府、军队、福利金和最低工资全面通胀。因此铁路/电厂补贴前务必先检查当地是否有足够闲置劳动力或切换省人 PM。</li>
+  <li><strong>Q：为什么我的高利润钢铁厂/汽车厂只雇了 20% 就彻底卡住不动了？</strong><br>A：90% 是触发了 <code>10% 职业比例锁</code>：查看雇员面板，往往是<strong>工程师</strong>缺口严重（当地仍在农奴制或识字率 ≤20% 导致无资格增长），锁死了劳工与技工招募。解法：废农奴制、在当地开「促进社会流动」法令、降一级低工程师 PM 过渡。</li>
+  <li><strong>Q：为什么开补贴 (Subsidies) 后，补贴建筑瞬间吸干全州劳动力并拖垮全国财政？</strong><br>A：补贴建筑无视利润率红线强制加薪抢人，按 +10% 挖人门槛把全州工厂抽干，并把<strong>国家基准工资</strong>推上天，连带拉爆行政费、军费、福利金与最低工资。开补贴前务必先切省人自动化 PM 并确认本州有闲置劳动力。</li>
 </ul>
 </section>
 <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
   <strong style="font-size:13.5px">关联速查与实算工具：</strong>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="lab.html" class="btn-pill">建筑工资与满意度实算器</a><a href="ledgers.html#pop_types" class="btn-pill">15 大职业工资权重与资格表</a><a href="ledgers.html#buildings" class="btn-pill">122 建筑与 450 生产方式表</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="lab.html#calc" class="btn-pill">建筑调薪与满意度实算器</a><a href="econ-model.html" class="btn-pill">1.15.3 61 建筑闭环模型评级</a><a href="ledgers.html#pop_types" class="btn-pill">15 大职业工资权重与资格表</a></div>
 </div>
-<nav class="ch-pager"><a href="ch01-pop-ledger.html" class="btn-pill">← 01 · 人口结构、消费包与收支账本全拆解</a><a href="ch03-market-trade.html" class="btn-pill">03 · 商品市场、MAPI、世界市场与海峡贸易 →</a></nav></div>
-        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#normal-wage">2.1 国家基准工资 (Normal Wage) 与政府/最低工资锚点</a><a href="#wage-adjustment">2.2 私营建筑每周调薪闭环（涨薪、降薪与裁员红线）</a><a href="#hiring-engine">2.3 雇佣队列、职业比例锁 (10%/30%) 与挖人门槛 (+10%)</a><a href="#job-satisfaction">2.4 工作满意度 (Job Satisfaction) 完整公式与求职者机制</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
+<nav class="ch-pager"><a href="ch01-pop-ledger.html" class="btn-pill">← 01 · 人口结构、自耕农账本、需求包与收支全拆解</a><a href="ch03-market-trade.html" class="btn-pill">03 · 商品市场、MAPI、世界市场与海峡贸易 →</a></nav></div>
+        <aside class="toc-panel"><div class="toc-title">本页章节目录</div><div class="toc-list"><a href="#normal-wage">2.1 国家基准工资 (Normal Wage) 与政府/最低工资锚点</a><a href="#wage-adjustment">2.2 私营建筑每周调薪闭环（涨薪、降薪、裁员与 200 雇员忽略规则）</a><a href="#hiring-engine">2.3 雇佣队列、职业比例锁 (10%/30%)、挖人门槛与职业资格精确矩阵</a><a href="#job-satisfaction">2.4 工作满意度 (Job Satisfaction) 公式与教育/科技跨代成本</a><a href="#steel-case-study">2.5 实战 6 步贯穿算例：炼钢厂到底要不要切「贝塞麦转炉」？</a><a href="#redlines-strip">本章关键红线</a><a href="#discussion-box">实战排障专栏</a></div></aside>
       </div>
     </main>
   </div>
